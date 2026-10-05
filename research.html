@@ -12,24 +12,38 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<!-- Astronomy blue accent -- replaces the theme's pink/red hover + primary-button color -->
 		<style>
+			html, body { background: #000000 !important; }
+			#page-wrapper {
+				background: #000000 !important;
+			}
+			.port-image {
+				display: block;
+				margin: 0 auto;
+				width: 70%;              /* ← change to resize (e.g. 30%, 60%, 100%) */
+			}
+			#header { background: rgba(0, 0, 0, 0.965) !important; }
+			#footer { background: #000000 !important; }
+			#footer .icons .icon.alt:before { color: #000000 !important; }
+			#main .container p, #main .container li { font-size: 1.2em; }
+			header.major:after { background: #FD9B4F !important; }
+			/* Astronomy accent */
 			a:hover {
-				color: #7ec8ff !important;
+				color: #FD9B4F !important;
 				border-bottom-color: transparent;
 			}
 			.button:hover, .button:active,
 			input[type="submit"]:hover, input[type="submit"]:active,
 			input[type="reset"]:hover, input[type="reset"]:active,
 			input[type="button"]:hover, input[type="button"]:active {
-				box-shadow: inset 0 0 0 1px #7ec8ff, 0 0 10px 1px rgba(126, 200, 255, 0.6) !important;
-				color: #7ec8ff !important;
+				box-shadow: inset 0 0 0 1px #FD9B4F, 0 0 10px 1px rgba(253, 155, 79, 0.6) !important;
+				color: #FD9B4F !important;
 			}
 			.button.primary,
 			input[type="submit"].primary,
 			input[type="reset"].primary,
 			input[type="button"].primary {
-				background-color: #1f6fd1 !important;
+				background-color: #FD9B4F !important;
 				box-shadow: none !important;
 				color: #ffffff !important;
 			}
@@ -37,13 +51,13 @@
 			input[type="submit"].primary:hover, input[type="submit"].primary:active,
 			input[type="reset"].primary:hover, input[type="reset"].primary:active,
 			input[type="button"].primary:hover, input[type="button"].primary:active {
-				background-color: #4f9bff !important;
-				box-shadow: 0 0 14px 2px rgba(79, 155, 255, 0.8) !important;
+				background-color: #FD9B4F !important;
+				box-shadow: 0 0 14px 2px rgba(253, 155, 79, 0.8) !important;
 				color: #ffffff !important;
 			}
 			.dropotron > li.active > a, .dropotron > li.active > span,
 			#header nav ul li.active > a, #header nav ul li.active > span {
-				color: #7ec8ff !important;
+				color: #FD9B4F !important;
 			}
 		</style>
 	</head>
@@ -70,18 +84,17 @@
 			<!-- Main -->
 				<div id="main" class="wrapper style1">
 					<div class="container">
+						<img src="images/PoRT.png" alt="PoRT" class="port-image" />
 						<header class="major">
 							<h2>Research</h2>
-							<p>Astronomical instrumentation, optical engineering &amp; adaptive optics</p>
 						</header>
-
-						<h3>Research Interests</h3>
-						<p>I am interested in astronomical instrumentation and optical engineering/sciences, with a focus on adaptive optics.</p>
 
 						<h3>Publications</h3>
 						<p>Umiamaka, T.M., Barnes, J.E., &ldquo;Effects of Halo Anisotropy in Simulated Mergers of Disc Galaxies.&rdquo; In preparation for submission to the <em>Monthly Notices of the Royal Astronomical Society</em>.</p>
 
 						<hr />
+
+						<h2> Undergraduate Research</h2>
 
 						<h3>Rebuilding the Calibration Setup Process for a High-order Deformable Mirror</h3>
 						<p><em>June 2024 &ndash; August 2024 &middot; Akamai Internship, W.M. Keck Observatory &middot; Mentored by Dr. Charlotte Guthery</em></p>
@@ -106,6 +119,10 @@
 							<li>Trained a convolutional neural network (CNN) to detect Type Ia supernovae in mock images of galaxies and JWST data.</li>
 							<li>Presented the CNN's initial performance on mock data at the UHM Undergraduate Showcase.</li>
 						</ul>
+
+						<hr />
+
+						<h2>Graduate Research</h2>
 
 						<footer class="major">
 							<ul class="actions">

@@ -12,24 +12,53 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<!-- Astronomy blue accent -- replaces the theme's pink/red hover + primary-button color -->
 		<style>
+			/* Full-page background image */
+			html, body, #page-wrapper { background: transparent !important; }
+			#hero-background {
+				position: fixed;
+				top: 0; left: 0;
+				width: 100vw; height: 100vh;
+				z-index: -2;
+				background-image: url('images/about_page.jpg');
+				background-size: cover;
+				background-position: center center;
+				background-attachment: fixed;
+			}
+			#hero-overlay {
+				position: fixed;
+				top: 0; left: 0;
+				width: 100vw; height: 100vh;
+				background: rgba(0,0,0,0.3);
+				z-index: -1;
+				pointer-events: none;
+			}
+			#main.wrapper.style1 {
+				background: rgba(0, 0, 0, 0.55) !important;
+			}
+			#header { background: rgba(0, 0, 0, 0.965) !important; }
+			#footer { background: #000000 !important; }
+			#footer .icons .icon.alt:before { color: #000000 !important; }
+			#main .container p { font-size: 1.2em; }
+			header.major:after { background: #FD9B4F !important; }
+			#main .container a { color: #ffffff; text-decoration: none; font-weight: bold; border-bottom: none; }
+			/* Astronomy blue accent -- replaces the theme's pink/red hover + primary-button color */
 			a:hover {
-				color: #7ec8ff !important;
+				color: #FD9B4F !important;
 				border-bottom-color: transparent;
 			}
 			.button:hover, .button:active,
 			input[type="submit"]:hover, input[type="submit"]:active,
 			input[type="reset"]:hover, input[type="reset"]:active,
 			input[type="button"]:hover, input[type="button"]:active {
-				box-shadow: inset 0 0 0 1px #7ec8ff, 0 0 10px 1px rgba(126, 200, 255, 0.6) !important;
-				color: #7ec8ff !important;
+				box-shadow: inset 0 0 0 1px #FD9B4F, 0 0 10px 1px rgba(253, 155, 79, 0.6) !important;
+				color: #FD9B4F !important;
 			}
 			.button.primary,
 			input[type="submit"].primary,
 			input[type="reset"].primary,
 			input[type="button"].primary {
-				background-color: #1f6fd1 !important;
+				background-color: #FD9B4F !important;
 				box-shadow: none !important;
 				color: #ffffff !important;
 			}
@@ -37,17 +66,19 @@
 			input[type="submit"].primary:hover, input[type="submit"].primary:active,
 			input[type="reset"].primary:hover, input[type="reset"].primary:active,
 			input[type="button"].primary:hover, input[type="button"].primary:active {
-				background-color: #4f9bff !important;
-				box-shadow: 0 0 14px 2px rgba(79, 155, 255, 0.8) !important;
+				background-color: #FD9B4F !important;
+				box-shadow: 0 0 14px 2px rgba(253, 155, 79, 0.8) !important;
 				color: #ffffff !important;
 			}
 			.dropotron > li.active > a, .dropotron > li.active > span,
 			#header nav ul li.active > a, #header nav ul li.active > span {
-				color: #7ec8ff !important;
+				color: #FD9B4F !important;
 			}
 		</style>
 	</head>
 	<body class="is-preload">
+		<div id="hero-background"></div>
+		<div id="hero-overlay"></div>
 		<div id="page-wrapper">
 			<!-- Header -->
 				<header id="header">
@@ -75,61 +106,17 @@
 							<p>Astronomy Ph.D. student at Caltech</p>
 						</header>
 
-						<div class="row gtr-150">
-							<div class="col-4 col-12-medium">
-								<span class="image fit"><img src="images/tatum-maunakea-sunrise.jpg" alt="Tatum at sunrise on Maunakea" /></span>
-							</div>
-							<div class="col-8 col-12-medium imp-medium">
-								<p>I'm a rising second-year Astronomy Ph.D. student at Caltech, interested in astronomical instrumentation and optical engineering, with a particular focus on adaptive optics. Before Caltech, I earned my B.S. in Astrophysics and B.A. in Information &amp; Computer Sciences at the University of Hawai'i at Mānoa, where I got my start in instrumentation as an Akamai Intern at the W.M. Keck Observatory.</p>
-								<p>When I'm not in the lab or at the telescope, I'm usually making art in some form &mdash; lei making, rug making, and painting are current favorites &mdash; or out in the ocean looking for a new spot to eat.</p>
-							</div>
-						</div>
-
+						<h3>
+							E komo mai. 
+						</h3>
+						<p>My name is Tatum Umiamaka, I'm a second-year Astrophysics Ph.D. student at Caltech. I am advised by Dimitri Mawet and work in 
+							the Exoplanet Technology (ET) Lab where I work on fiber nulling techniques for exoplanet detection and characterization, specifically 
+							for <a href="https://hispec.astro.caltech.edu/" target="_blank">HISPEC</a> (the High-Resolution Near-Infrared Fiber-fed Spectrograph). My broader research interests include novel high-contrast imaging techniques, adaptive optics, and scientific software development. 
+							Before Caltech, I earned my B.S. in Astrophysics and B.A. in Information &amp; Computer Sciences at the University of Hawai'i at Mānoa. </p>
+						<p>When I'm not in the lab or at my desk, you can usually find me in the ocean. I've developed a passion for 
+							outrigger paddling and am a member of the <a href="https://www.marinaoutrigger.org/" target="_blank">Marina Del Rey Outrigger Canoe Club</a>. I also enjoy rug making, 
+							lei making, and ceramics.</p>
 						<hr />
-
-						<h3>Education</h3>
-						<p>
-							<strong>B.S. in Astrophysics; B.A. in Information &amp; Computer Sciences</strong><br />
-							University of Hawai'i at Mānoa, Honolulu, Hawai'i &mdash; Aug. 2020 to May 2025<br />
-							Average unweighted GPA: 3.72 / 4.0
-						</p>
-
-						<h3>Awards &amp; Honors</h3>
-						<ul>
-							<li>Dean's List, 2020 &ndash; 2024</li>
-							<li>Mānoa Academic Merit Scholarship, 2020 &ndash; 2024</li>
-							<li>UHM Undergraduate Research Opportunities Program Funding Recipient, 2022</li>
-							<li>Akamai Internship Participant, 2024</li>
-						</ul>
-
-						<h3>Relevant Coursework</h3>
-						<p>
-							<strong>Physics:</strong> Classical Mechanics, Electromagnetism, Electromagnetic Waves, Quantum Mechanics, Computational Physics, Electronics for Physicists<br />
-							<strong>Astronomy:</strong> Observational Astronomy, Spectroscopy, Galaxies &amp; Cosmology<br />
-							<strong>Computer Science:</strong> Software Engineering, Algorithms, Database Systems, Operating Systems, AI Programming<br />
-							<strong>Mathematics:</strong> Calculus, Differential Equations, Linear Algebra
-						</p>
-
-						<h3>Skills</h3>
-						<ul>
-							<li><strong>Proficient:</strong> Python, Java, C, JavaScript, HTML, CSS</li>
-							<li><strong>Familiar:</strong> MATLAB, C++, Lisp, Prolog</li>
-							<li><strong>Operating Systems:</strong> Mac OS, Linux, Windows</li>
-							<li><strong>Software:</strong> LaTeX, ds9, Git, GitHub</li>
-						</ul>
-
-						<h3>Outreach</h3>
-						<ul>
-							<li>Bishop Museum After Hours Outreach Event &mdash; April 2022</li>
-							<li>Institute for Astronomy Open House &mdash; April 2022</li>
-							<li>Waimea Solar System Walk &mdash; October 2023</li>
-							<li>Presenter, PISCES STAR Program &mdash; July 2024</li>
-							<li>Interviewee, <em>Space for Students</em> Video Series, in collaboration with the Committee for the Status of Women in Astronomy and the AAS &mdash; recorded November 2024</li>
-						</ul>
-
-						<h3>Academic Mentoring</h3>
-						<p><strong>Academic Mentor / Tutor</strong> &mdash; University of Hawai'i at Mānoa, June 2023 to Present<br />
-						Tutored student-athletes in Calculus I &amp; II, Linear Algebra, General Physics, Introductory Chemistry, and Java, and mentored them on balancing coursework with a demanding sports schedule.</p>
 
 					</div>
 				</div>

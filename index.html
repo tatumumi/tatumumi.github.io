@@ -20,7 +20,7 @@
 				top: 0; left: 0;
 				width: 100vw; height: 100vh;
 				z-index: -2;
-				background-image: url('images/stars-bg.jpg');
+				background-image: url('images/The_Stars_Above_Maunakea_(_MG_7892-Panorama2-CC).jpg');
 				background-size: cover;
 				background-position: center center;
 				background-attachment: fixed;
@@ -31,6 +31,7 @@
 				width: 100vw; height: 100vh;
 				background: rgba(0,0,0,0.5);
 				z-index: -1;
+				pointer-events: none;
 			}
 			/* Let the photo show through the banner (drop its dark backdrop image + heavy overlay) */
 			#banner {
@@ -52,25 +53,28 @@
 			/* Explore section: a translucent deep-space-blue tint so the fixed photo
 			   keeps showing through as you scroll, instead of a solid panel that hides it */
 			#explore {
-				background: rgba(20, 29, 49, 0.55) !important;
+				background: rgba(0, 0, 0, 0.55) !important;
 			}
+			#header { background: rgba(0, 0, 0, 0.965) !important; }
+			#footer { background: #000000 !important; }
+			#footer .icons .icon.alt:before { color: #000000 !important; }
 			/* Astronomy blue accent -- replaces the theme's pink/red hover + primary-button color */
 			a:hover {
-				color: #7ec8ff !important;
+				color: #FD9B4F !important;
 				border-bottom-color: transparent;
 			}
 			.button:hover, .button:active,
 			input[type="submit"]:hover, input[type="submit"]:active,
 			input[type="reset"]:hover, input[type="reset"]:active,
 			input[type="button"]:hover, input[type="button"]:active {
-				box-shadow: inset 0 0 0 1px #7ec8ff, 0 0 10px 1px rgba(126, 200, 255, 0.6) !important;
-				color: #7ec8ff !important;
+				box-shadow: inset 0 0 0 1px #FD9B4F, 0 0 10px 1px rgba(253, 155, 79, 0.6) !important;
+				color: #FD9B4F !important;
 			}
 			.button.primary,
 			input[type="submit"].primary,
 			input[type="reset"].primary,
 			input[type="button"].primary {
-				background-color: #1f6fd1 !important;
+				background-color: #FD9B4F !important;
 				box-shadow: none !important;
 				color: #ffffff !important;
 			}
@@ -78,13 +82,31 @@
 			input[type="submit"].primary:hover, input[type="submit"].primary:active,
 			input[type="reset"].primary:hover, input[type="reset"].primary:active,
 			input[type="button"].primary:hover, input[type="button"].primary:active {
-				background-color: #4f9bff !important;
-				box-shadow: 0 0 14px 2px rgba(79, 155, 255, 0.8) !important;
+				background-color: #FD9B4F !important;
+				box-shadow: 0 0 14px 2px rgba(253, 155, 79, 0.8) !important;
 				color: #ffffff !important;
 			}
 			.dropotron > li.active > a, .dropotron > li.active > span,
 			#header nav ul li.active > a, #header nav ul li.active > span {
-				color: #7ec8ff !important;
+				color: #FD9B4F !important;
+			}
+			body.landing:before, body.landing:after { display: none !important; }
+			/* ── Maile divider images ── */
+			/* Adjust these values to reposition / resize the maile images */
+			.maile-divider {
+				display: block;
+				margin-left: auto;
+				margin-right: auto;
+				width: 700px;          /* ← change to resize */
+			}
+			.maile-top {
+				margin-top: 0;         /* ← push down from top */
+				margin-bottom: 0.1em;    /* ← gap between image and name */
+			}
+			.maile-bottom {
+				margin-top: 1em;       /* ← gap between paragraph and image */
+				margin-bottom: 0;      /* ← push up from bottom */
+				transform: scaleX(-1); /* ← flipped vertically */
 			}
 		</style>
 	</head>
@@ -113,10 +135,12 @@
 			<!-- Banner -->
 				<section id="banner">
 					<div class="content">
+						<img src="images/maile_2.png" alt="Maile lei" class="maile-divider maile-top" />
 						<header>
 							<h2>Tatum Umiamaka</h2>
 							<p>Aloha kākou, I'm Tatum Umiamaka. I graduated from the University of Hawai'i at Mānoa in 2025 with a B.S. in Astrophysics and a B.A. in Information &amp; Computer Sciences. I'm now pursuing my Ph.D. at Caltech, advised by Dimitri Mawet in the Exoplanet Technology (ET) Lab. My research interests include high-contrast imaging techniques (vortex fiber nulling), giant exoplanets, adaptive optics, and scientific software.</p>
 						</header>
+						<img src="images/maile_2.png" alt="Maile lei" class="maile-divider maile-bottom" />
 					</div>
 					<a href="#explore" class="goto-next scrolly">Next</a>
 				</section>
@@ -131,7 +155,7 @@
 							<li><a href="about.html" class="button">About Me</a></li>
 							<li><a href="research.html" class="button">Research</a></li>
 							<li><a href="mentors.html" class="button">Mentors</a></li>
-							<li><a href="cv.html" class="button primary">CV</a></li>
+							<li><a href="cv.html" class="button">CV</a></li>
 						</ul>
 					</div>
 				</section>
