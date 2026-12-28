@@ -10,10 +10,11 @@
 		<title>About Me - Tatum Umiamaka</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/main.css?v=36" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<link rel="stylesheet" href="assets/css/alien-visit.css?v=35" />
 		<style>
-			/* Full-page background image */
+			/* ── Site-wide look (shared with the other pages) ── */
 			html, body, #page-wrapper { background: transparent !important; }
 			#hero-background {
 				position: fixed;
@@ -23,7 +24,6 @@
 				background-image: url('images/about_page.jpg');
 				background-size: cover;
 				background-position: center center;
-				background-attachment: fixed;
 			}
 			#hero-overlay {
 				position: fixed;
@@ -33,39 +33,23 @@
 				z-index: -1;
 				pointer-events: none;
 			}
-			#main.wrapper.style1 {
-				background: rgba(0, 0, 0, 0.55) !important;
-			}
 			#header { background: rgba(0, 0, 0, 0.965) !important; }
 			#footer { background: #000000 !important; }
 			#footer .icons .icon.alt:before { color: #000000 !important; }
-			#main .container p { font-size: 1.2em; }
-			header.major:after { background: #FD9B4F !important; }
-			#main .container a { color: #ffffff; text-decoration: none; font-weight: bold; border-bottom: none; }
-			/* Astronomy blue accent -- replaces the theme's pink/red hover + primary-button color */
 			a:hover {
 				color: #FD9B4F !important;
 				border-bottom-color: transparent;
 			}
-			.button:hover, .button:active,
-			input[type="submit"]:hover, input[type="submit"]:active,
-			input[type="reset"]:hover, input[type="reset"]:active,
-			input[type="button"]:hover, input[type="button"]:active {
+			.button:hover, .button:active {
 				box-shadow: inset 0 0 0 1px #FD9B4F, 0 0 10px 1px rgba(253, 155, 79, 0.6) !important;
 				color: #FD9B4F !important;
 			}
-			.button.primary,
-			input[type="submit"].primary,
-			input[type="reset"].primary,
-			input[type="button"].primary {
+			.button.primary {
 				background-color: #FD9B4F !important;
 				box-shadow: none !important;
 				color: #ffffff !important;
 			}
-			.button.primary:hover, .button.primary:active,
-			input[type="submit"].primary:hover, input[type="submit"].primary:active,
-			input[type="reset"].primary:hover, input[type="reset"].primary:active,
-			input[type="button"].primary:hover, input[type="button"].primary:active {
+			.button.primary:hover, .button.primary:active {
 				background-color: #FD9B4F !important;
 				box-shadow: 0 0 14px 2px rgba(253, 155, 79, 0.8) !important;
 				color: #ffffff !important;
@@ -73,6 +57,224 @@
 			.dropotron > li.active > a, .dropotron > li.active > span,
 			#header nav ul li.active > a, #header nav ul li.active > span {
 				color: #FD9B4F !important;
+			}
+
+			/* ── About page ── */
+			:root { --accent: #FD9B4F; --panel: rgba(8, 10, 18, 0.86); --line: rgba(255, 255, 255, 0.14); }
+
+			/* Hero: title over the night-sky photo */
+			.ab-hero {
+				min-height: 78vh;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+				padding: 7em 1.5em 4em;
+				text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+			}
+			.ab-eyebrow {
+				font-size: 0.8em;
+				letter-spacing: 0.3em;
+				text-transform: uppercase;
+				color: var(--accent);
+				margin: 0 0 0.8em;
+			}
+			.ab-hero h2 {
+				font-size: clamp(2.6em, 6vw, 4.5em);
+				font-weight: 100;
+				letter-spacing: 0.04em;
+				margin: 0;
+				line-height: 1.1;
+			}
+			.ab-hero .ab-sub {
+				margin: 0.8em 0 0;
+				font-size: 1.15em;
+				color: rgba(255, 255, 255, 0.85);
+			}
+			.ab-scroll {
+				margin-top: 3em;
+				width: 2.6em; height: 2.6em;
+				display: inline-flex; align-items: center; justify-content: center;
+				border: 1px solid rgba(255, 255, 255, 0.5);
+				border-radius: 50%;
+				color: #fff;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+				animation: ab-bob 2.4s ease-in-out infinite;
+			}
+			@keyframes ab-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+			@media (prefers-reduced-motion: reduce) { .ab-scroll { animation: none; } }
+
+			/* Main panel */
+			.ab-main {
+				background: var(--panel);
+				padding: 5em 0 4em;
+			}
+			.ab-wrap { width: min(70em, 90vw); margin: 0 auto; }
+			.ab-section { padding: 3.5em 0; border-top: 1px solid var(--line); }
+			.ab-section:first-child { border-top: none; padding-top: 0; }
+			.ab-section-head { display: flex; align-items: baseline; gap: 0.8em; flex-wrap: wrap; margin-bottom: 1.4em; }
+			.ab-section-head h3 { margin: 0; font-size: 1.9em; font-weight: 300; }
+			.ab-section-head .ab-trans {
+				font-size: 0.8em; letter-spacing: 0.2em; text-transform: uppercase;
+				color: rgba(255, 255, 255, 0.55);
+			}
+			.ab-section p { font-size: 1.1em; line-height: 1.85; }
+			.ab-section a { color: #fff; font-weight: 400; border-bottom: 1px solid var(--accent); }
+
+			/* Intro: portrait + welcome + quick facts */
+			.ab-intro {
+				display: grid;
+				grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+				gap: 4em;
+				align-items: center;
+			}
+			.ab-portrait {
+				position: relative;
+				margin: 0;
+			}
+			.ab-portrait img {
+				display: block;
+				width: 100%;
+				aspect-ratio: 4 / 5;
+				object-fit: cover;
+				object-position: 55% center;
+				border-radius: 12px;
+				box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+			}
+			.ab-portrait:after {
+				content: '';
+				position: absolute;
+				inset: 1.2em -1.2em -1.2em 1.2em;
+				border: 1px solid var(--accent);
+				border-radius: 12px;
+				z-index: -1;
+			}
+			.ab-intro h3 { font-size: 2.2em; font-weight: 300; margin: 0 0 0.5em; }
+			.ab-intro .ab-lead { font-size: 1.25em; line-height: 1.75; color: rgba(255, 255, 255, 0.92); }
+
+			/* Path timeline */
+			.ab-timeline { list-style: none; margin: 2em 0 0; padding: 0; position: relative; }
+			.ab-timeline:before {
+				content: '';
+				position: absolute;
+				left: 0.55em; top: 0.4em; bottom: 0.4em;
+				width: 1px;
+				background: linear-gradient(var(--accent), rgba(253, 155, 79, 0.1));
+			}
+			.ab-timeline li { position: relative; padding: 0 0 1.8em 2.6em; margin: 0; }
+			.ab-timeline li:last-child { padding-bottom: 0; }
+			.ab-timeline li:before {
+				content: '';
+				position: absolute;
+				left: 0; top: 0.3em;
+				width: 1.1em; height: 1.1em;
+				border-radius: 50%;
+				background: #0b0d16;
+				border: 2px solid var(--accent);
+			}
+			.ab-timeline .ab-when { font-size: 0.8em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+			.ab-timeline h4 { margin: 0.2em 0 0.2em; font-size: 1.15em; font-weight: 400; }
+			.ab-timeline p { margin: 0; font-size: 0.98em; color: rgba(255, 255, 255, 0.75); line-height: 1.6; }
+
+			.ab-cta { text-align: center; padding-top: 3.5em; border-top: 1px solid var(--line); }
+			.ab-cta p { margin-bottom: 1.4em; }
+			.ab-cta .actions { justify-content: center; }
+
+			/* ── Popups (rug gallery + lei) ── */
+			.ab-popup {
+				position: fixed; inset: 0;
+				z-index: 10100; /* above the theme's mobile title bar and menu */
+				display: flex; align-items: center; justify-content: center;
+				background: rgba(0, 0, 0, 0.75);
+				padding: 1.5em;
+			}
+			.ab-popup[hidden] { display: none; }
+			.ab-popup-card {
+				position: relative;
+				width: min(64em, 100%);
+				max-height: calc(100vh - 3em);
+				overflow-y: auto;
+				background: rgba(12, 14, 24, 0.96);
+				border: 1px solid rgba(255, 255, 255, 0.2);
+				border-radius: 12px;
+				padding: 2em;
+				box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+			}
+			.ab-popup-card.ab-narrow { width: min(30em, 100%); }
+			.ab-popup-card h3 { margin: 0 0 0.4em; font-weight: 300; font-size: 1.6em; }
+			.ab-popup-card > p { margin: 0 0 1.5em; color: rgba(255, 255, 255, 0.8); }
+			.ab-close {
+				all: unset;
+				position: absolute; top: 0.35em; right: 0.6em;
+				font-size: 1.8em; line-height: 1; cursor: pointer;
+				color: rgba(255, 255, 255, 0.7);
+			}
+			.ab-close:hover, .ab-close:focus-visible { color: var(--accent); }
+			.ab-gallery {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 0.8em;
+			}
+			.ab-gallery button {
+				all: unset;
+				cursor: zoom-in;
+				display: block;
+				border-radius: 8px;
+				overflow: hidden;
+			}
+			.ab-gallery button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+			.ab-gallery img {
+				display: block;
+				width: 100%;
+				aspect-ratio: 1 / 1;
+				object-fit: cover;
+				transition: transform 0.3s ease;
+			}
+			.ab-gallery button:hover img { transform: scale(1.04); }
+			.ab-lei img { display: block; width: 100%; max-height: 75vh; object-fit: contain; border-radius: 8px; }
+			.ab-lei figcaption { margin-top: 0.7em; font-size: 0.9em; color: rgba(255, 255, 255, 0.65); text-align: center; }
+
+			/* Full-size rug viewer */
+			.ab-viewer {
+				position: fixed; inset: 0;
+				z-index: 10200;
+				display: flex; align-items: center; justify-content: center;
+				background: rgba(0, 0, 0, 0.92);
+				padding: 3.5em 4.5em;
+			}
+			.ab-viewer[hidden] { display: none; }
+			.ab-viewer img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+			.ab-viewer .ab-close { top: 0.5em; right: 0.8em; font-size: 2.2em; }
+			.ab-nav {
+				all: unset;
+				position: absolute; top: 50%;
+				transform: translateY(-50%);
+				width: 2.6em; height: 2.6em;
+				display: flex; align-items: center; justify-content: center;
+				border-radius: 50%;
+				background: rgba(255, 255, 255, 0.1);
+				color: #fff; font-size: 1.4em; cursor: pointer;
+			}
+			.ab-nav:hover, .ab-nav:focus-visible { background: rgba(253, 155, 79, 0.35); }
+			.ab-nav.prev { left: 0.6em; }
+			.ab-nav.next { right: 0.6em; }
+			.ab-count { position: absolute; bottom: 1em; left: 0; right: 0; text-align: center; font-size: 0.85em; color: rgba(255, 255, 255, 0.6); }
+
+			/* ── Smaller screens ── */
+			@media screen and (max-width: 980px) {
+				.ab-intro { grid-template-columns: 1fr; gap: 3em; }
+				.ab-portrait { max-width: 26em; margin: 0 auto; }
+			}
+			@media screen and (max-width: 736px) {
+				.ab-hero { min-height: 60vh; }
+				.ab-main { padding-top: 3.5em; }
+				.ab-portrait:after { inset: 0.8em -0.8em -0.8em 0.8em; }
+				.ab-popup { padding: 0.75em; }
+				.ab-popup-card { padding: 2.2em 1.2em 1.4em; max-height: calc(100vh - 1.5em); }
+				.ab-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+				.ab-viewer { padding: 3.5em 0.5em; }
+				.ab-nav { top: auto; bottom: 0.6em; transform: none; }
 			}
 		</style>
 	</head>
@@ -82,10 +284,9 @@
 		<div id="page-wrapper">
 			<!-- Header -->
 				<header id="header">
-					<h1 id="logo"><a href="index.html">Tatum Umiamaka</a></h1>
+					<h1 id="logo"><a href="index.html" class="logo-hand"><img src="images/logo-handwritten.png?v=3" alt="Tatum Umiamaka" /></a></h1>
 					<nav id="nav">
 						<ul>
-							<li><a href="index.html">Home</a></li>
 							<li>
 								<a href="#">Menu</a>
 								<ul>
@@ -98,28 +299,142 @@
 						</ul>
 					</nav>
 				</header>
-			<!-- Main -->
-				<div id="main" class="wrapper style1">
-					<div class="container">
-						<header class="major">
-							<h2>About Me</h2>
-							<p>Astronomy Ph.D. student at Caltech</p>
-						</header>
 
-						<h3>
-							E komo mai. 
-						</h3>
-						<p>My name is Tatum Umiamaka, I'm a second-year Astrophysics Ph.D. student at Caltech. I am advised by Dimitri Mawet and work in 
-							the Exoplanet Technology (ET) Lab where I work on fiber nulling techniques for exoplanet detection and characterization, specifically 
-							for <a href="https://hispec.astro.caltech.edu/" target="_blank">HISPEC</a> (the High-Resolution Near-Infrared Fiber-fed Spectrograph). My broader research interests include novel high-contrast imaging techniques, adaptive optics, and scientific software development. 
-							Before Caltech, I earned my B.S. in Astrophysics and B.A. in Information &amp; Computer Sciences at the University of Hawai'i at Mānoa. </p>
-						<p>When I'm not in the lab or at my desk, you can usually find me in the ocean. I've developed a passion for 
-							outrigger paddling and am a member of the <a href="https://www.marinaoutrigger.org/" target="_blank">Marina Del Rey Outrigger Canoe Club</a>. I also enjoy rug making, 
-							lei making, and ceramics.</p>
-						<hr />
+			<!-- Hero -->
+				<section class="ab-hero">
+					<p class="ab-eyebrow">E komo mai</p>
+					<h2>About Me</h2>
+					<p class="ab-sub">Astronomy Ph.D. student at Caltech</p>
+					<a href="#ab-main" class="ab-scroll scrolly" aria-label="Scroll to the About section"><span class="icon solid fa-chevron-down" aria-hidden="true"></span></a>
+				</section>
+
+			<!-- Main -->
+				<div id="ab-main" class="ab-main">
+					<div class="ab-wrap">
+
+						<!-- Intro -->
+						<section class="ab-section">
+							<div class="ab-intro">
+								<figure class="ab-portrait">
+									<img src="images/about-portrait.jpg" alt="Tatum smiling on a mountain summit at sunset, above the clouds" />
+								</figure>
+								<div>
+									<p class="ab-eyebrow">Aloha</p>
+									<h3>ʻO Tatum koʻu inoa.</h3>
+									<p class="ab-lead">My name is Tatum Umiamaka, and I am a second-year Astrophysics Ph.D. student at Caltech.</p>
+								</div>
+							</div>
+						</section>
+
+						<!-- Kuleana -->
+						<section class="ab-section">
+							<div class="ab-section-head">
+								<h3>Kuleana</h3>
+							</div>
+							<p>I grew up in Colorado Springs, Colorado, in a small but close family of four. With architects as parents and an older brother,
+								I was raised surrounded by art, design, sports, and a love of the outdoors. These primordial interests shaped how I see the world and how I approach
+								my research, with a curiosity about the space around us and a deep appreciation for its beauty.</p>
+
+							<p>Though I was born to the mountains, I have always been drawn to the ocean. As a child I spent summers in Hawaiʻi playing with my cousins,
+								messing around in the waves, picking flowers, and learning to appreciate the culture I was born into. My life still straddles these two worlds.
+								In Colorado I hike, trek through feet of snow, and fish the rivers with my family. In Hawaiʻi and Southern California I freedive and paddle OC1 and OC6
+								outrigger canoes, and I am now a member of the <a href="https://www.marinaoutrigger.org/" target="_blank" rel="noopener">Marina Del Rey Outrigger Canoe Club</a>.
+								I also dabble in a variety of art forms, and lately I have been making <a href="#lei-popup" class="ab-open" data-popup="lei-popup">lei</a>,
+								<a href="#rugs-popup" class="ab-open" data-popup="rugs-popup">rugs</a>, and ceramics. I like to keep my interests as diverse as the planets I study.</p>
+
+						</section>
+
+						<!-- ʻOihana -->
+						<section class="ab-section">
+							<div class="ab-section-head">
+								<h3>ʻOihana</h3>
+								<span class="ab-trans">Career</span>
+							</div>
+							<p>I am advised by Dimitri Mawet in the Exoplanet Technology (ET) Lab, where I develop fiber nulling techniques to detect and characterize exoplanets,
+								specifically for <a href="https://hispec.astro.caltech.edu/" target="_blank" rel="noopener">HISPEC</a> (the High-Resolution Near-Infrared Fiber-fed Spectrograph).
+								My broader research interests include novel high-contrast imaging techniques, adaptive optics, and scientific software development.</p>
+
+							<ul class="ab-timeline">
+								<li>
+									<span class="ab-when">Now</span>
+									<h4>Ph.D., Astrophysics · Caltech</h4>
+									<p>Exoplanet Technology Lab, advised by Dimitri Mawet. Fiber nulling for HISPEC.</p>
+								</li>
+								<li>
+									<span class="ab-when">Before Caltech</span>
+									<h4>B.S. Astrophysics &amp; B.A. Information and Computer Sciences</h4>
+									<p>University of Hawaiʻi at Mānoa</p>
+								</li>
+							</ul>
+						</section>
+
+						<!-- Next steps -->
+						<nav class="ex-more" aria-label="Keep exploring">
+							<p class="ex-eyebrow">Keep exploring</p>
+							<h3 class="ex-title">Where to next?</h3>
+							<div class="ex-cards ex-three">
+								<a class="ex-card" href="research.html">
+									<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line" d="M32 36 L20 60 M32 36 L44 60 M32 36 L32 60" /><g transform="translate(36 33) rotate(-32)"><path class="av-line av-fill" d="M-4 -4 L-4 4 L10 3.4 L10 -3.4 Z" /><path class="av-line av-fill" d="M-4 -5.6 L-26 -7 L-26 7 L-4 5.6 Z" /><ellipse class="av-line av-fill" cx="-26" cy="0" rx="2.6" ry="7.6" /><ellipse class="av-line av-fill" cx="10.5" cy="0" rx="1.6" ry="3.6" /></g><circle class="av-line av-fill" cx="32" cy="36" r="2.4" /><path class="av-solid" d="M10 8 L11.2 11.8 L15 13 L11.2 14.2 L10 18 L8.8 14.2 L5 13 L8.8 11.8 Z" /><circle class="av-solid" cx="22" cy="6" r="1.3" /><circle class="av-solid" cx="4" cy="24" r="1.1" /></svg>
+									<span class="ex-num">02</span>
+									<h3>Research</h3>
+									<span class="ex-go">Visit &rarr;</span>
+								</a>
+								<a class="ex-card" href="mentors.html">
+									<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-solid" d="M55 2 L56.3 6.7 L61 8 L56.3 9.3 L55 14 L53.7 9.3 L49 8 L53.7 6.7 Z" /><circle class="av-solid" cx="61" cy="20" r="1" /><circle class="av-solid" cx="8" cy="12" r="1" /><path class="av-line av-fill" d="M31 42 L17 7 C24 17 36 20 47 15 Z" /><path class="av-line" d="M31 42 L17 7 M31 42 L47 15" /><path class="av-line av-thin" d="M28 33 C31 31 35 29 38 27 M25 25 C29 24 34 22 41 20" opacity="0.6" /><path class="av-line av-fill" d="M3 39 C5 43 8 44.5 11 44.5 L53 44.5 C56 44.5 59 43 61 39 C59 48.5 47 53 32 53 C17 53 5 48.5 3 39 Z" /><path class="av-line av-thin" d="M10 47.5 C20 49.5 44 49.5 54 47.5" opacity="0.6" /><path class="av-line av-thin" d="M1 58 C7 55 11 55 17 58 C23 61 27 61 33 58 C39 55 43 55 49 58 C55 61 59 61 63 59" /></svg>
+									<span class="ex-num">03</span>
+									<h3>Mentors</h3>
+									<span class="ex-go">Visit &rarr;</span>
+								</a>
+								<a class="ex-card" href="cv.html">
+									<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line av-fill" d="M14 6 L42 6 L52 16 L52 58 L14 58 Z" /><path class="av-line" d="M42 6 L42 16 L52 16" /><path class="av-line av-thin" d="M21 26 L45 26 M21 33 L45 33 M21 40 L39 40 M21 47 L43 47" /><circle class="av-line av-fill" cx="24" cy="16" r="4" /><path class="av-solid" d="M52 40 L53.6 44.4 L58 46 L53.6 47.6 L52 52 L50.4 47.6 L46 46 L50.4 44.4 Z" /></svg>
+									<span class="ex-num">04</span>
+									<h3>CV</h3>
+									<span class="ex-go">Visit &rarr;</span>
+								</a>
+							</div>
+						</nav>
 
 					</div>
 				</div>
+
+			<!-- Rug gallery popup -->
+				<div id="rugs-popup" class="ab-popup" role="dialog" aria-modal="true" aria-labelledby="rugs-title" hidden>
+					<div class="ab-popup-card">
+						<button type="button" class="ab-close" aria-label="Close">×</button>
+						<h3 id="rugs-title">Hawaiian quilt rugs</h3>
+						<p>A select few of my Hawaiian quilt rugs, each taking between 10 and 40 hours to make. Click a rug to see it up close.</p>
+						<div class="ab-gallery">
+							<button type="button" data-index="0"><img src="images/rugs/rug-01.jpg" alt="Green and cream Hawaiian quilt rug with yellow flowers" loading="lazy" /></button>
+							<button type="button" data-index="1"><img src="images/rugs/rug-02.jpg" alt="Red and cream Hawaiian quilt rug with flowers" loading="lazy" /></button>
+							<button type="button" data-index="2"><img src="images/rugs/rug-03.jpg" alt="Red and cream Hawaiian quilt rug with flower and leaf design" loading="lazy" /></button>
+							<button type="button" data-index="3"><img src="images/rugs/rug-04.jpg" alt="Two-tone green and cream Hawaiian quilt rug held up outdoors" loading="lazy" /></button>
+							<button type="button" data-index="4"><img src="images/rugs/rug-05.jpg" alt="Gold and green Hawaiian quilt rug" loading="lazy" /></button>
+							<button type="button" data-index="6"><img src="images/rugs/rug-07.jpg" alt="Four-panel rug with leaves in yellow, green, blue and red" loading="lazy" /></button>
+							<button type="button" data-index="7"><img src="images/rugs/rug-08.jpg" alt="Four-panel rug with leaves in orange, pink, blue and green" loading="lazy" /></button>
+							<button type="button" data-index="8"><img src="images/rugs/rug-09.jpg" alt="Yellow flower-shaped rug and a matching grey rug" loading="lazy" /></button>
+						</div>
+					</div>
+				</div>
+				<div class="ab-viewer" role="dialog" aria-modal="true" aria-label="Rug, full size" hidden>
+					<button type="button" class="ab-close" aria-label="Close">×</button>
+					<button type="button" class="ab-nav prev" aria-label="Previous rug">‹</button>
+					<img src="" alt="" />
+					<button type="button" class="ab-nav next" aria-label="Next rug">›</button>
+					<div class="ab-count"></div>
+				</div>
+
+			<!-- Lei popup -->
+				<div id="lei-popup" class="ab-popup" role="dialog" aria-modal="true" aria-labelledby="lei-title" hidden>
+					<div class="ab-popup-card ab-narrow">
+						<button type="button" class="ab-close" aria-label="Close">×</button>
+						<h3 id="lei-title">Lei</h3>
+						<figure class="ab-lei">
+							<img src="images/lei.jpg" alt="A thick lei of pink, white and yellow plumeria hanging on a wall" loading="lazy" />
+							<figcaption>Plumeria lei</figcaption>
+						</figure>
+					</div>
+				</div>
+
 			<!-- Footer -->
 				<footer id="footer">
 					<ul class="icons">
@@ -138,6 +453,77 @@
 			<script src="assets/js/browser.min.js"></script>
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+			<script src="assets/js/main.js?v=25"></script>
+			<script src="assets/js/alien-visit.js?v=37"></script>
+			<script>
+				// Popups (rug gallery, lei) and the full-size rug viewer
+				(function () {
+					var lastOpener = null;
+					function openPopup(popup, opener) {
+						lastOpener = opener || null;
+						popup.hidden = false;
+						document.body.style.overflow = 'hidden';
+						popup.querySelector('.ab-close').focus();
+					}
+					function closePopup(popup) {
+						popup.hidden = true;
+						if (!document.querySelector('.ab-popup:not([hidden]), .ab-viewer:not([hidden])')) document.body.style.overflow = '';
+						if (lastOpener) lastOpener.focus();
+					}
+					document.querySelectorAll('.ab-open').forEach(function (link) {
+						link.addEventListener('click', function (e) {
+							e.preventDefault();
+							openPopup(document.getElementById(link.dataset.popup), link);
+						});
+					});
+					document.querySelectorAll('.ab-popup').forEach(function (popup) {
+						popup.querySelector('.ab-close').addEventListener('click', function () { closePopup(popup); });
+						popup.addEventListener('click', function (e) { if (e.target === popup) closePopup(popup); });
+					});
+
+					// Full-size viewer
+					var viewer = document.querySelector('.ab-viewer');
+					var vImg = viewer.querySelector('img');
+					var vCount = viewer.querySelector('.ab-count');
+					var thumbs = Array.prototype.slice.call(document.querySelectorAll('.ab-gallery button'));
+					var current = 0, thumbOpener = null;
+					function show(i) {
+						current = (i + thumbs.length) % thumbs.length;
+						var t = thumbs[current].querySelector('img');
+						vImg.src = t.src;
+						vImg.alt = t.alt;
+						vCount.textContent = (current + 1) + ' / ' + thumbs.length;
+					}
+					thumbs.forEach(function (btn, i) {
+						btn.addEventListener('click', function () {
+							thumbOpener = btn;
+							show(i);
+							viewer.hidden = false;
+							viewer.querySelector('.ab-close').focus();
+						});
+					});
+					function closeViewer() {
+						viewer.hidden = true;
+						if (thumbOpener) thumbOpener.focus();
+					}
+					viewer.querySelector('.ab-close').addEventListener('click', closeViewer);
+					viewer.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
+					viewer.querySelector('.next').addEventListener('click', function () { show(current + 1); });
+					viewer.addEventListener('click', function (e) { if (e.target === viewer) closeViewer(); });
+
+					document.addEventListener('keydown', function (e) {
+						if (!viewer.hidden) {
+							if (e.key === 'Escape') closeViewer();
+							else if (e.key === 'ArrowLeft') show(current - 1);
+							else if (e.key === 'ArrowRight') show(current + 1);
+							return;
+						}
+						if (e.key === 'Escape') {
+							var open = document.querySelector('.ab-popup:not([hidden])');
+							if (open) closePopup(open);
+						}
+					});
+				})();
+			</script>
 	</body>
 </html>

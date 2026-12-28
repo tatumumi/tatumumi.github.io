@@ -35,9 +35,16 @@
 		});
 
 	// Dropdowns.
+		// Click "Menu" to open or close it; a click anywhere else closes it.
 		$('#nav > ul').dropotron({
 			alignment: 'right',
-			hideDelay: 350
+			expandMode: 'click',
+			hideDelay: 0
+		});
+
+		$(document).on('click touchend', function(event) {
+			if ($(event.target).closest('#nav, .dropotron').length) return;
+			$('#nav > ul').trigger('doCollapseAll');
 		});
 
 	// Nav.

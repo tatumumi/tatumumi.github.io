@@ -10,65 +10,260 @@
 		<title>Research - Tatum Umiamaka</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/main.css?v=36" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<link rel="stylesheet" href="assets/css/alien-visit.css?v=35" />
 		<style>
-			html, body { background: #000000 !important; }
-			#page-wrapper {
-				background: #000000 !important;
+			/* ── Site-wide look (shared with the other pages) ── */
+			html, body, #page-wrapper { background: transparent !important; }
+			/* Same starry background as the home page, with a darker film over it */
+			#hero-background {
+				position: fixed;
+				top: 0; left: 0;
+				width: 100vw; height: 100vh;
+				z-index: -2;
+				background-image: url('images/southern-cross-bg.jpg');
+				background-size: cover;
+				background-position: center center;
 			}
-			.port-image {
-				display: block;
-				margin: 0 auto;
-				width: 70%;              /* ← change to resize (e.g. 30%, 60%, 100%) */
+			#hero-overlay {
+				position: fixed;
+				top: 0; left: 0;
+				width: 100vw; height: 100vh;
+				background: rgba(0, 0, 0, 0.72);
+				z-index: -1;
+				pointer-events: none;
 			}
 			#header { background: rgba(0, 0, 0, 0.965) !important; }
 			#footer { background: #000000 !important; }
 			#footer .icons .icon.alt:before { color: #000000 !important; }
-			#main .container p, #main .container li { font-size: 1.2em; }
-			header.major:after { background: #FD9B4F !important; }
-			/* Astronomy accent */
 			a:hover {
 				color: #FD9B4F !important;
 				border-bottom-color: transparent;
 			}
-			.button:hover, .button:active,
-			input[type="submit"]:hover, input[type="submit"]:active,
-			input[type="reset"]:hover, input[type="reset"]:active,
-			input[type="button"]:hover, input[type="button"]:active {
+			.button:hover, .button:active {
 				box-shadow: inset 0 0 0 1px #FD9B4F, 0 0 10px 1px rgba(253, 155, 79, 0.6) !important;
 				color: #FD9B4F !important;
-			}
-			.button.primary,
-			input[type="submit"].primary,
-			input[type="reset"].primary,
-			input[type="button"].primary {
-				background-color: #FD9B4F !important;
-				box-shadow: none !important;
-				color: #ffffff !important;
-			}
-			.button.primary:hover, .button.primary:active,
-			input[type="submit"].primary:hover, input[type="submit"].primary:active,
-			input[type="reset"].primary:hover, input[type="reset"].primary:active,
-			input[type="button"].primary:hover, input[type="button"].primary:active {
-				background-color: #FD9B4F !important;
-				box-shadow: 0 0 14px 2px rgba(253, 155, 79, 0.8) !important;
-				color: #ffffff !important;
 			}
 			.dropotron > li.active > a, .dropotron > li.active > span,
 			#header nav ul li.active > a, #header nav ul li.active > span {
 				color: #FD9B4F !important;
 			}
+
+			/* ── Research page (styled like the About and Mentors pages) ── */
+			:root { --accent: #FD9B4F; --panel: rgba(10, 10, 10, 0.88); --line: rgba(255, 255, 255, 0.14); }
+
+			#main.rs-page { padding: 6em 0 0 0; }
+			.rs-page .container { width: min(64em, 90vw); }
+
+
+			#main header.major {
+				text-align: center;
+				margin: 0 0 2.5em 0;
+				text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+			}
+			#main header.major:after { display: none; }
+			.rs-eyebrow {
+				font-size: 0.8em;
+				letter-spacing: 0.3em;
+				text-transform: uppercase;
+				color: var(--accent);
+				margin: 0 0 0.8em;
+			}
+			#main header.major h2 {
+				font-size: clamp(2.6em, 6vw, 4.5em);
+				font-weight: 100;
+				letter-spacing: 0.04em;
+				line-height: 1.1;
+				margin: 0;
+			}
+			.rs-sub {
+				max-width: 40em;
+				margin: 1.1em auto 0;
+				font-size: 1.15em;
+				line-height: 1.75;
+				color: rgba(255, 255, 255, 0.85);
+			}
+
+			/* Project drawings under the title: one per project, standing on a shared ground line.
+			   The alien (assets/js/alien-visit.js) walks in and plays with each one. */
+			.rs-scene {
+				position: relative;
+				display: grid;
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				max-width: 52em;
+				margin: 0 auto 4em;
+			}
+			.rs-art, .rs-art:hover { display: flex; flex-direction: column; align-items: center; border: 0 !important; text-decoration: none; color: inherit; }
+			.rs-art-pic { display: flex; justify-content: center; width: 100%; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
+			.rs-art svg { display: block; width: 74%; overflow: visible; filter: url(#av-ink); }
+			.rs-art-label {
+				margin-top: 1em;
+				font-size: 0.72em;
+				letter-spacing: 0.22em;
+				text-transform: uppercase;
+				color: rgba(255, 255, 255, 0.7);
+				transition: color 0.2s;
+			}
+			.rs-art:hover .rs-art-label { color: var(--accent); }
+			.rs-art:hover svg { animation: ex-wiggle 0.6s ease-in-out; }
+			.rs-beam { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+			.rs-gstar { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: center; }
+			.rs-btn { fill: #0b0d16; stroke: #fff; stroke-width: 1.2; }
+			.rs-btn.rs-on { fill: var(--accent); }
+			.rs-g-pair, .rs-g-a, .rs-g-b, .rs-sn-star, .rs-sn-ring, .rs-sn-flash, .rs-sn-debris, .rs-t-sky { transform-box: view-box; }
+			.rs-g-pair { transform-origin: 61px 101px; }
+			.rs-sn-star, .rs-sn-ring, .rs-sn-flash, .rs-sn-debris { transform-origin: 60px 94px; }
+			.rs-t-sky { transform-origin: 100px 30px; }
+
+			/* Dark panel holding one section per project */
+			.rs-panel {
+				background: var(--panel);
+				padding: 4.5em 0 4em;
+			}
+			.rs-wrap { width: min(64em, 90vw); margin: 0 auto; }
+
+			/* Group label: "Graduate · Caltech" with a hairline running off to the right */
+			.rs-group {
+				display: flex;
+				align-items: center;
+				gap: 1.2em;
+				margin: 0 0 2.5em;
+				font-size: 0.8em;
+				letter-spacing: 0.3em;
+				text-transform: uppercase;
+				color: rgba(255, 255, 255, 0.6);
+			}
+			.rs-group:after { content: ''; flex: 1; height: 1px; background: var(--line); }
+			.rs-group b { color: var(--accent); font-weight: 400; }
+			.rs-group + .project { padding-top: 0; }
+			.project + .rs-group { margin-top: 4.5em; }
+
+			/* One project: figure on one side, text on the other; alternate sides */
+			.project {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+				gap: 3.5em;
+				align-items: center;
+				padding: 3.5em 0;
+				border-top: 1px solid var(--line);
+			}
+			.rs-group + .project { border-top: none; }
+			.project.flip .rs-figure { order: 2; }
+
+			/* Projects alternate between two shades in bands that run the full width of the screen */
+			.rs-panel { overflow-x: clip; }
+			.project { position: relative; isolation: isolate; padding: 4.5em 0; border-top: none; }
+			.project::before {
+				content: '';
+				position: absolute;
+				top: 0; bottom: 0;
+				left: calc(50% - 50vw); right: calc(50% - 50vw);
+				background: var(--band, transparent);
+				z-index: -1;
+			}
+			#p-hispec, #p-ao { --band: rgba(255, 255, 255, 0.055); }
+			#p-mergers, #p-supernovae { --band: rgba(0, 0, 0, 0.4); }
+			.rs-group + .project { padding-top: 4.5em; }
+			.project + .rs-group { margin-top: 3.5em; }
+			.project + .rs-pubs { margin-top: 0; border-top: none; }
+
+			/* The featured project: figure spans the whole width, text below in two columns */
+			.project.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5em 3.5em; align-items: start; }
+			.project.wide .rs-figure { grid-column: 1 / -1; }
+
+			/* Figures hang in the same white offset frame as the mentor photos */
+			.rs-figure { position: relative; isolation: isolate; margin: 0 1em 1em 0; }
+			.rs-figure img {
+				display: block;
+				width: 100%;
+				border-radius: 12px;
+				box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+			}
+			.rs-figure img.rs-photo { aspect-ratio: 4 / 3; object-fit: cover; }
+			.rs-figure img.rs-anim { background: #000; }
+			.rs-figure video.rs-video { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
+			.rs-figure.rs-tall { justify-self: center; width: min(100%, 26em); }
+			.rs-figure img.rs-plot { background: #fff; }
+			.rs-figure:after {
+				content: '';
+				position: absolute;
+				inset: 0.8em -0.8em -0.8em 0.8em;
+				border: 1.5px solid rgba(255, 255, 255, 0.85);
+				border-radius: 12px;
+				z-index: -1;
+			}
+			.rs-figure img { height: auto; }
+			.project.wide .rs-caption { grid-column: 1 / -1; margin: -0.4em 0 0; }
+			#main .container .project p.rs-caption { font-size: 0.85em; line-height: 1.6; color: rgba(255, 255, 255, 0.6); }
+
+			.rs-where {
+				margin: 0 0 0.6em;
+				font-size: 0.8em;
+				letter-spacing: 0.2em;
+				line-height: 1.7;
+				text-transform: uppercase;
+				color: var(--accent);
+			}
+			.project h3 { margin: 0 0 0.6em; font-size: 1.75em; font-weight: 300; line-height: 1.3; }
+			.rs-mentor { margin: 0 0 1em; font-size: 1em; color: rgba(255, 255, 255, 0.7); }
+			.rs-mentor a { color: inherit; border-bottom: 1px dotted rgba(255, 255, 255, 0.4); }
+			#main .container .project p.rs-lede { font-size: 1.1em; line-height: 1.8; color: rgba(255, 255, 255, 0.85); margin: 0 0 1em; }
+			.project ul.rs-points { margin: 0; padding-left: 1.1em; }
+			.project ul.rs-points li::marker { color: var(--accent); }
+			#main .project ul.rs-points li { font-size: 1em; line-height: 1.75; color: rgba(255, 255, 255, 0.78); padding-left: 0.3em; margin-bottom: 0.35em; }
+			.rs-tags { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 1.3em 0 0; padding: 0; list-style: none; }
+			#main .rs-tags li {
+				font-size: 0.75em;
+				letter-spacing: 0.08em;
+				padding: 0.35em 0.9em;
+				border: 1px solid var(--line);
+				border-radius: 2em;
+				color: rgba(255, 255, 255, 0.75);
+				margin: 0;
+			}
+
+			/* Publications */
+			.rs-pubs { margin-top: 5em; padding-top: 3.5em; border-top: 1px solid var(--line); }
+			.rs-pubs h3 { text-align: center; font-weight: 300; font-size: 1.9em; margin: 0 0 1.5em; }
+			.rs-pubs ul { list-style: none; margin: 0; padding: 0; }
+			#main .rs-pubs li {
+				font-size: 1em;
+				line-height: 1.75;
+				color: rgba(255, 255, 255, 0.8);
+				padding: 0 0 1.2em 1.4em;
+				margin: 0 0 1.2em;
+				border-left: 2px solid var(--accent);
+			}
+			.rs-pubs li strong { color: #fff; font-weight: 400; }
+
+			/* ── Smaller screens ── */
+			@media screen and (max-width: 980px) {
+				.project { gap: 2.5em; }
+			}
+			@media screen and (max-width: 736px) {
+				#main.rs-page { padding-top: 4em; }
+				#main header.major { margin-bottom: 2.5em; }
+				.rs-scene { margin-bottom: 3em; }
+				.rs-art svg { width: 82%; }
+				.rs-art-label { font-size: 0.56em; letter-spacing: 0.1em; text-align: center; }
+				.rs-panel { padding-top: 3.5em; }
+				.project, .project.wide { grid-template-columns: minmax(0, 1fr); gap: 2em; padding: 3.2em 0; }
+				.rs-group + .project { padding-top: 3.2em; }
+				.project.flip .rs-figure { order: 0; }
+				.project h3 { font-size: 1.5em; }
+			}
 		</style>
 	</head>
 	<body class="is-preload">
+		<div id="hero-background"></div>
+		<div id="hero-overlay"></div>
 		<div id="page-wrapper">
 			<!-- Header -->
 				<header id="header">
-					<h1 id="logo"><a href="index.html">Tatum Umiamaka</a></h1>
+					<h1 id="logo"><a href="index.html" class="logo-hand"><img src="images/logo-handwritten.png?v=3" alt="Tatum Umiamaka" /></a></h1>
 					<nav id="nav">
 						<ul>
-							<li><a href="index.html">Home</a></li>
 							<li>
 								<a href="#">Menu</a>
 								<ul>
@@ -82,54 +277,218 @@
 					</nav>
 				</header>
 			<!-- Main -->
-				<div id="main" class="wrapper style1">
+				<div id="main" class="wrapper style1 rs-page">
 					<div class="container">
-						<img src="images/PoRT.png" alt="PoRT" class="port-image" />
 						<header class="major">
 							<h2>Research</h2>
 						</header>
+						<nav class="rs-scene" aria-label="Projects">
+							<a class="rs-art" href="#p-hispec">
+								<span class="rs-art-pic">
+									<!-- Telescope on a tripod, aimed at a star with an orbiting planet -->
+									<svg class="rs-telescope" viewBox="0 0 120 160" aria-hidden="true">
+										<g class="rs-t-sky">
+											<path class="av-solid" d="M100 22 L101.8 28.2 L108 30 L101.8 31.8 L100 38 L98.2 31.8 L92 30 L98.2 28.2 Z" />
+											<ellipse class="av-line av-thin rs-t-orbit" cx="100" cy="30" rx="17" ry="5.5" opacity="0.5" />
+											<circle class="av-solid rs-t-planet" cx="117" cy="30" r="2.4" />
+										</g>
+										<circle class="av-solid" cx="22" cy="40" r="1.1" /><circle class="av-solid" cx="56" cy="18" r="1" />
+										<path class="av-line" d="M60 112 L36 158 M60 112 L84 158 M60 112 L60 158" />
+										<path class="av-line av-thin" d="M48 135 L72 135" opacity="0.7" />
+										<path class="av-line av-fill" d="M40.9 131.9 L33.1 122.7 L86.4 74.1 L98 87.9 Z" />
+										<ellipse class="av-line av-fill" cx="92.2" cy="81" rx="3.5" ry="9" transform="rotate(-40 92.2 81)" />
+										<path class="av-line av-thin" d="M72.5 107.3 L62.9 95.9 M50 118 L44 111" />
+										<path class="av-line av-fill" d="M34.5 121.5 L29.5 115.5 L33.8 111.9 L38.8 117.9 Z" />
+										<circle class="av-line av-fill" cx="60" cy="108" r="4.5" />
+									</svg>
+								</span>
+								<span class="rs-art-label">HISPEC</span>
+							</a>
+							<a class="rs-art" href="#p-mergers">
+								<span class="rs-art-pic">
+									<!-- Two spiral galaxies orbiting each other -->
+									<svg class="rs-galaxy" viewBox="0 0 120 160" aria-hidden="true">
+										<circle class="av-solid" cx="14" cy="60" r="1" /><circle class="av-solid" cx="104" cy="54" r="1.2" /><circle class="av-solid" cx="96" cy="140" r="0.9" /><circle class="av-solid" cx="20" cy="132" r="1" />
+										
+										<g class="rs-g-pair">
+											<g class="rs-g-a"><g transform="translate(40 92) rotate(-15)">
+												<path class="av-line" d="M-5 0 C-15 -2 -17 -11 -8 -14 M5 0 C15 2 17 11 8 14" />
+												<path class="av-line av-thin" d="M-8 -14 C0 -17 9 -14 12 -8 M8 14 C0 17 -9 14 -12 8" opacity="0.6" />
+												<ellipse class="av-line av-fill" cx="0" cy="0" rx="6" ry="4" />
+												<ellipse class="av-solid" cx="0" cy="0" rx="2.4" ry="1.6" />
+											</g></g>
+											<g class="rs-g-b"><g transform="translate(82 110) rotate(30) scale(0.8)">
+												<path class="av-line" d="M-5 0 C-15 -2 -17 -11 -8 -14 M5 0 C15 2 17 11 8 14" />
+												<path class="av-line av-thin" d="M-8 -14 C0 -17 9 -14 12 -8 M8 14 C0 17 -9 14 -12 8" opacity="0.6" />
+												<ellipse class="av-line av-fill" cx="0" cy="0" rx="6" ry="4" />
+												<ellipse class="av-solid" cx="0" cy="0" rx="2.4" ry="1.6" />
+											</g></g>
+										</g>
+									</svg>
+								</span>
+								<span class="rs-art-label">Galaxy mergers</span>
+							</a>
+							<a class="rs-art" href="#p-ao">
+								<span class="rs-art-pic">
+									<!-- An observatory dome that shoots a laser guide star into the sky -->
+									<svg class="rs-laser" viewBox="0 0 120 160" aria-hidden="true">
+										<circle class="av-solid" cx="24" cy="30" r="1" /><circle class="av-solid" cx="98" cy="48" r="1.1" />
+										<path class="rs-beam" d="M60 104 L60 16" />
+										<path class="av-solid rs-gstar" d="M60 7 L61.8 12.2 L67 14 L61.8 15.8 L60 21 L58.2 15.8 L53 14 L58.2 12.2 Z" />
+										<path class="av-line av-fill" d="M30 158 L30 128 L90 128 L90 158" />
+										<path class="av-line av-fill" d="M34 128 C34 100 86 100 86 128 Z" />
+										<path class="av-line av-thin" d="M56 104 L56 128 M64 104 L64 128" opacity="0.7" />
+										<path class="av-line av-thin" d="M46 140 L74 140 L74 158 M46 140 L46 158" opacity="0.7" />
+										<rect class="av-line av-fill" x="24" y="134" width="8" height="12" rx="1.5" />
+										<circle class="rs-btn" cx="28" cy="140" r="2.2" />
+									</svg>
+								</span>
+								<span class="rs-art-label">Adaptive optics</span>
+							</a>
+							<a class="rs-art" href="#p-supernovae">
+								<span class="rs-art-pic">
+									<!-- A star that explodes into a supernova remnant -->
+									<svg class="rs-supernova" viewBox="0 0 120 160" aria-hidden="true">
+										<circle class="av-solid" cx="18" cy="44" r="1" /><circle class="av-solid" cx="100" cy="30" r="1.2" /><circle class="av-solid" cx="104" cy="138" r="0.9" />
+										<g class="rs-sn-rem" opacity="0">
+											<path class="av-line av-thin" d="M38 88 C36 76 46 66 58 66 M70 68 C82 72 86 84 84 94 M84 104 C80 116 68 122 58 120 M48 118 C38 112 34 102 36 96" />
+											<path class="av-line av-thin" d="M44 86 C46 78 52 74 58 74 M76 90 C78 100 74 108 66 112" opacity="0.6" />
+											<circle class="av-solid" cx="60" cy="94" r="2.2" />
+										</g>
+										<path class="av-line av-thin rs-sn-debris" opacity="0" d="M60 70 L60 58 M77 77 L86 68 M84 94 L96 94 M77 111 L86 120 M60 118 L60 130 M43 111 L34 120 M36 94 L24 94 M43 77 L34 68" />
+										<circle class="av-line rs-sn-ring" cx="60" cy="94" r="14" opacity="0" />
+										<g class="rs-sn-star">
+											<path class="av-line av-thin" d="M60 76 L60 71 M72.7 81.3 L76.3 77.7 M78 94 L83 94 M72.7 106.7 L76.3 110.3 M60 112 L60 117 M47.3 106.7 L43.7 110.3 M42 94 L37 94 M47.3 81.3 L43.7 77.7" />
+											<circle class="av-line av-fill" cx="60" cy="94" r="13" />
+											<path class="av-line av-thin" d="M53 88 Q56 84 61 84" opacity="0.7" />
+										</g>
+										<circle class="av-solid rs-sn-flash" cx="60" cy="94" r="14" opacity="0" />
+									</svg>
+								</span>
+								<span class="rs-art-label">Supernovae</span>
+							</a>
+						</nav>
+					</div>
 
-						<h3>Publications</h3>
-						<p>Umiamaka, T.M., Barnes, J.E., &ldquo;Effects of Halo Anisotropy in Simulated Mergers of Disc Galaxies.&rdquo; In preparation for submission to the <em>Monthly Notices of the Royal Astronomical Society</em>.</p>
+					<div class="rs-panel">
+						<div class="rs-wrap">
 
-						<hr />
+							<p class="rs-group"><b>Graduate</b> &middot; Caltech</p>
 
-						<h2> Undergraduate Research</h2>
+							<section id="p-hispec" class="project wide">
+								<figure class="rs-figure">
+									<video class="rs-video" src="images/research/port-vortex.mp4" poster="images/research/port-vortex-poster.jpg" width="900" height="449" autoplay muted loop playsinline preload="metadata" aria-label="Animation of the PoRT testbed optical layout: on-axis star light is nulled at the fiber by a charge-1 vortex mask, while off-axis planet light couples into it"></video>
+								</figure>
+								<p class="rs-caption">The PoRT testbed with a charge-1 vortex mask: on-axis star light is nulled at the fiber, while off-axis planet light still couples in.</p>
+								<div class="rs-text">
+									<p class="rs-where">California Institute of Technology &middot; September 2025 &ndash; Present</p>
+									<h3>HISPEC FEI Testbed &amp; Nulling Mask Characterization</h3>
+									<p class="rs-mentor">Mentored by <a href="https://etlab.astro.caltech.edu/" target="_blank" rel="noopener">Dr. Dimitri Mawet</a> &amp; Dan Echeverri</p>
+								</div>
+								<div class="rs-text">
+									<ul class="rs-points">
+										<li>Leading installation and testing of nulling masks for HISPEC&rsquo;s Front-end Instrument (FEI).</li>
+										<li>Optimizing fiber coupling and measuring mask performance.</li>
+									</ul>
+									<ul class="rs-tags"><li>Instrumentation</li><li>Fiber injection</li><li>Nulling</li></ul>
+								</div>
+							</section>
 
-						<h3>Rebuilding the Calibration Setup Process for a High-order Deformable Mirror</h3>
-						<p><em>June 2024 &ndash; August 2024 &middot; Akamai Internship, W.M. Keck Observatory &middot; Mentored by Dr. Charlotte Guthery</em></p>
-						<ul>
-							<li>Ported the adaptive optics calibration setup scripts from IDL to Python using agile programming methods.</li>
-							<li>Wrote detailed RST/Sphinx documentation for the new calibration setup software.</li>
-							<li>Delivered a presentation to adaptive optics collaborators at the W.M. Keck Observatory and at the Akamai Internship Symposium.</li>
-						</ul>
+							<p class="rs-group"><b>Undergraduate</b> &middot; University of Hawai&#699;i</p>
 
-						<h3>Effects of Halo Anisotropy in Simulated Mergers of Disc Galaxies</h3>
-						<p><em>June 2023 &ndash; Present &middot; University of Hawai'i at Mānoa &amp; The Institute for Astronomy &middot; Mentored by Dr. Joshua Barnes</em></p>
-						<ul>
-							<li>Ran self-consistent N-body simulations of disc galaxy mergers.</li>
-							<li>Extracted the trajectories and tidal fractions of merging galaxies over time.</li>
-							<li>Wrote a final research paper on the findings; publication pending.</li>
-						</ul>
+							<section id="p-mergers" class="project wide">
+								<figure class="rs-figure">
+									<picture>
+										<source media="(max-width: 736px) and (prefers-reduced-motion: reduce)" srcset="images/research/halo-merger-stacked-poster.jpg?v=4" />
+										<source media="(max-width: 736px)" srcset="images/research/halo-merger-stacked.webp?v=4" width="560" height="680" />
+										<source media="(prefers-reduced-motion: reduce)" srcset="images/research/halo-merger-poster.jpg?v=4" />
+										<img class="rs-anim" src="images/research/halo-merger.webp?v=4" width="1208" height="360" alt="Animation of two disc galaxies merging, with an isotropic dark matter halo (left or top) and an anisotropic halo (right or bottom), from t = -1.5 to t = 7.5" />
+									</picture>
+								</figure>
+								<p class="rs-caption">Two disc galaxies colliding in self-consistent N-body simulations, comparing an isotropic and an anisotropic dark matter halo, from t = &minus;1.5 to 7.5.</p>
+								<div class="rs-text">
+									<p class="rs-where">UH M&#257;noa &amp; The Institute for Astronomy &middot; June 2023 &ndash; August 2025</p>
+									<h3>Effects of Halo Anisotropy in Simulated Mergers of Disc Galaxies</h3>
+									<p class="rs-mentor">Mentored by <a href="https://home.ifa.hawaii.edu/users/barnes/barnes.html" target="_blank" rel="noopener">Dr. Joshua Barnes</a></p>
+								</div>
+								<div class="rs-text">
+									<ul class="rs-points">
+										<li>Ran self-consistent N-body simulations of disc galaxy mergers.</li>
+										<li>Extracted the trajectories and tidal fractions of the merging galaxies over time.</li>
+										<li>Published the results in <em>Monthly Notices of the Royal Astronomical Society</em> (2025).</li>
+									</ul>
+									<ul class="rs-tags"><li>N-body simulations</li><li>Galaxy mergers</li><li>Dark matter halos</li></ul>
+								</div>
+							</section>
 
-						<h3>Machine Learning to Discover First Supernovae with the James Webb Space Telescope</h3>
-						<p><em>June 2021 &ndash; May 2024 &middot; University of Hawai'i at Mānoa &middot; Mentored by Dr. David Rubin</em></p>
-						<ul>
-							<li>Used mock data from the Vela Cosmological Simulations database to build a training dataset of images with randomly placed supernovae.</li>
-							<li>Trained a convolutional neural network (CNN) to detect Type Ia supernovae in mock images of galaxies and JWST data.</li>
-							<li>Presented the CNN's initial performance on mock data at the UHM Undergraduate Showcase.</li>
-						</ul>
+							<section id="p-ao" class="project flip">
+								<figure class="rs-figure rs-tall">
+									<img class="rs-shot" src="images/research/keck-calibration-gui.jpg" width="890" height="1134" alt="The calibration setup sequencer GUI, with run, stop and reset controls for each of the seven setup steps and a live logger below" />
+								</figure>
+								<div class="rs-text">
+									<p class="rs-where">W.M. Keck Observatory &middot; Akamai Internship &middot; June &ndash; August 2024</p>
+									<h3>Rebuilding the Calibration Setup Process for a High-order Deformable Mirror</h3>
+									<p class="rs-mentor">Mentored by <a href="https://www.charlotteguthery.com/about" target="_blank" rel="noopener">Dr. Charlotte Guthery</a></p>
+									<ul class="rs-points">
+										<li>Ported the adaptive optics calibration setup scripts from IDL to Python using agile programming methods.</li>
+										<li>Wrote detailed RST/Sphinx documentation for the new calibration setup software.</li>
+										<li>Presented to adaptive optics collaborators at Keck and at the Akamai Internship Symposium.</li>
+									</ul>
+									<ul class="rs-tags"><li>Adaptive optics</li><li>Python</li><li>Documentation</li></ul>
+								</div>
+							</section>
 
-						<hr />
+							<section id="p-supernovae" class="project">
+								<figure class="rs-figure">
+									<img class="rs-plot" src="images/research/supernova-cnn-confusion.png" width="1072" height="953" alt="Confusion matrix for the supernova CNN: 98% of images without a supernova and 96% of images with one are classified correctly" />
+								</figure>
+								<div class="rs-text">
+									<p class="rs-where">University of Hawai&#699;i at M&#257;noa &middot; June 2021 &ndash; May 2024</p>
+									<h3>Machine Learning to Discover First Supernovae with the James Webb Space Telescope</h3>
+									<p class="rs-mentor">Mentored by <a href="https://davidarnoldrubin.com/" target="_blank" rel="noopener">Dr. David Rubin</a></p>
+									<ul class="rs-points">
+										<li>Used mock data from the Vela Cosmological Simulations to build a training set of galaxy images with randomly placed supernovae.</li>
+										<li>Trained a convolutional neural network (CNN) to detect Type Ia supernovae in mock galaxy images and JWST data.</li>
+										<li>Presented the CNN&rsquo;s early performance at the UHM Undergraduate Showcase.</li>
+									</ul>
+									<ul class="rs-tags"><li>Machine learning</li><li>CNNs</li><li>JWST</li></ul>
+								</div>
+							</section>
 
-						<h2>Graduate Research</h2>
+							<section class="rs-pubs">
+								<h3>Publications</h3>
+								<ul>
+									<li>Guthery, C.E., Taylor, J., Cisse, M., et al. (incl. <strong>Umiamaka, T.M.</strong>), &ldquo;First on-sky results of the HAKA deformable mirror upgrade&rdquo;, <em>Proceedings of SPIE, Adaptive Optics Systems X</em>, August 2026, <a href="https://doi.org/10.1117/12.3098010" target="_blank" rel="noopener">doi:10.1117/12.3098010</a>.</li>
+									<li>Vincent, M., Guthery, C.E., Lilley, S., et al. (incl. <strong>Umiamaka, T.M.</strong>), &ldquo;High-order Advanced Keck Adaptive Optics (HAKA): results from lab integration and testing of the high-order deformable mirror&rdquo;, <em>Proceedings of SPIE, Adaptive Optics Systems X</em>, August 2026, <a href="https://doi.org/10.1117/12.3114518" target="_blank" rel="noopener">doi:10.1117/12.3114518</a>.</li>
+									<li><strong>Umiamaka, T.M.</strong>, Barnes, J.E., &ldquo;Effects of halo anisotropy on disc galaxy encounters&rdquo;, <em>Monthly Notices of the Royal Astronomical Society</em>, Volume 542, Issue 4, October 2025, Pages 2877&ndash;2891.</li>
+								</ul>
+							</section>
 
-						<footer class="major">
-							<ul class="actions">
-								<li><a href="mentors.html" class="button">Meet My Mentors</a></li>
-								<li><a href="cv.html" class="button">Full CV</a></li>
-							</ul>
-						</footer>
+							<nav class="ex-more" aria-label="Keep exploring">
+								<p class="ex-eyebrow">Keep exploring</p>
+								<h3 class="ex-title">Where to next?</h3>
+								<div class="ex-cards ex-three">
+									<a class="ex-card" href="about.html">
+										<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line" d="M32 16 C31 10 29 7 26 4" /><circle class="av-solid" cx="26" cy="3.5" r="2.4" /><path class="av-line" d="M10 34 L5 32 M54 34 L59 32" /><circle class="av-solid" cx="4" cy="31.6" r="1.6" /><circle class="av-solid" cx="60" cy="31.6" r="1.6" /><ellipse class="av-line av-fill" cx="32" cy="34" rx="22" ry="17" /><path class="av-line av-thin" d="M18 27 Q21 22 27 20.5" /><ellipse class="av-solid" cx="24.5" cy="35" rx="4.6" ry="5.8" /><ellipse class="av-solid" cx="39.5" cy="35" rx="4.6" ry="5.8" /><circle cx="26" cy="33" r="1.4" fill="#0b0d16" /><circle cx="41" cy="33" r="1.4" fill="#0b0d16" /><path class="av-line" d="M26.5 43.5 Q32 48 37.5 43.5" /><path class="av-solid" d="M53 8 L54.2 11.8 L58 13 L54.2 14.2 L53 18 L51.8 14.2 L48 13 L51.8 11.8 Z" /></svg>
+										<span class="ex-num">01</span>
+										<h3>About Me</h3>
+										<span class="ex-go">Visit &rarr;</span>
+									</a>
+									<a class="ex-card" href="mentors.html">
+										<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-solid" d="M55 2 L56.3 6.7 L61 8 L56.3 9.3 L55 14 L53.7 9.3 L49 8 L53.7 6.7 Z" /><circle class="av-solid" cx="61" cy="20" r="1" /><circle class="av-solid" cx="8" cy="12" r="1" /><path class="av-line av-fill" d="M31 42 L17 7 C24 17 36 20 47 15 Z" /><path class="av-line" d="M31 42 L17 7 M31 42 L47 15" /><path class="av-line av-thin" d="M28 33 C31 31 35 29 38 27 M25 25 C29 24 34 22 41 20" opacity="0.6" /><path class="av-line av-fill" d="M3 39 C5 43 8 44.5 11 44.5 L53 44.5 C56 44.5 59 43 61 39 C59 48.5 47 53 32 53 C17 53 5 48.5 3 39 Z" /><path class="av-line av-thin" d="M10 47.5 C20 49.5 44 49.5 54 47.5" opacity="0.6" /><path class="av-line av-thin" d="M1 58 C7 55 11 55 17 58 C23 61 27 61 33 58 C39 55 43 55 49 58 C55 61 59 61 63 59" /></svg>
+										<span class="ex-num">03</span>
+										<h3>Mentors</h3>
+										<span class="ex-go">Visit &rarr;</span>
+									</a>
+									<a class="ex-card" href="cv.html">
+										<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line av-fill" d="M14 6 L42 6 L52 16 L52 58 L14 58 Z" /><path class="av-line" d="M42 6 L42 16 L52 16" /><path class="av-line av-thin" d="M21 26 L45 26 M21 33 L45 33 M21 40 L39 40 M21 47 L43 47" /><circle class="av-line av-fill" cx="24" cy="16" r="4" /><path class="av-solid" d="M52 40 L53.6 44.4 L58 46 L53.6 47.6 L52 52 L50.4 47.6 L46 46 L50.4 44.4 Z" /></svg>
+										<span class="ex-num">04</span>
+										<h3>CV</h3>
+										<span class="ex-go">Visit &rarr;</span>
+									</a>
+								</div>
+							</nav>
+						</div>
 					</div>
 				</div>
 			<!-- Footer -->
@@ -150,6 +509,13 @@
 			<script src="assets/js/browser.min.js"></script>
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+			<script src="assets/js/main.js?v=25"></script>
+			<script src="assets/js/alien-visit.js?v=37"></script>
+			<script>
+				// Respect "reduce motion": leave the testbed video paused on its first frame
+				if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+				}
+			</script>
 	</body>
 </html>

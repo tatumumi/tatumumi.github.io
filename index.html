@@ -10,8 +10,9 @@
 		<title>Tatum Umiamaka</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/main.css?v=36" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<link rel="stylesheet" href="assets/css/alien-visit.css?v=35" />
 		<!-- Full-page background image (replaces the theme's black background) -->
 		<style>
 			html, body, #page-wrapper { background: transparent !important; }
@@ -20,10 +21,9 @@
 				top: 0; left: 0;
 				width: 100vw; height: 100vh;
 				z-index: -2;
-				background-image: url('images/The_Stars_Above_Maunakea_(_MG_7892-Panorama2-CC).jpg');
+				background-image: url('images/southern-cross-bg.jpg');
 				background-size: cover;
 				background-position: center center;
-				background-attachment: fixed;
 			}
 			#hero-overlay {
 				position: fixed;
@@ -41,20 +41,29 @@
 				background-image: none !important;
 				background-color: rgba(0,0,0,0.35) !important;
 			}
-			/* Center the name + bio now that the avatar photo is gone */
-			#banner .content {
-				text-align: center !important;
-			}
-			#banner .content header p {
-				max-width: 42em;
-				margin-left: auto;
-				margin-right: auto;
-			}
 			/* Explore section: a translucent deep-space-blue tint so the fixed photo
 			   keeps showing through as you scroll, instead of a solid panel that hides it */
 			#explore {
 				background: rgba(0, 0, 0, 0.55) !important;
 			}
+			/* ── Explore: four cards, each with a little hand-drawn icon ── */
+			#explore .ex-eyebrow {
+				font-size: 0.8em;
+				letter-spacing: 0.3em;
+				text-transform: uppercase;
+				color: #FD9B4F;
+				margin: 0 0 0.8em;
+			}
+			#explore header h2 {
+				font-size: clamp(2.2em, 4.5vw, 3.6em);
+				font-weight: 100;
+				letter-spacing: 0.04em;
+				line-height: 1.1;
+				margin: 0;
+			}
+			#explore header p:last-child { margin: 0.8em 0 0; color: rgba(255, 255, 255, 0.8); }
+			#explore header { margin-bottom: 3.5em; }
+			#explore header:after { display: none; }
 			#header { background: rgba(0, 0, 0, 0.965) !important; }
 			#footer { background: #000000 !important; }
 			#footer .icons .icon.alt:before { color: #000000 !important; }
@@ -91,22 +100,142 @@
 				color: #FD9B4F !important;
 			}
 			body.landing:before, body.landing:after { display: none !important; }
-			/* ── Maile divider images ── */
-			/* Adjust these values to reposition / resize the maile images */
-			.maile-divider {
+			/* ── Banner layout (arranged in layout-editor.html; positions are % of the screen) ── */
+			.visually-hidden {
+				position: absolute !important;
+				width: 1px; height: 1px;
+				overflow: hidden; clip: rect(0 0 0 0);
+				white-space: nowrap;
+			}
+			/* Photo + bio: one group, centered in the banner with equal space on both sides */
+			#banner .banner-intro {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				z-index: 2;
+				display: flex;
+				align-items: center;
+				gap: 2.23vw;
+				width: 60.04vw;
+			}
+			#banner .bio-pic {
+				flex: 0 0 18.17vw;
+				width: 18.17vw;
+				height: 18.17vw;
+				object-fit: cover;
+				border-radius: 50%;
+			}
+			#banner .bio-text {
+				flex: 1 1 auto;
+				margin: 0;
+				font-size: clamp(16px, 1.18vw, 27px);
+				font-weight: 100;
+				line-height: 1.75;
+				color: #ffffff;
+				text-align: center;
+			}
+			#banner .constellation-link {
+				position: absolute;
+				z-index: 2;
+				left: 82.91vw;
+				top: 86.99vh;
+				font-size: clamp(14px, 0.74vw, 16.8px);
+				letter-spacing: 0.05em;
+				color: #ffffff;
+				white-space: nowrap;
+				border-bottom: none !important;
+				text-decoration: none;
+				cursor: pointer;
+			}
+			/* Laptop-size screens: give the bio a little more room */
+			@media screen and (max-width: 1680px) {
+				#banner .banner-intro { width: 76vw; gap: 3vw; }
+				#banner .bio-pic { flex-basis: 22vw; width: 22vw; height: 22vw; }
+			}
+			/* Narrow screens: stack photo, bio and link down the middle */
+			@media screen and (max-width: 980px) {
+				#banner { padding: 6em 1.5em 5em; }
+				#banner:before { display: none; }
+				#banner .banner-intro {
+					position: relative;
+					left: auto; top: auto;
+					transform: none;
+					display: block;
+					width: auto;
+				}
+				#banner .bio-pic {
+					display: block;
+					width: min(60vw, 280px);
+					height: min(60vw, 280px);
+					margin: 0 auto;
+				}
+				#banner .bio-text { max-width: 36em; margin: 1.5em auto 0; font-size: 16px; }
+				#banner .constellation-link {
+					position: relative;
+					left: auto; top: auto;
+					display: table;
+					margin: 1.5em auto 0;
+				}
+			}
+
+			/* ── "About this constellation" popup ── */
+			.constellation-popup {
+				position: fixed; inset: 0;
+				z-index: 10100; /* above the theme's mobile title bar and menu */
+				display: flex; align-items: center; justify-content: center;
+				background: rgba(0, 0, 0, 0.6);
+				padding: 1.5em;
+			}
+			.constellation-popup[hidden] { display: none; }
+			.constellation-card {
+				position: relative;
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+				gap: 2em;
+				align-items: center;
+				width: min(68em, 100%);
+				max-height: calc(100vh - 3em);
+				overflow-y: auto;
+				background: rgba(12, 14, 24, 0.94);
+				border: 1px solid rgba(255, 255, 255, 0.2);
+				border-radius: 10px;
+				padding: 2em;
+				text-align: left;
+				box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+			}
+			.constellation-card figure { margin: 0; }
+			.constellation-card figure img {
 				display: block;
-				margin-left: auto;
-				margin-right: auto;
-				width: 700px;          /* ← change to resize */
+				width: 100%;
+				height: auto;
+				border-radius: 6px;
 			}
-			.maile-top {
-				margin-top: 0;         /* ← push down from top */
-				margin-bottom: 0.1em;    /* ← gap between image and name */
+			.constellation-card figcaption {
+				margin-top: 0.5em;
+				font-size: 0.8em;
+				line-height: 1.5;
+				color: rgba(255, 255, 255, 0.6);
 			}
-			.maile-bottom {
-				margin-top: 1em;       /* ← gap between paragraph and image */
-				margin-bottom: 0;      /* ← push up from bottom */
-				transform: scaleX(-1); /* ← flipped vertically */
+			.constellation-card h3 { margin: 0 0 0.7em; color: #fff; }
+			.constellation-card p { margin: 0 0 1em; font-size: 0.95em; line-height: 1.7; }
+			.constellation-card p:last-child { margin-bottom: 0; }
+			.constellation-close {
+				all: unset;
+				position: absolute; top: 0.35em; right: 0.6em;
+				font-size: 1.8em; line-height: 1; cursor: pointer;
+				color: rgba(255, 255, 255, 0.7);
+			}
+			.constellation-close:hover { color: #FD9B4F; }
+			@media screen and (max-width: 736px) {
+				.constellation-popup { padding: 0.75em; }
+				.constellation-card {
+					grid-template-columns: 1fr;
+					gap: 1.2em;
+					padding: 2.2em 1.2em 1.4em;
+					max-height: calc(100vh - 1.5em);
+				}
+				.constellation-card figure img { max-width: 22em; margin: 0 auto; }
 			}
 		</style>
 	</head>
@@ -116,10 +245,9 @@
 		<div id="page-wrapper">
 			<!-- Header -->
 				<header id="header">
-					<h1 id="logo"><a href="index.html">Tatum Umiamaka</a></h1>
+					<h1 id="logo"><a href="index.html" class="logo-hand"><img src="images/logo-handwritten.png?v=3" alt="Tatum Umiamaka" /></a></h1>
 					<nav id="nav">
 						<ul>
-							<li><a href="index.html">Home</a></li>
 							<li>
 								<a href="#">Menu</a>
 								<ul>
@@ -134,29 +262,64 @@
 				</header>
 			<!-- Banner -->
 				<section id="banner">
-					<div class="content">
-						<img src="images/maile_2.png" alt="Maile lei" class="maile-divider maile-top" />
-						<header>
-							<h2>Tatum Umiamaka</h2>
-							<p>Aloha kākou, I'm Tatum Umiamaka. I graduated from the University of Hawai'i at Mānoa in 2025 with a B.S. in Astrophysics and a B.A. in Information &amp; Computer Sciences. I'm now pursuing my Ph.D. at Caltech, advised by Dimitri Mawet in the Exoplanet Technology (ET) Lab. My research interests include high-contrast imaging techniques (vortex fiber nulling), giant exoplanets, adaptive optics, and scientific software.</p>
-						</header>
-						<img src="images/maile_2.png" alt="Maile lei" class="maile-divider maile-bottom" />
+					<h2 class="visually-hidden">Tatum Umiamaka</h2>
+					<div class="banner-intro">
+						<img src="images/bio_pic2.png" alt="Tatum Umiamaka" class="bio-pic" />
+						<p class="bio-text">Aloha kākou, I'm Tatum Umiamaka. I graduated from the University of Hawai'i at Mānoa in 2025 with a B.S. in Astrophysics and a B.A. in Information &amp; Computer Sciences. I'm now pursuing my Ph.D. at Caltech, advised by Dimitri Mawet in the Exoplanet Technology (ET) Lab. My research interests include high-contrast imaging techniques (vortex fiber nulling), giant exoplanets, adaptive optics, and scientific software.</p>
 					</div>
+					<a href="#constellation-popup" class="constellation-link" aria-haspopup="dialog">✦ About this constellation</a>
 					<a href="#explore" class="goto-next scrolly">Next</a>
 				</section>
+			<!-- About this constellation -->
+				<div id="constellation-popup" class="constellation-popup" role="dialog" aria-modal="true" aria-labelledby="constellation-title" hidden>
+					<div class="constellation-card">
+						<button type="button" class="constellation-close" aria-label="Close">×</button>
+						<figure>
+							<img src="images/southern-cross-annotated.webp" alt="Close-up of the background photo with lines joining the four stars of the Southern Cross" />
+							<figcaption>The four stars of Hānaiakamalama, joined to show the cross.</figcaption>
+						</figure>
+						<div>
+							<h3 id="constellation-title">Hānaiakamalama · the Southern Cross</h3>
+							<p>The four bright blue stars at the center of this image form Crux, the Southern Cross, known in Hawaiian as Hānaiakamalama. Beside it lies the Coalsack Nebula, a dark cloud of dust about 600 light years away that blocks the light of the stars behind it. To the left shine Alpha and Beta Centauri. Alpha Centauri is the closest star system to our Sun, just over 4 light years away, while Beta Centauri is a group of hot blue giant stars much farther off. On the right glows the pink Carina Nebula, a huge cloud of gas where new stars are being born, about 7,500 light years from Earth.</p>
+							<p>Shaped like a kite, Hānaiakamalama has top and bottom stars that always point south, and early Polynesian voyagers used it to find their way across the ocean. Sailing north from Tahiti, navigators watched the cross sink lower and lower each night. At the latitude of Hawaiʻi, the gap between the top and bottom stars, about 6 degrees, matches the gap between the bottom star and the horizon. Together with Hōkūleʻa, the star that passes directly overhead, this told navigators they had reached Hawaiʻi.</p>
+							<p>Welcome home. E komo mai.</p>
+						</div>
+					</div>
+				</div>
 			<!-- Explore -->
 				<section id="explore" class="wrapper style2 special fade">
 					<div class="container">
 						<header>
-							<h2>Explore</h2>
+							<p class="ex-eyebrow">Explore</p>
+							<h2>Take a look around</h2>
 							<p>My background, research, mentors, and CV</p>
 						</header>
-						<ul class="actions special">
-							<li><a href="about.html" class="button">About Me</a></li>
-							<li><a href="research.html" class="button">Research</a></li>
-							<li><a href="mentors.html" class="button">Mentors</a></li>
-							<li><a href="cv.html" class="button">CV</a></li>
-						</ul>
+						<nav class="ex-cards" aria-label="Explore the site">
+							<a class="ex-card" href="about.html">
+								<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line" d="M32 16 C31 10 29 7 26 4" /><circle class="av-solid" cx="26" cy="3.5" r="2.4" /><path class="av-line" d="M10 34 L5 32 M54 34 L59 32" /><circle class="av-solid" cx="4" cy="31.6" r="1.6" /><circle class="av-solid" cx="60" cy="31.6" r="1.6" /><ellipse class="av-line av-fill" cx="32" cy="34" rx="22" ry="17" /><path class="av-line av-thin" d="M18 27 Q21 22 27 20.5" /><ellipse class="av-solid" cx="24.5" cy="35" rx="4.6" ry="5.8" /><ellipse class="av-solid" cx="39.5" cy="35" rx="4.6" ry="5.8" /><circle cx="26" cy="33" r="1.4" fill="#0b0d16" /><circle cx="41" cy="33" r="1.4" fill="#0b0d16" /><path class="av-line" d="M26.5 43.5 Q32 48 37.5 43.5" /><path class="av-solid" d="M53 8 L54.2 11.8 L58 13 L54.2 14.2 L53 18 L51.8 14.2 L48 13 L51.8 11.8 Z" /></svg>
+								<span class="ex-num">01</span>
+								<h3>About Me</h3>
+								<span class="ex-go">Visit &rarr;</span>
+							</a>
+							<a class="ex-card" href="research.html">
+								<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line" d="M32 36 L20 60 M32 36 L44 60 M32 36 L32 60" /><g transform="translate(36 33) rotate(-32)"><path class="av-line av-fill" d="M-4 -4 L-4 4 L10 3.4 L10 -3.4 Z" /><path class="av-line av-fill" d="M-4 -5.6 L-26 -7 L-26 7 L-4 5.6 Z" /><ellipse class="av-line av-fill" cx="-26" cy="0" rx="2.6" ry="7.6" /><ellipse class="av-line av-fill" cx="10.5" cy="0" rx="1.6" ry="3.6" /></g><circle class="av-line av-fill" cx="32" cy="36" r="2.4" /><path class="av-solid" d="M10 8 L11.2 11.8 L15 13 L11.2 14.2 L10 18 L8.8 14.2 L5 13 L8.8 11.8 Z" /><circle class="av-solid" cx="22" cy="6" r="1.3" /><circle class="av-solid" cx="4" cy="24" r="1.1" /></svg>
+								<span class="ex-num">02</span>
+								<h3>Research</h3>
+								<span class="ex-go">Visit &rarr;</span>
+							</a>
+							<a class="ex-card" href="mentors.html">
+								<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-solid" d="M55 2 L56.3 6.7 L61 8 L56.3 9.3 L55 14 L53.7 9.3 L49 8 L53.7 6.7 Z" /><circle class="av-solid" cx="61" cy="20" r="1" /><circle class="av-solid" cx="8" cy="12" r="1" /><path class="av-line av-fill" d="M31 42 L17 7 C24 17 36 20 47 15 Z" /><path class="av-line" d="M31 42 L17 7 M31 42 L47 15" /><path class="av-line av-thin" d="M28 33 C31 31 35 29 38 27 M25 25 C29 24 34 22 41 20" opacity="0.6" /><path class="av-line av-fill" d="M3 39 C5 43 8 44.5 11 44.5 L53 44.5 C56 44.5 59 43 61 39 C59 48.5 47 53 32 53 C17 53 5 48.5 3 39 Z" /><path class="av-line av-thin" d="M10 47.5 C20 49.5 44 49.5 54 47.5" opacity="0.6" /><path class="av-line av-thin" d="M1 58 C7 55 11 55 17 58 C23 61 27 61 33 58 C39 55 43 55 49 58 C55 61 59 61 63 59" /></svg>
+								<span class="ex-num">03</span>
+								<h3>Mentors</h3>
+								<span class="ex-go">Visit &rarr;</span>
+							</a>
+							<a class="ex-card" href="cv.html">
+								<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line av-fill" d="M14 6 L42 6 L52 16 L52 58 L14 58 Z" /><path class="av-line" d="M42 6 L42 16 L52 16" /><path class="av-line av-thin" d="M21 26 L45 26 M21 33 L45 33 M21 40 L39 40 M21 47 L43 47" /><circle class="av-line av-fill" cx="24" cy="16" r="4" /><path class="av-solid" d="M52 40 L53.6 44.4 L58 46 L53.6 47.6 L52 52 L50.4 47.6 L46 46 L50.4 44.4 Z" /></svg>
+								<span class="ex-num">04</span>
+								<h3>CV</h3>
+								<span class="ex-go">Visit &rarr;</span>
+							</a>
+						</nav>
 					</div>
 				</section>
 			<!-- Footer -->
@@ -178,6 +341,31 @@
 			<script src="assets/js/browser.min.js"></script>
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+			<script src="assets/js/main.js?v=25"></script>
+			<script src="assets/js/alien-visit.js?v=37"></script>
+			<script>
+				// "About this constellation" popup
+				(function () {
+					var link = document.querySelector('.constellation-link');
+					var popup = document.getElementById('constellation-popup');
+					if (!link || !popup) return;
+					var closeBtn = popup.querySelector('.constellation-close');
+					function open(e) {
+						if (e) e.preventDefault();
+						popup.hidden = false;
+						document.body.style.overflow = 'hidden';
+						closeBtn.focus();
+					}
+					function close() {
+						popup.hidden = true;
+						document.body.style.overflow = '';
+						link.focus();
+					}
+					link.addEventListener('click', open);
+					closeBtn.addEventListener('click', close);
+					popup.addEventListener('click', function (e) { if (e.target === popup) close(); });
+					document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !popup.hidden) close(); });
+				})();
+			</script>
 	</body>
 </html>

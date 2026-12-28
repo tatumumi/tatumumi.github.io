@@ -10,33 +10,48 @@
 		<title>Mentors - Tatum Umiamaka</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/main.css?v=36" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<link rel="stylesheet" href="assets/css/alien-visit.css?v=35" />
 		<!-- Astronomy blue accent -- replaces the theme's pink/red hover + primary-button color -->
 		<style>
+			/* ── Site-wide look (shared with the other pages) ── */
+			html, body, #page-wrapper { background: transparent !important; }
+			/* Same starry background as the home page, with a darker film over it */
+			#hero-background {
+				position: fixed;
+				top: 0; left: 0;
+				width: 100vw; height: 100vh;
+				z-index: -2;
+				background-image: url('images/southern-cross-bg.jpg');
+				background-size: cover;
+				background-position: center center;
+			}
+			#hero-overlay {
+				position: fixed;
+				top: 0; left: 0;
+				width: 100vw; height: 100vh;
+				background: rgba(0, 0, 0, 0.72);
+				z-index: -1;
+				pointer-events: none;
+			}
+			#header { background: rgba(0, 0, 0, 0.965) !important; }
+			#footer { background: #000000 !important; }
+			#footer .icons .icon.alt:before { color: #000000 !important; }
 			a:hover {
 				color: #FD9B4F !important;
 				border-bottom-color: transparent;
 			}
-			.button:hover, .button:active,
-			input[type="submit"]:hover, input[type="submit"]:active,
-			input[type="reset"]:hover, input[type="reset"]:active,
-			input[type="button"]:hover, input[type="button"]:active {
+			.button:hover, .button:active {
 				box-shadow: inset 0 0 0 1px #FD9B4F, 0 0 10px 1px rgba(253, 155, 79, 0.6) !important;
 				color: #FD9B4F !important;
 			}
-			.button.primary,
-			input[type="submit"].primary,
-			input[type="reset"].primary,
-			input[type="button"].primary {
+			.button.primary {
 				background-color: #FD9B4F !important;
 				box-shadow: none !important;
 				color: #ffffff !important;
 			}
-			.button.primary:hover, .button.primary:active,
-			input[type="submit"].primary:hover, input[type="submit"].primary:active,
-			input[type="reset"].primary:hover, input[type="reset"].primary:active,
-			input[type="button"].primary:hover, input[type="button"].primary:active {
+			.button.primary:hover, .button.primary:active {
 				background-color: #FD9B4F !important;
 				box-shadow: 0 0 14px 2px rgba(253, 155, 79, 0.8) !important;
 				color: #ffffff !important;
@@ -45,16 +60,147 @@
 			#header nav ul li.active > a, #header nav ul li.active > span {
 				color: #FD9B4F !important;
 			}
+
+			/* ── Mentors page (styled like the About page) ── */
+			:root { --accent: #FD9B4F; --panel: rgba(8, 10, 18, 0.86); --line: rgba(255, 255, 255, 0.14); }
+
+			#main.mt-page { padding: 6em 0 0 0; }
+			.mt-page .container { width: min(64em, 90vw); }
+
+			/* Team photo: rounded, with a soft shadow and an offset outline, like the About portrait */
+			.team-figure {
+				position: relative;
+				isolation: isolate;
+				max-width: 960px;
+				margin: 0 auto 4.5em auto;
+			}
+			.team-figure img {
+				display: block;
+				width: 100%;
+				border-radius: 12px;
+				box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+			}
+			.team-figure:after {
+				content: '';
+				position: absolute;
+				inset: 1.2em -1.2em -1.2em 1.2em;
+				border: 1px solid var(--accent);
+				border-radius: 12px;
+				z-index: -1;
+			}
+
+			/* Title block, like the About page's hero: orange eyebrow, thin large title, soft subtitle */
+			#main header.major {
+				text-align: center;
+				margin: 0 0 3.5em 0;
+				text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+			}
+			#main header.major:after { display: none; }
+			.mt-eyebrow {
+				font-size: 0.8em;
+				letter-spacing: 0.3em;
+				text-transform: uppercase;
+				color: var(--accent);
+				margin: 0 0 0.8em;
+			}
+			#main header.major h2 {
+				font-size: clamp(2.6em, 6vw, 4.5em);
+				font-weight: 100;
+				letter-spacing: 0.04em;
+				line-height: 1.1;
+				margin: 0;
+			}
+			.mt-sub {
+				max-width: 40em;
+				margin: 1.1em auto 0;
+				font-size: 1.15em;
+				line-height: 1.75;
+				color: rgba(255, 255, 255, 0.85);
+			}
+
+			/* The dark panel with one section per mentor, divided by hairlines */
+			.mt-panel {
+				background: var(--panel);
+				padding: 4.5em 0 4em;
+			}
+			.mt-wrap { width: min(64em, 90vw); margin: 0 auto; }
+			.mentor {
+				display: grid;
+				grid-template-columns: 11em minmax(0, 1fr) 5.6em;
+				gap: 3em;
+				align-items: center;
+				padding: 3.25em 0;
+				border-top: 1px solid var(--line);
+			}
+			.mentor:first-child { border-top: none; padding-top: 0; }
+
+			/* Each photo hangs in a white frame: rounded photo, soft shadow, offset white outline */
+			.mentor-frame { position: relative; isolation: isolate; margin: 0 1em 1em 0; }
+			.mentor-photo {
+				display: block;
+				width: 100%;
+				aspect-ratio: 1 / 1;
+				object-fit: cover;
+				border-radius: 12px;
+				box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+			}
+			.mentor-frame:after {
+				content: '';
+				position: absolute;
+				inset: 0.8em -0.8em -0.8em 0.8em;
+				border: 1.5px solid rgba(255, 255, 255, 0.85);
+				border-radius: 12px;
+				z-index: -1;
+			}
+
+			.mentor-where {
+				margin: 0 0 0.6em;
+				font-size: 0.8em;
+				letter-spacing: 0.2em;
+				line-height: 1.7;
+				text-transform: uppercase;
+				color: var(--accent);
+			}
+			.mentor h3 { margin: 0 0 0.45em; font-size: 1.9em; font-weight: 300; }
+			.mentor-text p:last-child { margin: 0; font-size: 1.1em; line-height: 1.85; color: rgba(255, 255, 255, 0.85); }
+
+			/* Each mentor's alien stands to the right of their text */
+			.mentor-alien { display: block; width: 5.6em; height: 6.35em; }
+
+			.mt-cta { text-align: center; padding-top: 3.5em; border-top: 1px solid var(--line); }
+			.mt-cta p { margin-bottom: 1.4em; }
+			.mt-cta .actions { justify-content: center; }
+
+			/* ── Smaller screens ── */
+			@media screen and (max-width: 980px) {
+				.mentor { grid-template-columns: 9em minmax(0, 1fr) 5.6em; gap: 2em; }
+			}
+			@media screen and (max-width: 736px) {
+				#main.mt-page { padding-top: 4em; }
+				.team-figure { margin-bottom: 3.5em; }
+				.team-figure:after { inset: 0.8em -0.8em -0.8em 0.8em; }
+				#main header.major { margin-bottom: 2.5em; }
+				.mt-panel { padding-top: 3.5em; }
+				.mentor {
+					grid-template-columns: minmax(0, 1fr);
+					justify-items: center;
+					text-align: center;
+					gap: 1.5em;
+				}
+				.mentor-frame { width: 10em; }
+				.mentor h3 { font-size: 1.7em; }
+			}
 		</style>
 	</head>
 	<body class="is-preload">
+		<div id="hero-background"></div>
+		<div id="hero-overlay"></div>
 		<div id="page-wrapper">
 			<!-- Header -->
 				<header id="header">
-					<h1 id="logo"><a href="index.html">Tatum Umiamaka</a></h1>
+					<h1 id="logo"><a href="index.html" class="logo-hand"><img src="images/logo-handwritten.png?v=3" alt="Tatum Umiamaka" /></a></h1>
 					<nav id="nav">
 						<ul>
-							<li><a href="index.html">Home</a></li>
 							<li>
 								<a href="#">Menu</a>
 								<ul>
@@ -68,41 +214,93 @@
 					</nav>
 				</header>
 			<!-- Main -->
-				<div id="main" class="wrapper style1">
+				<div id="main" class="wrapper style1 mt-page">
 					<div class="container">
+						<figure class="team-figure">
+							<img src="images/tatum-akamai-team.jpg" alt="Tatum with the adaptive optics team at the W.M. Keck Observatory" />
+						</figure>
+
 						<header class="major">
-							<h2>Mentors</h2>
-							<p>Grateful for the guidance along the way</p>
+							<p class="mt-eyebrow">Mahalo</p>
+							<h2>My Mentors</h2>
+							<p class="mt-sub">I've been lucky to work with mentors across observatories, universities, and internships. Here are a few who have shaped my path so far &mdash; more to come as I settle into my Ph.D. at Caltech.</p>
 						</header>
+					</div>
 
-						<div class="row gtr-150">
-							<div class="col-4 col-12-medium">
-								<span class="image fit"><img src="images/tatum-akamai-team.jpg" alt="Tatum with the Akamai Internship team at the W.M. Keck Observatory" /></span>
-							</div>
-							<div class="col-8 col-12-medium imp-medium">
-								<p>I've been lucky to work with mentors across observatories, universities, and internships. Here are a few who have shaped my path so far &mdash; more to come as I settle into my Ph.D. at Caltech.</p>
-							</div>
+					<div class="mt-panel">
+						<div class="mt-wrap">
+
+							<section class="mentor">
+								<figure class="mentor-frame">
+									<img class="mentor-photo" src="images/mentors/charlotte-guthery.jpg" alt="Dr. Charlotte Guthery" />
+								</figure>
+								<div class="mentor-text">
+									<p class="mentor-where">W.M. Keck Observatory &middot; Akamai Internship, June &ndash; August 2024</p>
+									<h3>Dr. Charlotte Guthery</h3>
+									<p>Mentored my work rebuilding the calibration setup process for a high-order deformable mirror, including porting adaptive optics calibration scripts from IDL to Python and documenting the new software.</p>
+								</div>
+								<a class="mentor-alien" href="https://www.charlotteguthery.com/about" target="_blank" rel="noopener" data-girl title="Visit Charlotte's website" aria-label="Visit Dr. Charlotte Guthery's website"></a>
+							</section>
+							<section class="mentor">
+								<figure class="mentor-frame">
+									<img class="mentor-photo" src="images/mentors/joshua-barnes.jpg" alt="Dr. Joshua Barnes" style="object-position: 50% 40%;" />
+								</figure>
+								<div class="mentor-text">
+									<p class="mentor-where">University of Hawai'i at Mānoa &amp; The Institute for Astronomy &middot; June 2023 &ndash; August 2025</p>
+									<h3>Dr. Joshua Barnes</h3>
+									<p>Mentored my research on the effects of halo anisotropy in simulated mergers of disc galaxies.</p>
+								</div>
+								<a class="mentor-alien" href="https://home.ifa.hawaii.edu/users/barnes/barnes.html" target="_blank" rel="noopener" title="Visit Joshua's website" aria-label="Visit Dr. Joshua Barnes's website"></a>
+							</section>
+							<section class="mentor">
+								<figure class="mentor-frame">
+									<img class="mentor-photo" src="images/mentors/david-rubin.jpg" alt="Dr. David Rubin" style="object-position: 50% 35%;" />
+								</figure>
+								<div class="mentor-text">
+									<p class="mentor-where">University of Hawai'i at Mānoa &middot; June 2021 &ndash; May 2024</p>
+									<h3>Dr. David Rubin</h3>
+									<p>Mentored my project using machine learning to discover the first supernovae with the James Webb Space Telescope, including training a CNN to detect Type Ia supernovae.</p>
+								</div>
+								<a class="mentor-alien" href="https://davidarnoldrubin.com/" target="_blank" rel="noopener" title="Visit David's website" aria-label="Visit Dr. David Rubin's website"></a>
+							</section>
+							<section class="mentor">
+								<figure class="mentor-frame">
+									<img class="mentor-photo" src="images/mentors/dimitri-mawet.jpg" alt="Dr. Dimitri Mawet" style="object-position: 45% 30%;" />
+								</figure>
+								<div class="mentor-text">
+									<p class="mentor-where">California Institute of Technology &middot; Ph.D. Advisor</p>
+									<h3>Dr. Dimitri Mawet</h3>
+									<p>Advises my Ph.D. research in the Exoplanet Technology (ET) Lab at Caltech, where I work on high-contrast imaging techniques, including vortex fiber nulling, for imaging and characterizing exoplanets.</p>
+								</div>
+								<a class="mentor-alien" href="https://etlab.astro.caltech.edu/" target="_blank" rel="noopener" title="Visit Dimitri's website" aria-label="Visit Dr. Dimitri Mawet's website"></a>
+							</section>
+
+							<nav class="ex-more" aria-label="Keep exploring">
+								<p class="ex-eyebrow">Keep exploring</p>
+								<h3 class="ex-title">Where to next?</h3>
+								<div class="ex-cards ex-three">
+									<a class="ex-card" href="about.html">
+										<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line" d="M32 16 C31 10 29 7 26 4" /><circle class="av-solid" cx="26" cy="3.5" r="2.4" /><path class="av-line" d="M10 34 L5 32 M54 34 L59 32" /><circle class="av-solid" cx="4" cy="31.6" r="1.6" /><circle class="av-solid" cx="60" cy="31.6" r="1.6" /><ellipse class="av-line av-fill" cx="32" cy="34" rx="22" ry="17" /><path class="av-line av-thin" d="M18 27 Q21 22 27 20.5" /><ellipse class="av-solid" cx="24.5" cy="35" rx="4.6" ry="5.8" /><ellipse class="av-solid" cx="39.5" cy="35" rx="4.6" ry="5.8" /><circle cx="26" cy="33" r="1.4" fill="#0b0d16" /><circle cx="41" cy="33" r="1.4" fill="#0b0d16" /><path class="av-line" d="M26.5 43.5 Q32 48 37.5 43.5" /><path class="av-solid" d="M53 8 L54.2 11.8 L58 13 L54.2 14.2 L53 18 L51.8 14.2 L48 13 L51.8 11.8 Z" /></svg>
+										<span class="ex-num">01</span>
+										<h3>About Me</h3>
+										<span class="ex-go">Visit &rarr;</span>
+									</a>
+									<a class="ex-card" href="research.html">
+										<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line" d="M32 36 L20 60 M32 36 L44 60 M32 36 L32 60" /><g transform="translate(36 33) rotate(-32)"><path class="av-line av-fill" d="M-4 -4 L-4 4 L10 3.4 L10 -3.4 Z" /><path class="av-line av-fill" d="M-4 -5.6 L-26 -7 L-26 7 L-4 5.6 Z" /><ellipse class="av-line av-fill" cx="-26" cy="0" rx="2.6" ry="7.6" /><ellipse class="av-line av-fill" cx="10.5" cy="0" rx="1.6" ry="3.6" /></g><circle class="av-line av-fill" cx="32" cy="36" r="2.4" /><path class="av-solid" d="M10 8 L11.2 11.8 L15 13 L11.2 14.2 L10 18 L8.8 14.2 L5 13 L8.8 11.8 Z" /><circle class="av-solid" cx="22" cy="6" r="1.3" /><circle class="av-solid" cx="4" cy="24" r="1.1" /></svg>
+										<span class="ex-num">02</span>
+										<h3>Research</h3>
+										<span class="ex-go">Visit &rarr;</span>
+									</a>
+									<a class="ex-card" href="cv.html">
+										<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line av-fill" d="M14 6 L42 6 L52 16 L52 58 L14 58 Z" /><path class="av-line" d="M42 6 L42 16 L52 16" /><path class="av-line av-thin" d="M21 26 L45 26 M21 33 L45 33 M21 40 L39 40 M21 47 L43 47" /><circle class="av-line av-fill" cx="24" cy="16" r="4" /><path class="av-solid" d="M52 40 L53.6 44.4 L58 46 L53.6 47.6 L52 52 L50.4 47.6 L46 46 L50.4 44.4 Z" /></svg>
+										<span class="ex-num">04</span>
+										<h3>CV</h3>
+										<span class="ex-go">Visit &rarr;</span>
+									</a>
+								</div>
+							</nav>
+
 						</div>
-
-						<hr />
-
-						<h3>Dr. Charlotte Guthery</h3>
-						<p><em>W.M. Keck Observatory &middot; Akamai Internship, June &ndash; August 2024</em></p>
-						<p>Mentored my work rebuilding the calibration setup process for a high-order deformable mirror, including porting adaptive optics calibration scripts from IDL to Python and documenting the new software.</p>
-
-						<h3>Dr. Joshua Barnes</h3>
-						<p><em>University of Hawai'i at Mānoa &amp; The Institute for Astronomy &middot; June 2023 &ndash; Present</em></p>
-						<p>Mentored my research on the effects of halo anisotropy in simulated mergers of disc galaxies, which grew into a paper in preparation for submission to MNRAS.</p>
-
-						<h3>Dr. David Rubin</h3>
-						<p><em>University of Hawai'i at Mānoa &middot; June 2021 &ndash; May 2024</em></p>
-						<p>Mentored my project using machine learning to discover the first supernovae with the James Webb Space Telescope, including training a CNN to detect Type Ia supernovae.</p>
-
-						<footer class="major">
-							<ul class="actions">
-								<li><a href="research.html" class="button">See the Research</a></li>
-							</ul>
-						</footer>
 					</div>
 				</div>
 			<!-- Footer -->
@@ -123,6 +321,7 @@
 			<script src="assets/js/browser.min.js"></script>
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+			<script src="assets/js/main.js?v=25"></script>
+			<script src="assets/js/alien-visit.js?v=37"></script>
 	</body>
 </html>

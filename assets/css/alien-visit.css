@@ -1,0 +1,290 @@
+/* Alien visit: a white line-art flying saucer flies in, the alien hops out and throws a shaka,
+   then flies off.
+   Used by index.html, about.html and mentors.html together with assets/js/alien-visit.js. */
+.av-stage {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	pointer-events: none;
+	overflow: hidden;
+}
+/* The ship is laid out around (0,0) = its spot on the ground, then moved and scaled. */
+.av-ship {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	transform-origin: 0 0;
+}
+.av-ship { will-change: transform, opacity; }
+.av-ufo,
+.av-alien {
+	position: absolute;
+	overflow: visible;
+}
+.av-ufo   { width: 130px; height: 102px; left: -65px; top: -95.5px; z-index: 2; }
+.av-alien { width: 104px; height: 118px; left: -52px; top: -103px; z-index: 1; opacity: 0; /* hidden while aboard */
+            transform-origin: 50% 88%; }
+
+.av-line {
+	fill: none;
+	stroke: #ffffff;
+	stroke-width: 2.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.av-thin { stroke-width: 1.5; }
+.av-sketch { stroke-width: 1.1; opacity: 0.45; }
+.av-fill { fill: #0b0d16; }
+.av-solid { fill: #ffffff; stroke: none; }
+/* The hand is drawn at 0.6 scale, so its lines are thicker to match the rest */
+.av-hand .av-line { stroke-width: 4.2; }
+.av-hand .av-thin { stroke-width: 2.4; }
+
+/* Glow under the saucer while it flies */
+.av-glow { opacity: 0; transition: opacity 0.25s; transform-box: fill-box; transform-origin: 50% 0; }
+.av-ship.av-engine .av-glow { opacity: 1; animation: av-flicker 0.14s ease-in-out infinite alternate; }
+@keyframes av-flicker { from { transform: scaleY(0.75); opacity: 0.7; } to { transform: scaleY(1.15); opacity: 1; } }
+
+/* Little pilot in the dome while the alien is aboard */
+.av-pilot { transition: opacity 0.2s; }
+.av-ship.av-out .av-pilot { opacity: 0; }
+
+/* Shaka: the raised arm swings up from the shoulder; the hand shakes at the wrist */
+.av-shaka { opacity: 0; transform-box: view-box; transform-origin: 57px 78px; }
+.av-hand { transform-box: view-box; transform-origin: 83px 68px; }
+
+/* Sparkles around the shaka */
+.av-sparkle { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+/* A stage that stays put on the screen (About page fishing line) */
+.av-stage.av-stage-fixed { position: fixed; z-index: 9000; }
+
+
+/* ---------- Mentors page: an alien standing beside each mentor's photo ----------
+   Each one is a link to that mentor's website, and waves when hovered. */
+.mentor-alien .av-alien {
+	position: static;
+	display: block;
+	width: 100%;
+	height: 100%;
+	opacity: 1;
+	transform-origin: 50% 87%;
+}
+.mentor-alien { border-bottom: 0 !important; outline-offset: 4px; }
+.mentor-alien.av-away { visibility: hidden; }
+.mentor-alien.av-land .av-alien { animation: av-land 0.4s ease-out; }
+@keyframes av-land {
+	0%   { transform: scale(1.08, 0.88); }
+	60%  { transform: scale(0.97, 1.04); }
+	100% { transform: none; }
+}
+
+/* The waving arm swings from the shoulder and the hand rocks at the wrist */
+.av-wave { display: none; transform-box: view-box; transform-origin: 57px 78px; }
+.av-wave-hand { transform-box: view-box; transform-origin: 83px 68px; }
+.av-wave-hand .av-line { stroke-width: 4.2; }
+.mentor-alien:hover .av-rest,
+.mentor-alien:focus-visible .av-rest { display: none; }
+.mentor-alien:hover .av-wave,
+.mentor-alien:focus-visible .av-wave { display: inline; animation: av-arm-up 0.25s ease-out; }
+.mentor-alien:hover .av-wave-hand,
+.mentor-alien:focus-visible .av-wave-hand { animation: av-hand-wave 0.42s ease-in-out infinite alternate; }
+@keyframes av-arm-up { from { transform: rotate(70deg); } to { transform: none; } }
+@keyframes av-hand-wave { from { transform: rotate(-24deg); } to { transform: rotate(20deg); } }
+@media (prefers-reduced-motion: reduce) {
+	.mentor-alien:hover .av-wave-hand,
+	.mentor-alien:hover .av-wave,
+	.mentor-alien.av-land .av-alien { animation: none; }
+}
+/* "Click me!" speech bubble that pops up beside the alien's head while it waves: a dark bubble with a
+   wobbly white outline (to match the hand-drawn lines) and a little tail pointing at the alien. */
+.mentor-alien { position: relative; }
+.mentor-alien::after,
+.mentor-alien::before {
+	position: absolute;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.15s ease-out, transform 0.2s cubic-bezier(.3,1.5,.6,1);
+}
+.mentor-alien::after {
+	content: 'Click me!';
+	right: 58%;
+	bottom: 86%;
+	z-index: 1;
+	padding: 0.3em 0.8em 0.35em;
+	background: #0b0d16;
+	border: 2px solid #ffffff;
+	border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+	color: #ffffff;
+	font-size: 0.8em;
+	font-weight: 400;
+	letter-spacing: 0.03em;
+	line-height: 1.4;
+	white-space: nowrap;
+	transform: translate(10px, 8px) scale(0.6);
+	transform-origin: 100% 100%;
+}
+.mentor-alien::before {
+	content: '';
+	right: calc(58% + 0.45em);
+	bottom: calc(86% - 0.3em);
+	z-index: 2;
+	width: 0.6em;
+	height: 0.6em;
+	background: #0b0d16;
+	border-right: 2px solid #ffffff;
+	border-bottom: 2px solid #ffffff;
+	transform: translate(10px, 8px) rotate(20deg) skewX(25deg) scale(0.6);
+}
+.mentor-alien:hover::after,
+.mentor-alien:focus-visible::after { opacity: 1; transform: none; }
+.mentor-alien:hover::before,
+.mentor-alien:focus-visible::before { opacity: 1; transform: rotate(20deg) skewX(25deg); }
+@media (prefers-reduced-motion: reduce) {
+	.mentor-alien::after, .mentor-alien::before { transition: none; }
+}
+
+/* No ground line (it read like a link underline) and no underline on the link itself */
+.mentor-alien .av-ground { display: none; }
+.mentor-alien, .mentor-alien:hover { text-decoration: none; border: 0 !important; box-shadow: none; }
+
+/* ---------- Mentors page: the outrigger canoe and the water ---------- */
+.av-boat, .av-bob, .av-seat {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	transform-origin: 0 0;
+}
+.av-boat { will-change: transform; }
+.av-bob { animation: av-bob 2.6s ease-in-out infinite alternate; }
+@keyframes av-bob {
+	from { transform: translateY(2px) rotate(-0.8deg); }
+	to   { transform: translateY(-3px) rotate(0.8deg); }
+}
+.av-hull { position: absolute; left: -320px; top: -88px; width: 640px; height: 180px; overflow: visible; }
+.av-seat .av-alien { opacity: 1; }
+.av-water { position: absolute; left: 0; overflow: visible; }
+.av-water-fill { fill: rgba(5, 8, 18, 0.94); stroke: none; }
+/* Water drawn as loose pen strokes: a surface line and ripples that drift and gently bob */
+.av-sea-line { fill: none; stroke: #ffffff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.av-sea-top { stroke-width: 2.4; opacity: 1; }
+.av-swell { animation: av-swell 2.6s ease-in-out infinite alternate; }
+@keyframes av-swell { from { transform: translateY(-1.3px); } to { transform: translateY(1.3px); } }
+/* The ʻiako: a white-outlined boom, drawn as a wide white stroke with a dark one inside it */
+.av-tube-out { fill: none; stroke: #ffffff; stroke-width: 11; stroke-linecap: round; }
+.av-tube-in  { fill: none; stroke: #0b0d16; stroke-width: 5.8; stroke-linecap: round; }
+
+/* ---------- Hand-drawn ink look: solid lines that vary in thickness (filters in alien-visit.js) ---------- */
+.av-ufo, .av-alien, .av-hull, .av-makau { filter: url(#av-ink); }
+/* The wide, always-moving water and the fishing line skip the ink filter: re-running it over the
+   whole width every frame made the page stutter and flicker when scrolled mid-animation. */
+.av-water, .av-fishline { filter: none; }
+.av-water { will-change: opacity; }
+.av-stage { contain: layout paint; }
+
+/* ---------- About page: fishing the page up from the saucer ---------- */
+/* The fishing rod, its spinning reel, the line and the makau */
+.av-rodarm { display: none; }
+.av-alien.av-fishing .av-rodarm { display: inline; }
+.av-alien.av-fishing .av-hip { display: none; }
+.av-reel-handle { transform-box: view-box; transform-origin: 45px 104px; }
+.av-alien.av-reeling .av-reel-handle { animation: av-reel 0.32s linear infinite; }
+@keyframes av-reel { to { transform: rotate(360deg); } }
+.av-fishline { position: absolute; left: 0; top: 0; overflow: visible; }
+.av-makau { position: absolute; left: 0; top: 0; overflow: visible; opacity: 0; transform-origin: 35% 1.5%; }
+
+
+/* ---------- CV page: the alien strolls across the bottom of the title area with a spyglass ---------- */
+.cv-hero { position: relative; }
+.av-walker .av-seat .av-alien { opacity: 1; }
+/* Stepping legs swing from the hip; the body bobs with each step */
+.av-leg-l { transform-box: view-box; transform-origin: 47px 101px; }
+.av-leg-r { transform-box: view-box; transform-origin: 55px 101px; }
+.av-walker.av-walking .av-leg-l { animation: av-step 0.5s ease-in-out infinite alternate; }
+.av-walker.av-walking .av-leg-r { animation: av-step 0.5s ease-in-out infinite alternate-reverse; }
+@keyframes av-step { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.av-walker.av-walking .av-seat { animation: av-walk-bob 0.25s ease-in-out infinite alternate; }
+@keyframes av-walk-bob { from { transform: translateY(0) rotate(-1.5deg); } to { transform: translateY(-3px) rotate(1.5deg); } }
+/* Spyglass: carried at the side, or raised to the eye (which also lifts the other arm to steady it) */
+.av-look { display: none; }
+.av-alien.av-looking .av-look { display: inline; }
+.av-alien.av-looking .av-carry,
+.av-alien.av-looking .av-rest { display: none; }
+/* The shooting star */
+.av-star-fly { position: absolute; left: 0; top: 0; transform-origin: 0 50%; opacity: 0; }
+.av-shooting { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8)); }
+@media screen and (max-width: 736px) {
+	.cv-hero { padding-bottom: 7.5em !important; }
+}
+
+/* ---------- Research page: the alien visits a drawing for each project ---------- */
+.rs-scene .av-stage { overflow: visible; clip-path: inset(-40% 0 -10% 0); }
+.av-reach, .av-reach-up { display: none; }
+.av-alien.av-reaching .av-reach,
+.av-alien.av-reaching-up .av-reach-up { display: inline; }
+.av-alien.av-reaching .av-rest,
+.av-alien.av-reaching-up .av-rest { display: none; }
+
+/* ---------- Cats: ride in the home page saucer, then sleep above the email envelope ---------- */
+.av-catsvg { overflow: visible; filter: url(#av-ink); }
+/* In the banner: (0,0) is the cat's spot on the ground */
+.av-cat { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.av-cat .av-cat-walk { position: absolute; width: 60px; height: 41.3px; left: -30px; top: -38px; }
+.av-catfill { fill: #0b0d16; stroke: none; }
+.av-catsvg .av-line { stroke-width: 3.2; }
+.av-catsvg .av-thin { stroke-width: 1.5; }
+.av-catsvg .av-cstripe { stroke-width: 3.6; }
+/* Walking: legs swing in pairs, tail sways, body bobs */
+.av-cleg { transform-box: fill-box; transform-origin: 50% 0; }
+.av-cat-walking .av-cleg-a { animation: av-cstep 0.32s ease-in-out infinite alternate; }
+.av-cat-walking .av-cleg-b { animation: av-cstep 0.32s ease-in-out infinite alternate-reverse; }
+@keyframes av-cstep { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+.av-ctail { transform-box: fill-box; transform-origin: 0% 100%; animation: av-ctail 1.6s ease-in-out infinite alternate; }
+@keyframes av-ctail { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+
+/* The bed in the footer, just above the envelope */
+.av-catbed { position: relative; height: 0; margin: -3em auto 0; overflow: hidden; }
+.av-catbed.av-occupied { height: 3.6em; margin: -3.4em auto 0.9em; overflow-x: clip; overflow-y: visible; }
+.av-fcat { position: absolute; bottom: 0; width: 0; height: 0; }
+.av-fcat.av-offstage { visibility: hidden; }
+.av-fcat-body { position: absolute; left: -34px; bottom: 0; width: 68px; height: 40px; cursor: grab; }
+.av-fcat .av-cat-walk { position: absolute; width: 60px; height: 41.3px; left: 4px; bottom: 1px; transform: scaleX(-1); }
+.av-fcat .av-cat-sleep { position: absolute; width: 68px; height: 39px; left: 0; bottom: 0; opacity: 0; transition: opacity 0.6s; }
+.av-fcat.av-asleep .av-cat-walk { opacity: 0; transition: opacity 0.6s; }
+.av-fcat.av-asleep .av-cat-sleep { opacity: 1; }
+.av-fcat.av-cat-walking .av-fcat-body { animation: av-walk-bob 0.16s ease-in-out infinite alternate; }
+/* Asleep: slow breathing and drifting z's */
+.av-breathe { transform-box: fill-box; transform-origin: 50% 100%; animation: av-breathe 3s ease-in-out infinite; }
+@keyframes av-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.06); } }
+.av-zzz { opacity: 0; }
+.av-fcat.av-asleep .av-zzz { opacity: 1; transition: opacity 1s 1s; }
+.av-z { fill: #fff; font: italic 600 9px/1 Georgia, serif; opacity: 0; animation: av-z 4.5s ease-out infinite; }
+.av-z:nth-child(2) { animation-delay: 1.5s; }
+.av-z:nth-child(3) { animation-delay: 3s; }
+@keyframes av-z {
+	0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+	15% { opacity: 0.9; }
+	100% { opacity: 0; transform: translate(14px, -22px) scale(1.25); }
+}
+.av-fcat.av-tabby .av-z { animation-duration: 5.2s; }
+/* Petting: a quick purring shiver, eyes stay shut, a little "prrr" floats above */
+.av-fcat.av-petting .av-cat-sleep { animation: av-purr 0.07s linear infinite alternate; }
+@keyframes av-purr { from { transform: translate(-0.5px, 0) rotate(-0.4deg); } to { transform: translate(0.5px, 0.3px) rotate(0.4deg); } }
+.av-fcat.av-petting .av-breathe { animation-duration: 1.6s; }
+.av-purr {
+	position: absolute; left: 50%; bottom: 3.1em;
+	transform: translate(-50%, 4px);
+	font-size: 0.72em; letter-spacing: 0.08em; white-space: nowrap;
+	color: #FD9B4F; opacity: 0; pointer-events: none;
+	transition: opacity 0.25s, transform 0.25s;
+}
+.av-fcat.av-petting .av-purr { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+	.av-breathe, .av-z, .av-ctail { animation: none; }
+	.av-fcat.av-petting .av-cat-sleep { animation: none; }
+}
+.rs-scene .av-stage { contain: none; }

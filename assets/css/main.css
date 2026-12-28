@@ -4109,3 +4109,127 @@ input, select, textarea {
 					}
 
 	}
+
+/* Handwritten name in the top left (and in the phone title bar, which copies it) */
+	.logo-hand {
+		display: inline-flex;
+		align-items: center;
+		height: 100%;
+		border: 0 !important;
+	}
+	.logo-hand img {
+		display: block;
+		height: 0.9em;
+		width: auto;
+		transition: opacity 0.2s ease;
+	}
+	.logo-hand:hover img { opacity: 0.75; }
+	#titleBar .title .logo-hand { vertical-align: top; }
+	#titleBar .title .logo-hand img { height: 14px; }
+
+/* Name and Menu button both sit a little in from the edges, the same distance on each side */
+	#header h1 { left: 2.5em; }
+	#header nav { right: 2.5em; }
+
+/* Explore cards: used on the home page and, as "Keep exploring", at the bottom of the other pages */
+	.ex-cards {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.5em;
+		max-width: 72em;
+		margin: 0 auto;
+		text-align: center;
+	}
+	.ex-card {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 2.2em 1.4em 1.8em;
+		border: 1px solid rgba(255, 255, 255, 0.16) !important;
+		border-radius: 14px;
+		background: rgba(14, 14, 14, 0.7);
+		color: #ffffff;
+		text-decoration: none;
+		transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+	}
+	.ex-card:hover, .ex-card:focus-visible {
+		transform: translateY(-6px);
+		border-color: #FD9B4F !important;
+		box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 18px rgba(253, 155, 79, 0.25);
+		color: #ffffff !important;
+	}
+	.ex-icon { width: 5.5em; height: 5.5em; margin-bottom: 1.2em; overflow: visible; filter: url(#av-ink); }
+	.ex-icon .av-line { stroke-width: 2.2; }
+	.ex-icon .av-thin { stroke-width: 1.4; }
+	.ex-card:hover .ex-icon, .ex-card:focus-visible .ex-icon { animation: ex-wiggle 0.6s ease-in-out; }
+	@keyframes ex-wiggle {
+		0%, 100% { transform: rotate(0); }
+		30% { transform: rotate(-6deg) translateY(-3px); }
+		65% { transform: rotate(5deg); }
+	}
+	.ex-num { font-size: 0.75em; letter-spacing: 0.3em; color: #FD9B4F; margin-bottom: 0.4em; }
+	.ex-card h3 { margin: 0 0 0.5em; font-size: 1.45em; font-weight: 300; }
+	.ex-go {
+		margin-top: auto;
+		font-size: 0.8em;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.6);
+		transition: color 0.3s ease, letter-spacing 0.3s ease;
+	}
+	.ex-card:hover .ex-go, .ex-card:focus-visible .ex-go { color: #FD9B4F; letter-spacing: 0.3em; }
+	@media screen and (max-width: 980px) {
+		.ex-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media screen and (max-width: 480px) {
+		.ex-cards { gap: 1em; }
+		.ex-card { padding: 1.6em 0.9em 1.4em; }
+		.ex-icon { width: 4.2em; height: 4.2em; }
+		.ex-go { margin-top: 0.4em; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.ex-card, .ex-go { transition: none; }
+		.ex-card:hover, .ex-card:focus-visible { transform: none; }
+		.ex-card:hover .ex-icon, .ex-card:focus-visible .ex-icon { animation: none; }
+	}
+	.ex-more { text-align: center; padding-top: 3.25em; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+	.ex-more .ex-eyebrow, #main .container .ex-more .ex-eyebrow {
+		font-size: 0.8em;
+		letter-spacing: 0.3em;
+		text-transform: uppercase;
+		color: #FD9B4F;
+		margin: 0 0 0.8em;
+	}
+	.ex-more .ex-title {
+		font-size: clamp(1.8em, 3.5vw, 2.6em);
+		font-weight: 100;
+		letter-spacing: 0.04em;
+		line-height: 1.15;
+		margin: 0 0 1.4em;
+	}
+	.ex-cards.ex-three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 52em; }
+	@media screen and (max-width: 480px) {
+		.ex-cards.ex-three { gap: 0.6em; }
+		.ex-three .ex-card { padding: 1.3em 0.4em 1.1em; }
+		.ex-three .ex-icon { width: 3.4em; height: 3.4em; margin-bottom: 0.8em; }
+		.ex-three .ex-card h3 { font-size: 1.1em; }
+		.ex-three .ex-go { font-size: 0.7em; letter-spacing: 0.12em; }
+	}
+
+/* ---------- Always-visible scroll bar (macOS otherwise hides it until you scroll) ---------- */
+html { overflow-y: scroll; scrollbar-color: rgba(255, 255, 255, 0.35) #05060b; }
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: #05060b; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 6px; border: 2px solid #05060b; }
+::-webkit-scrollbar-thumb:hover { background: #FD9B4F; }
+
+/* ---------- Fixed page backgrounds: keep them on their own GPU layer so they don't flicker or
+   tear while you scroll during the alien animations (and fill the screen when a phone's address bar hides) ---------- */
+html #hero-background, html #hero-overlay {
+	height: 100vh;
+	height: 100lvh;
+	background-attachment: scroll;
+	transform: translateZ(0);
+	will-change: transform;
+	backface-visibility: hidden;
+}

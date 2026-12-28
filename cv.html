@@ -10,33 +10,47 @@
 		<title>CV - Tatum Umiamaka</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/main.css?v=36" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<!-- Astronomy blue accent -- replaces the theme's pink/red hover + primary-button color -->
+		<link rel="stylesheet" href="assets/css/alien-visit.css?v=35" />
 		<style>
+			/* ── Site-wide look (shared with the other pages) ── */
+			html, body, #page-wrapper { background: transparent !important; }
+			/* Same starry background as the home page, with a darker film over it */
+			#hero-background {
+				position: fixed;
+				top: 0; left: 0;
+				width: 100vw; height: 100vh;
+				z-index: -2;
+				background-image: url('images/southern-cross-bg.jpg');
+				background-size: cover;
+				background-position: center center;
+			}
+			#hero-overlay {
+				position: fixed;
+				top: 0; left: 0;
+				width: 100vw; height: 100vh;
+				background: rgba(0, 0, 0, 0.55);
+				z-index: -1;
+				pointer-events: none;
+			}
+			#header { background: rgba(0, 0, 0, 0.965) !important; }
+			#footer { background: #000000 !important; }
+			#footer .icons .icon.alt:before { color: #000000 !important; }
 			a:hover {
 				color: #FD9B4F !important;
 				border-bottom-color: transparent;
 			}
-			.button:hover, .button:active,
-			input[type="submit"]:hover, input[type="submit"]:active,
-			input[type="reset"]:hover, input[type="reset"]:active,
-			input[type="button"]:hover, input[type="button"]:active {
+			.button:hover, .button:active {
 				box-shadow: inset 0 0 0 1px #FD9B4F, 0 0 10px 1px rgba(253, 155, 79, 0.6) !important;
 				color: #FD9B4F !important;
 			}
-			.button.primary,
-			input[type="submit"].primary,
-			input[type="reset"].primary,
-			input[type="button"].primary {
+			.button.primary {
 				background-color: #FD9B4F !important;
 				box-shadow: none !important;
 				color: #ffffff !important;
 			}
-			.button.primary:hover, .button.primary:active,
-			input[type="submit"].primary:hover, input[type="submit"].primary:active,
-			input[type="reset"].primary:hover, input[type="reset"].primary:active,
-			input[type="button"].primary:hover, input[type="button"].primary:active {
+			.button.primary:hover, .button.primary:active {
 				background-color: #FD9B4F !important;
 				box-shadow: 0 0 14px 2px rgba(253, 155, 79, 0.8) !important;
 				color: #ffffff !important;
@@ -45,16 +59,162 @@
 			#header nav ul li.active > a, #header nav ul li.active > span {
 				color: #FD9B4F !important;
 			}
+
+			/* ── CV page (styled like the About page) ── */
+			:root { --accent: #FD9B4F; --panel: rgba(8, 10, 18, 0.86); --line: rgba(255, 255, 255, 0.14); }
+
+			/* Hero: title over the night sky */
+			.cv-hero {
+				min-height: 52vh;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+				padding: 7em 1.5em 9em;
+				text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+			}
+			.cv-eyebrow {
+				font-size: 0.8em;
+				letter-spacing: 0.3em;
+				text-transform: uppercase;
+				color: var(--accent);
+				margin: 0 0 0.8em;
+			}
+			.cv-hero h2 {
+				font-size: clamp(2.6em, 6vw, 4.5em);
+				font-weight: 100;
+				letter-spacing: 0.04em;
+				margin: 0;
+				line-height: 1.1;
+			}
+			.cv-hero .cv-sub { margin: 0.8em 0 0; font-size: 1.15em; color: rgba(255, 255, 255, 0.85); }
+			.cv-hero .cv-sub a { color: #fff; border-bottom: 1px solid var(--accent); }
+			.cv-hero .actions { justify-content: center; margin: 2em 0 0; }
+
+			/* Main panel */
+			.cv-main {
+				background: var(--panel);
+				padding: 4.5em 0 4em;
+			}
+			.cv-wrap { width: min(64em, 90vw); margin: 0 auto; }
+			.cv-section { padding: 3.25em 0; border-top: 1px solid var(--line); }
+			.cv-section:first-child { border-top: none; padding-top: 0; }
+			.cv-section h3 { margin: 0 0 1.3em; font-size: 1.9em; font-weight: 300; }
+			.cv-section p { font-size: 1.1em; line-height: 1.85; }
+			.cv-section > :last-child { margin-bottom: 0; }
+
+			/* Timeline (education, research, work) */
+			.cv-timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+			.cv-timeline:before {
+				content: '';
+				position: absolute;
+				left: 0.55em; top: 0.4em; bottom: 0.4em;
+				width: 1px;
+				background: linear-gradient(var(--accent), rgba(253, 155, 79, 0.1));
+			}
+			.cv-timeline li { position: relative; padding: 0 0 2em 2.6em; margin: 0; }
+			.cv-timeline li:last-child { padding-bottom: 0; }
+			.cv-timeline li:before {
+				content: '';
+				position: absolute;
+				left: 0; top: 0.3em;
+				width: 1.1em; height: 1.1em;
+				border-radius: 50%;
+				background: #0b0d16;
+				border: 2px solid var(--accent);
+			}
+			.cv-when { font-size: 0.8em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+			.cv-timeline h4 { margin: 0.25em 0 0.2em; font-size: 1.15em; font-weight: 400; line-height: 1.5; }
+			.cv-timeline p { margin: 0; font-size: 0.98em; color: rgba(255, 255, 255, 0.75); line-height: 1.65; }
+
+			/* Dated lists (awards, outreach): name on the left, date on the right, hairlines between */
+			.cv-rows { list-style: none; margin: 0; padding: 0; }
+			.cv-rows li {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				gap: 1.5em;
+				margin: 0;
+				padding: 0.85em 0;
+				border-top: 1px solid var(--line);
+			}
+			.cv-rows li:first-child { border-top: none; padding-top: 0; }
+			.cv-rows .cv-when { flex: 0 0 auto; text-align: right; }
+
+			/* Publication */
+			.cv-pub { padding-left: 1.2em; border-left: 2px solid var(--accent); }
+			.cv-pub p { margin: 0; }
+			.cv-tag {
+				display: inline-block;
+				margin-left: 0.6em;
+				padding: 0.1em 0.7em;
+				border: 1px solid var(--accent);
+				border-radius: 999px;
+				font-size: 0.7em;
+				letter-spacing: 0.15em;
+				text-transform: uppercase;
+				color: var(--accent);
+				vertical-align: middle;
+			}
+
+			/* Labelled groups (coursework, skills) */
+			.cv-groups {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1.8em 3em;
+			}
+			.cv-groups .cv-when { display: block; margin-bottom: 0.35em; }
+			.cv-groups p { margin: 0; font-size: 1em; line-height: 1.7; color: rgba(255, 255, 255, 0.85); }
+
+			/* Bullet points under a timeline entry */
+			.cv-timeline ul.cv-points { margin: 0.6em 0 0; padding-left: 1.1em; }
+			.cv-timeline ul.cv-points li { padding: 0 0 0.25em 0; font-size: 0.98em; line-height: 1.65; color: rgba(255, 255, 255, 0.75); list-style: disc; }
+			.cv-timeline ul.cv-points li:before { display: none; }
+			.cv-timeline ul.cv-points li::marker { color: var(--accent); }
+			.cv-timeline .cv-desc { margin-top: 0.4em; font-size: 0.9em; font-style: italic; color: rgba(255, 255, 255, 0.6); }
+
+			/* Research interests as outlined tags */
+			.cv-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6em; margin: 0; padding: 0; }
+			.cv-chips li {
+				margin: 0;
+				padding: 0.35em 1em;
+				border: 1px solid rgba(255, 255, 255, 0.35);
+				border-radius: 999px;
+				font-size: 0.95em;
+			}
+
+			/* Publications */
+			.cv-pubs { list-style: none; margin: 0; padding: 0; }
+			.cv-pubs li { margin: 0 0 1.4em; padding-left: 1.2em; border-left: 2px solid var(--accent); line-height: 1.75; }
+			.cv-pubs li:last-child { margin-bottom: 0; }
+			.cv-pubs strong { color: #fff; font-weight: 400; }
+			.cv-pubs a { color: #fff; border-bottom: 1px solid var(--accent); }
+			.cv-rows small { display: block; margin-top: 0.2em; font-size: 0.85em; color: rgba(255, 255, 255, 0.6); }
+
+			.cv-cta { text-align: center; padding-top: 3.25em; border-top: 1px solid var(--line); }
+			.cv-cta p { margin-bottom: 1.4em; }
+			.cv-cta .actions { justify-content: center; }
+
+			/* ── Smaller screens ── */
+			@media screen and (max-width: 736px) {
+				.cv-hero { min-height: 44vh; }
+				.cv-main { padding-top: 3.5em; }
+				.cv-groups { grid-template-columns: minmax(0, 1fr); }
+				.cv-rows li { flex-direction: column; gap: 0.2em; }
+				.cv-rows .cv-when { text-align: left; }
+			}
 		</style>
 	</head>
 	<body class="is-preload">
+		<div id="hero-background"></div>
+		<div id="hero-overlay"></div>
 		<div id="page-wrapper">
 			<!-- Header -->
 				<header id="header">
-					<h1 id="logo"><a href="index.html">Tatum Umiamaka</a></h1>
+					<h1 id="logo"><a href="index.html" class="logo-hand"><img src="images/logo-handwritten.png?v=3" alt="Tatum Umiamaka" /></a></h1>
 					<nav id="nav">
 						<ul>
-							<li><a href="index.html">Home</a></li>
 							<li>
 								<a href="#">Menu</a>
 								<ul>
@@ -67,86 +227,206 @@
 						</ul>
 					</nav>
 				</header>
+			<!-- Hero -->
+				<section class="cv-hero">
+					<p class="cv-eyebrow">Tatum Umiamaka</p>
+					<h2>Curriculum Vitae</h2>
+					<p class="cv-sub"><a href="mailto:tumiamak@caltech.edu">tumiamak@caltech.edu</a></p>
+					<ul class="actions">
+						<li><a href="files/Tatum_Umiamaka_CV.pdf" class="button" download>Download PDF</a></li>
+					</ul>
+				</section>
+
 			<!-- Main -->
-				<div id="main" class="wrapper style1">
-					<div class="container">
-						<header class="major">
-							<h2>Curriculum Vitae</h2>
-							<p>tumiamak@caltech.edu</p>
-						</header>
+				<div id="cv-main" class="cv-main">
+					<div class="cv-wrap">
 
-						<ul class="actions">
-							<li><a href="files/Tatum_Umiamaka_CV.pdf" class="button primary" download>Download PDF</a></li>
-						</ul>
+						<section class="cv-section">
+							<h3>Research Interests</h3>
+							<ul class="cv-chips">
+								<li>Optical Instrumentation</li>
+								<li>High-Contrast Imaging</li>
+								<li>Exoplanets</li>
+								<li>Adaptive Optics</li>
+								<li>Scientific Software</li>
+								<li>Machine Learning</li>
+								<li>Simulations</li>
+							</ul>
+						</section>
 
-						<hr />
+						<section class="cv-section">
+							<h3>Education</h3>
+							<ul class="cv-timeline">
+								<li>
+									<span class="cv-when">2025 &ndash; Present</span>
+									<h4>Ph.D. in Astrophysics</h4>
+									<p>California Institute of Technology</p>
+								</li>
+								<li>
+									<span class="cv-when">2020 &ndash; 2025</span>
+									<h4>Bachelor of Science in Astrophysics</h4>
+									<p>University of Hawai'i at Mānoa &middot; Magna Cum Laude</p>
+								</li>
+								<li>
+									<span class="cv-when">2020 &ndash; 2025</span>
+									<h4>Bachelor of Arts in Information &amp; Computer Sciences</h4>
+									<p>University of Hawai'i at Mānoa &middot; Magna Cum Laude</p>
+								</li>
+							</ul>
+						</section>
 
-						<h3>Education</h3>
-						<p>
-							<strong>B.S. in Astrophysics; B.A. in Information &amp; Computer Sciences</strong><br />
-							University of Hawai'i at Mānoa, Honolulu, Hawai'i &mdash; Aug. 2020 to May 2025<br />
-							Average unweighted GPA: 3.72 / 4.0
-						</p>
+						<section class="cv-section">
+							<h3>Publications</h3>
+							<ul class="cv-pubs">
+								<li>Guthery, C.E., Taylor, J., Cisse, M., et al. (incl. <strong>Umiamaka, T.M.</strong>), &ldquo;First on-sky results of the HAKA deformable mirror upgrade&rdquo;, <em>Proceedings of SPIE, Adaptive Optics Systems X</em>, August 2026, <a href="https://doi.org/10.1117/12.3098010" target="_blank" rel="noopener">doi:10.1117/12.3098010</a>.</li>
+								<li>Vincent, M., Guthery, C.E., Lilley, S., et al. (incl. <strong>Umiamaka, T.M.</strong>), &ldquo;High-order Advanced Keck Adaptive Optics (HAKA): results from lab integration and testing of the high-order deformable mirror&rdquo;, <em>Proceedings of SPIE, Adaptive Optics Systems X</em>, August 2026, <a href="https://doi.org/10.1117/12.3114518" target="_blank" rel="noopener">doi:10.1117/12.3114518</a>.</li>
+								<li><strong>Umiamaka, T.M.</strong>, Barnes, J.E., &ldquo;Effects of halo anisotropy on disc galaxy encounters&rdquo;, <em>Monthly Notices of the Royal Astronomical Society</em>, Volume 542, Issue 4, October 2025, Pages 2877&ndash;2891.</li>
+							</ul>
+						</section>
 
-						<h3>Awards &amp; Honors</h3>
-						<div class="table-wrapper">
-							<table>
-								<tbody>
-									<tr><td>Dean's List</td><td>2020 &ndash; 2024</td></tr>
-									<tr><td>Mānoa Academic Merit Scholarship</td><td>2020 &ndash; 2024</td></tr>
-									<tr><td>UHM Undergraduate Research Opportunities Program Funding Recipient</td><td>2022</td></tr>
-									<tr><td>Akamai Internship Participant</td><td>2024</td></tr>
-								</tbody>
-							</table>
-						</div>
+						<section class="cv-section">
+							<h3>Awards &amp; Honors</h3>
+							<ul class="cv-rows">
+								<li><span>Caltech President Graduate Fellowship</span><span class="cv-when">2025 &ndash; 2026</span></li>
+								<li><span>Akamai Internship Participant</span><span class="cv-when">2024</span></li>
+								<li><span>UHM Undergraduate Research Opportunities Program Funding Recipient</span><span class="cv-when">2022</span></li>
+								<li><span>Mānoa Academic Merit Scholarship</span><span class="cv-when">2020 &ndash; 2024</span></li>
+							</ul>
+						</section>
 
-						<h3>Publications</h3>
-						<p>Umiamaka, T.M., Barnes, J.E., &ldquo;Effects of Halo Anisotropy in Simulated Mergers of Disc Galaxies.&rdquo; In preparation for submission to the <em>Monthly Notices of the Royal Astronomical Society</em>.</p>
+						<section class="cv-section">
+							<h3>Research Experience</h3>
+							<ul class="cv-timeline">
+								<li>
+									<span class="cv-when">September 2025 &ndash; Present</span>
+									<h4>HISPEC FEI Testbed &amp; Nulling Mask Characterization</h4>
+									<p>California Institute of Technology &middot; Mentored by Dr. Dimitri Mawet &amp; Dan Echeverri</p>
+									<ul class="cv-points">
+										<li>Leading installation and testing of nulling masks for HISPEC&rsquo;s Front-end Instrument (FEI), optimizing fiber coupling and measuring mask performance.</li>
+									</ul>
+								</li>
+								<li>
+									<span class="cv-when">June 2023 &ndash; August 2025</span>
+									<h4>Effects of Halo Anisotropy in Simulated Mergers of Disc Galaxies</h4>
+									<p>University of Hawai'i at Mānoa &amp; The Institute for Astronomy &middot; Mentored by Dr. Joshua Barnes</p>
+									<ul class="cv-points">
+										<li>Ran various self-consistent n-body simulations of disk galaxy mergers.</li>
+										<li>Extracted the trajectories and tidal fractions of the merging galaxies over time.</li>
+										<li>Published a paper on our findings.</li>
+									</ul>
+								</li>
+								<li>
+									<span class="cv-when">June &ndash; August 2024</span>
+									<h4>Rebuilding the Calibration Setup Process for a High-order Deformable Mirror</h4>
+									<p>Akamai Internship at the W.M. Keck Observatory &middot; Mentored by Dr. Charlotte Guthery</p>
+									<ul class="cv-points">
+										<li>Ported the adaptive optics calibration setup scripts from IDL to Python, using agile programming methods.</li>
+										<li>Wrote detailed RST/Sphinx documentation on the new calibration setup software.</li>
+										<li>Delivered a presentation to collaborators in adaptive optics at the W.M. Keck Observatory and at the Akamai internship symposium.</li>
+									</ul>
+								</li>
+								<li>
+									<span class="cv-when">June 2021 &ndash; May 2024</span>
+									<h4>Machine Learning to Discover First Supernovae with the James Webb Space Telescope</h4>
+									<p>University of Hawai'i at Mānoa &middot; Mentored by Dr. David Rubin</p>
+									<ul class="cv-points">
+										<li>Used mock data from the Vela Cosmological Simulations database to form a training dataset of images with randomly placed supernovae.</li>
+										<li>Trained a convolutional neural network (CNN) to detect Type Ia supernovae on mock images of galaxies and from JWST.</li>
+										<li>Delivered a presentation on the initial performance of the CNN on mock data at the UHM Undergraduate Showcase.</li>
+									</ul>
+								</li>
+							</ul>
+						</section>
 
-						<h3>Research Experience</h3>
-						<p><strong>Rebuilding the Calibration Setup Process for a High-order Deformable Mirror</strong><br />
-						Akamai Internship, W.M. Keck Observatory &mdash; June 2024 to August 2024 &mdash; Mentored by Dr. Charlotte Guthery</p>
-						<p><strong>Effects of Halo Anisotropy in Simulated Mergers of Disc Galaxies</strong><br />
-						University of Hawai'i at Mānoa &amp; The Institute for Astronomy &mdash; June 2023 to Present &mdash; Mentored by Dr. Joshua Barnes</p>
-						<p><strong>Machine Learning to Discover First Supernovae with the James Webb Space Telescope</strong><br />
-						University of Hawai'i at Mānoa &mdash; June 2021 to May 2024 &mdash; Mentored by Dr. David Rubin</p>
+						<section class="cv-section">
+							<h3>Work Experience</h3>
+							<ul class="cv-timeline">
+								<li>
+									<span class="cv-when">January &ndash; August 2025</span>
+									<h4>Adaptive Optics Software Engineer Intern</h4>
+									<p>W.M. Keck Observatory</p>
+									<ul class="cv-points">
+										<li>Rebuilt and modernized adaptive optics control software by translating legacy IDL code to Python.</li>
+										<li>Verified and validated system-level AO processes using mock IOCs and live bench testing.</li>
+									</ul>
+								</li>
+								<li>
+									<span class="cv-when">June 2023 &ndash; December 2024</span>
+									<h4>Academic Mentor / Tutor</h4>
+									<p>University of Hawai'i at Mānoa</p>
+									<ul class="cv-points">
+										<li>Tutored student-athletes in Calculus I &amp; II, Linear Algebra, General Physics, Introductory Chemistry, and Java.</li>
+										<li>Mentored student-athletes on balancing their course load with their demanding sports schedule.</li>
+									</ul>
+								</li>
+							</ul>
+						</section>
 
-						<h3>Work Experience</h3>
-						<p><strong>Academic Mentor / Tutor</strong><br />
-						University of Hawai'i at Mānoa &mdash; June 2023 to Present<br />
-						Tutored student-athletes in Calculus I &amp; II, Linear Algebra, General Physics, Introductory Chemistry, and Java.</p>
+						<section class="cv-section">
+							<h3>Teaching Experience</h3>
+							<ul class="cv-timeline">
+								<li>
+									<span class="cv-when">2027</span>
+									<h4>Ay 124: Structure and Evolution of Galaxies &middot; Teaching Assistant</h4>
+									<p class="cv-desc">Stellar dynamics and properties of galaxies; instabilities; spiral and barred galaxies; tidal dynamics and galaxy mergers; stellar composition, masses, kinematics, and structure of galaxies; galactic archaeology; galactic star formation; feedback from stars and supermassive black holes; the circumgalactic medium.</p>
+								</li>
+								<li>
+									<span class="cv-when">2026</span>
+									<h4>Ay 20: Basic Astronomy and the Galaxy &middot; Teaching Assistant</h4>
+									<p class="cv-desc">The electromagnetic spectrum; ground and space observing techniques; telescopes and basic astrophysical optics; orbits, binary stars, and exoplanets; stellar masses, radii, distances, and motions; basic radiative transfer; the HR diagram; the birth, structure, evolution, and death of stars; the structure, contents, and dynamics of the Galaxy.</p>
+									<ul class="cv-points">
+										<li>Led weekly recitation and exam review sessions, and graded homework, midterms, and final exams.</li>
+										<li>Delivered a guest lecture on stellar atmospheres, from opacities to the emergent spectrum.</li>
+									</ul>
+								</li>
+							</ul>
+						</section>
 
-						<h3>Relevant Coursework</h3>
-						<p>
-							<strong>Physics:</strong> Classical Mechanics, Electromagnetism, Electromagnetic Waves, Quantum Mechanics, Computational Physics, Electronics for Physicists<br />
-							<strong>Astronomy:</strong> Observational Astronomy, Spectroscopy, Galaxies &amp; Cosmology<br />
-							<strong>Computer Science:</strong> Software Engineering, Algorithms, Database Systems, Operating Systems, AI Programming<br />
-							<strong>Mathematics:</strong> Calculus, Differential Equations, Linear Algebra
-						</p>
+						<section class="cv-section">
+							<h3>Outreach Experience</h3>
+							<ul class="cv-rows">
+								<li><span>Interviewee, <em>Space for Students</em> Video Series<small>In collaboration with the Committee on the Status of Women in Astronomy and the American Astronomical Society (AAS)</small></span><span class="cv-when">June 2025</span></li>
+								<li><span>Presenter, PISCES STAR Program</span><span class="cv-when">July 2024</span></li>
+								<li><span>Waimea Solar System Walk</span><span class="cv-when">October 2023</span></li>
+								<li><span>Bishop Museum After Hours Outreach Event</span><span class="cv-when">September 2022</span></li>
+								<li><span>Institute for Astronomy Open House</span><span class="cv-when">April 2022</span></li>
+							</ul>
+						</section>
 
-						<h3>Outreach Experience</h3>
-						<div class="table-wrapper">
-							<table>
-								<tbody>
-									<tr><td>Bishop Museum After Hours Outreach Event</td><td>April 2022</td></tr>
-									<tr><td>Institute for Astronomy Open House</td><td>April 2022</td></tr>
-									<tr><td>Waimea Solar System Walk</td><td>October 2023</td></tr>
-									<tr><td>Presenter, PISCES STAR Program</td><td>July 2024</td></tr>
-									<tr><td>Interviewee, <em>Space for Students</em> Video Series (CSWA &amp; AAS)</td><td>Recorded Nov. 2024</td></tr>
-								</tbody>
-							</table>
-						</div>
+						<section class="cv-section">
+							<h3>Skills</h3>
+							<div class="cv-groups">
+								<div><span class="cv-when">Proficient programming languages</span><p>Python, Java, C, JavaScript, HTML, CSS</p></div>
+								<div><span class="cv-when">Familiar programming languages</span><p>MATLAB, C++, Lisp, Prolog</p></div>
+								<div><span class="cv-when">Operating systems</span><p>Mac OS, Linux, Windows</p></div>
+								<div><span class="cv-when">Software</span><p>LaTeX, ds9, Git, GitHub</p></div>
+							</div>
+						</section>
 
-						<h3>Skills</h3>
-						<ul>
-							<li><strong>Proficient programming languages:</strong> Python, Java, C, JavaScript, HTML, CSS</li>
-							<li><strong>Familiar programming languages:</strong> MATLAB, C++, Lisp, Prolog</li>
-							<li><strong>Operating systems:</strong> Mac OS, Linux, Windows</li>
-							<li><strong>Software:</strong> LaTeX, ds9, Git, GitHub</li>
-						</ul>
-
-						<h3>Extracurricular Activities</h3>
-						<p>I enjoy creating art in all its forms &mdash; particularly lei making, rug making, and painting. I also spend most of my free time outside in the ocean or finding a new spot to eat.</p>
+						<nav class="ex-more" aria-label="Keep exploring">
+							<p class="ex-eyebrow">Keep exploring</p>
+							<h3 class="ex-title">Where to next?</h3>
+							<div class="ex-cards ex-three">
+								<a class="ex-card" href="about.html">
+									<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line" d="M32 16 C31 10 29 7 26 4" /><circle class="av-solid" cx="26" cy="3.5" r="2.4" /><path class="av-line" d="M10 34 L5 32 M54 34 L59 32" /><circle class="av-solid" cx="4" cy="31.6" r="1.6" /><circle class="av-solid" cx="60" cy="31.6" r="1.6" /><ellipse class="av-line av-fill" cx="32" cy="34" rx="22" ry="17" /><path class="av-line av-thin" d="M18 27 Q21 22 27 20.5" /><ellipse class="av-solid" cx="24.5" cy="35" rx="4.6" ry="5.8" /><ellipse class="av-solid" cx="39.5" cy="35" rx="4.6" ry="5.8" /><circle cx="26" cy="33" r="1.4" fill="#0b0d16" /><circle cx="41" cy="33" r="1.4" fill="#0b0d16" /><path class="av-line" d="M26.5 43.5 Q32 48 37.5 43.5" /><path class="av-solid" d="M53 8 L54.2 11.8 L58 13 L54.2 14.2 L53 18 L51.8 14.2 L48 13 L51.8 11.8 Z" /></svg>
+									<span class="ex-num">01</span>
+									<h3>About Me</h3>
+									<span class="ex-go">Visit &rarr;</span>
+								</a>
+								<a class="ex-card" href="research.html">
+									<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line" d="M32 36 L20 60 M32 36 L44 60 M32 36 L32 60" /><g transform="translate(36 33) rotate(-32)"><path class="av-line av-fill" d="M-4 -4 L-4 4 L10 3.4 L10 -3.4 Z" /><path class="av-line av-fill" d="M-4 -5.6 L-26 -7 L-26 7 L-4 5.6 Z" /><ellipse class="av-line av-fill" cx="-26" cy="0" rx="2.6" ry="7.6" /><ellipse class="av-line av-fill" cx="10.5" cy="0" rx="1.6" ry="3.6" /></g><circle class="av-line av-fill" cx="32" cy="36" r="2.4" /><path class="av-solid" d="M10 8 L11.2 11.8 L15 13 L11.2 14.2 L10 18 L8.8 14.2 L5 13 L8.8 11.8 Z" /><circle class="av-solid" cx="22" cy="6" r="1.3" /><circle class="av-solid" cx="4" cy="24" r="1.1" /></svg>
+									<span class="ex-num">02</span>
+									<h3>Research</h3>
+									<span class="ex-go">Visit &rarr;</span>
+								</a>
+								<a class="ex-card" href="mentors.html">
+									<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-solid" d="M55 2 L56.3 6.7 L61 8 L56.3 9.3 L55 14 L53.7 9.3 L49 8 L53.7 6.7 Z" /><circle class="av-solid" cx="61" cy="20" r="1" /><circle class="av-solid" cx="8" cy="12" r="1" /><path class="av-line av-fill" d="M31 42 L17 7 C24 17 36 20 47 15 Z" /><path class="av-line" d="M31 42 L17 7 M31 42 L47 15" /><path class="av-line av-thin" d="M28 33 C31 31 35 29 38 27 M25 25 C29 24 34 22 41 20" opacity="0.6" /><path class="av-line av-fill" d="M3 39 C5 43 8 44.5 11 44.5 L53 44.5 C56 44.5 59 43 61 39 C59 48.5 47 53 32 53 C17 53 5 48.5 3 39 Z" /><path class="av-line av-thin" d="M10 47.5 C20 49.5 44 49.5 54 47.5" opacity="0.6" /><path class="av-line av-thin" d="M1 58 C7 55 11 55 17 58 C23 61 27 61 33 58 C39 55 43 55 49 58 C55 61 59 61 63 59" /></svg>
+									<span class="ex-num">03</span>
+									<h3>Mentors</h3>
+									<span class="ex-go">Visit &rarr;</span>
+								</a>
+							</div>
+						</nav>
 
 					</div>
 				</div>
@@ -168,6 +448,7 @@
 			<script src="assets/js/browser.min.js"></script>
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+			<script src="assets/js/main.js?v=25"></script>
+			<script src="assets/js/alien-visit.js?v=37"></script>
 	</body>
 </html>
