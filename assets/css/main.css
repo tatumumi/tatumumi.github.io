@@ -4429,3 +4429,20 @@ html #footer { background: #000; }
 	html #titleBar { background: #000; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
 	html #titleBar .toggle:before { background: transparent; color: rgba(255, 255, 255, 0.85); }
 }
+
+/* ── Pop-up cards in ivory: a light page lifted off the dark, blurred site ── */
+html .constellation-card, html .ab-popup-card {
+	background: #F5F2EC;
+	color: #1a1a1a;
+	border: none;
+	box-shadow: 0 40px 100px rgba(0, 0, 0, 0.75);
+}
+html .constellation-card h3, html .ab-popup-card h3 { color: #0a0a0a; }
+html .constellation-card p, html .ab-popup-card > p { color: rgba(10, 10, 10, 0.78); }
+html .constellation-card figcaption, html .ab-lei figcaption { color: rgba(10, 10, 10, 0.55); }
+html .constellation-card a, html .ab-popup-card a { color: #0a0a0a; border-bottom-color: rgba(10, 10, 10, 0.35); }
+html .constellation-close, html .ab-popup .ab-close { color: rgba(10, 10, 10, 0.6); }
+html .constellation-close:hover, html .constellation-close:focus-visible,
+html .ab-popup .ab-close:hover, html .ab-popup .ab-close:focus-visible { color: #0a0a0a; background: rgba(10, 10, 10, 0.06); }
+html .ab-gallery button:focus-visible { outline-color: #0a0a0a; }
+html .constellation-card::-webkit-scrollbar-thumb, html .ab-popup-card::-webkit-scrollbar-thumb { background: rgba(10, 10, 10, 0.25); border-color: #F5F2EC; }
