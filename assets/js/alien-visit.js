@@ -238,8 +238,8 @@
 		return '<svg class="av-catsvg av-cat-walk" viewBox="0 0 90 62" aria-hidden="true">' +
 			'<path class="av-catfill" d="M14 24 L17 10 L25 19 Q30 17 34 18 L39 8 L41 21 C52 22 64 24 70 30 C74 36 72 44 66 47 L20 46 C13 44 11 34 14 24 Z" />' +
 			'<path class="av-line av-ctail" d="M68.5 30.5 C74 22 76.5 12 74.5 4.5 C74 2 76 1 77.5 3" />' +
-			'<g class="av-cleg av-cleg-b" opacity="0.55"><path class="av-line" d="M29 44 L26 57 L30 57" /></g>' +
-			'<g class="av-cleg av-cleg-a" opacity="0.55"><path class="av-line" d="M53 45 L53.5 57 L57.5 57" /></g>' +
+			'<g class="av-cleg av-cleg-b" opacity="0.55"><path class="av-line" d="M29 44 L26 57 L21.5 57" /></g>' +
+			'<g class="av-cleg av-cleg-a" opacity="0.55"><path class="av-line" d="M53 45 L53.5 57 L49 57" /></g>' +
 			(tabby ? STRIPES_WALK : PATCH_WALK) +
 			'<path class="av-line" d="M15 23.5 L17.5 10 L25 18.5 M25.5 18.5 Q30 17 33.5 17.5 M34 17.5 L39 8 L41.5 21" />' +
 			'<path class="av-line" d="M42 21 C53 22 63 24.5 69.5 30.5 M70 31 C74 37 73 43.5 67.5 47" />' +
@@ -247,8 +247,8 @@
 			'<circle class="av-solid" cx="22.5" cy="28" r="1.7" /><circle class="av-solid" cx="33" cy="28" r="1.7" />' +
 			'<path class="av-line av-thin" d="M24.5 32.5 Q26.2 35.5 27.8 32.5 Q29.4 35.5 31 32.5" />' +
 			'<path class="av-line av-thin" d="M15 28.5 L6 26 M14.5 31.5 L4.5 31.5 M15 34.5 L6.5 37 M39 29.5 L47 28 M39 32.5 L47 33.5" />' +
-			'<g class="av-cleg av-cleg-a"><path class="av-line" d="M21 44.5 L16 57 L20.5 57" /></g>' +
-			'<g class="av-cleg av-cleg-b"><path class="av-line" d="M62 45.5 L64 57 L68.5 57" /></g>' +
+			'<g class="av-cleg av-cleg-a"><path class="av-line" d="M21 44.5 L16 57 L11.5 57" /></g>' +
+			'<g class="av-cleg av-cleg-b"><path class="av-line" d="M62 45.5 L64 57 L59.5 57" /></g>' +
 		'</svg>';
 	}
 	// Curled up asleep, head on the left, tail wrapped round the front, slowly breathing, z's drifting up.
