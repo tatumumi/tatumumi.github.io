@@ -14,9 +14,9 @@
 		<title>Research - Tatum Umiamaka</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css?v=36" />
+		<link rel="stylesheet" href="assets/css/main.css?v=43" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<link rel="stylesheet" href="assets/css/alien-visit.css?v=35" />
+		<link rel="stylesheet" href="assets/css/alien-visit.css?v=38" />
 		<style>
 			/* ── Site-wide look (shared with the other pages) ── */
 			html, body, #page-wrapper { background: transparent !important; }
@@ -42,16 +42,16 @@
 			#footer { background: #000000 !important; }
 			#footer .icons .icon.alt:before { color: #000000 !important; }
 			a:hover {
-				color: #FD9B4F !important;
+				color: var(--accent) !important;
 				border-bottom-color: transparent;
 			}
 			.button:hover, .button:active {
-				box-shadow: inset 0 0 0 1px #FD9B4F, 0 0 10px 1px rgba(253, 155, 79, 0.6) !important;
-				color: #FD9B4F !important;
+				box-shadow: inset 0 0 0 1px var(--accent), 0 0 10px 1px rgba(205, 184, 148, 0.6) !important;
+				color: var(--accent) !important;
 			}
 			.dropotron > li.active > a, .dropotron > li.active > span,
 			#header nav ul li.active > a, #header nav ul li.active > span {
-				color: #FD9B4F !important;
+				color: var(--accent) !important;
 			}
 
 			/* ── Research page (styled like the About and Mentors pages) ── */
@@ -111,9 +111,9 @@
 			}
 			.rs-art:hover .rs-art-label { color: var(--accent); }
 			.rs-art:hover svg { animation: ex-wiggle 0.6s ease-in-out; }
-			.rs-beam { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+			.rs-beam { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
 			.rs-gstar { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: center; }
-			.rs-btn { fill: #0b0d16; stroke: #fff; stroke-width: 1.2; }
+			.rs-btn { fill: #050505; stroke: #fff; stroke-width: 0.9; }
 			.rs-btn.rs-on { fill: var(--accent); }
 			.rs-g-pair, .rs-g-a, .rs-g-b, .rs-sn-star, .rs-sn-ring, .rs-sn-flash, .rs-sn-debris, .rs-t-sky { transform-box: view-box; }
 			.rs-g-pair { transform-origin: 61px 101px; }
@@ -181,12 +181,12 @@
 			.rs-figure img {
 				display: block;
 				width: 100%;
-				border-radius: 12px;
+				border-radius: 0;
 				box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
 			}
 			.rs-figure img.rs-photo { aspect-ratio: 4 / 3; object-fit: cover; }
 			.rs-figure img.rs-anim { background: #000; }
-			.rs-figure video.rs-video { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
+			.rs-figure video.rs-video { display: block; width: 100%; height: auto; border-radius: 0; background: #000; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
 			.rs-figure.rs-tall { justify-self: center; width: min(100%, 26em); }
 			.rs-figure img.rs-plot { background: #fff; }
 			.rs-figure:after {
@@ -194,7 +194,7 @@
 				position: absolute;
 				inset: 0.8em -0.8em -0.8em 0.8em;
 				border: 1.5px solid rgba(255, 255, 255, 0.85);
-				border-radius: 12px;
+				border-radius: 0;
 				z-index: -1;
 			}
 			.rs-figure img { height: auto; }
@@ -212,6 +212,19 @@
 			.project h3 { margin: 0 0 0.6em; font-size: 1.75em; font-weight: 300; line-height: 1.3; }
 			.rs-mentor { margin: 0 0 1em; font-size: 1em; color: rgba(255, 255, 255, 0.7); }
 			.rs-mentor a { color: inherit; border-bottom: 1px dotted rgba(255, 255, 255, 0.4); }
+			.rs-links { margin: 1.8em 0 0; }
+			.rs-link {
+				display: inline-block;
+				padding: 1em 2em;
+				border: 1px solid rgba(255, 255, 255, 0.55);
+				color: #fff !important;
+				font-size: 0.68rem;
+				letter-spacing: 0.28em;
+				text-transform: uppercase;
+				text-decoration: none;
+				transition: background 0.25s ease, color 0.25s ease;
+			}
+			.rs-link:hover, .rs-link:focus-visible { background: #fff; color: #000 !important; border-color: #fff; }
 			#main .container .project p.rs-lede { font-size: 1.1em; line-height: 1.8; color: rgba(255, 255, 255, 0.85); margin: 0 0 1em; }
 			.project ul.rs-points { margin: 0; padding-left: 1.1em; }
 			.project ul.rs-points li::marker { color: var(--accent); }
@@ -422,6 +435,7 @@
 										<li>Published the results in <em>Monthly Notices of the Royal Astronomical Society</em> (2025).</li>
 									</ul>
 									<ul class="rs-tags"><li>N-body simulations</li><li>Galaxy mergers</li><li>Dark matter halos</li></ul>
+									<p class="rs-links"><a class="rs-link" href="https://academic.oup.com/mnras/article/542/4/2877/8244141" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">&rarr;</span></a></p>
 								</div>
 							</section>
 
@@ -439,6 +453,7 @@
 										<li>Presented to adaptive optics collaborators at Keck and at the Akamai Internship Symposium.</li>
 									</ul>
 									<ul class="rs-tags"><li>Adaptive optics</li><li>Python</li><li>Documentation</li></ul>
+									<p class="rs-links"><a class="rs-link" href="https://docs.google.com/presentation/d/1BlT_4Q0hq2S5lleefbzl0LCqie7OHnM5ZZJgFOL6Frg/edit?usp=sharing" target="_blank" rel="noopener">View the presentation <span aria-hidden="true">&rarr;</span></a></p>
 								</div>
 							</section>
 
@@ -464,7 +479,7 @@
 								<ul>
 									<li>Guthery, C.E., Taylor, J., Cisse, M., et al. (incl. <strong>Umiamaka, T.M.</strong>), &ldquo;First on-sky results of the HAKA deformable mirror upgrade&rdquo;, <em>Proceedings of SPIE, Adaptive Optics Systems X</em>, August 2026, <a href="https://doi.org/10.1117/12.3098010" target="_blank" rel="noopener">doi:10.1117/12.3098010</a>.</li>
 									<li>Vincent, M., Guthery, C.E., Lilley, S., et al. (incl. <strong>Umiamaka, T.M.</strong>), &ldquo;High-order Advanced Keck Adaptive Optics (HAKA): results from lab integration and testing of the high-order deformable mirror&rdquo;, <em>Proceedings of SPIE, Adaptive Optics Systems X</em>, August 2026, <a href="https://doi.org/10.1117/12.3114518" target="_blank" rel="noopener">doi:10.1117/12.3114518</a>.</li>
-									<li><strong>Umiamaka, T.M.</strong>, Barnes, J.E., &ldquo;Effects of halo anisotropy on disc galaxy encounters&rdquo;, <em>Monthly Notices of the Royal Astronomical Society</em>, Volume 542, Issue 4, October 2025, Pages 2877&ndash;2891.</li>
+									<li><strong>Umiamaka, T.M.</strong>, Barnes, J.E., &ldquo;<a href="https://academic.oup.com/mnras/article/542/4/2877/8244141" target="_blank" rel="noopener">Effects of halo anisotropy on disc galaxy encounters</a>&rdquo;, <em>Monthly Notices of the Royal Astronomical Society</em>, Volume 542, Issue 4, October 2025, Pages 2877&ndash;2891.</li>
 								</ul>
 							</section>
 
@@ -473,7 +488,7 @@
 								<h3 class="ex-title">Where to next?</h3>
 								<div class="ex-cards ex-three">
 									<a class="ex-card" href="about.html">
-										<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line" d="M32 16 C31 10 29 7 26 4" /><circle class="av-solid" cx="26" cy="3.5" r="2.4" /><path class="av-line" d="M10 34 L5 32 M54 34 L59 32" /><circle class="av-solid" cx="4" cy="31.6" r="1.6" /><circle class="av-solid" cx="60" cy="31.6" r="1.6" /><ellipse class="av-line av-fill" cx="32" cy="34" rx="22" ry="17" /><path class="av-line av-thin" d="M18 27 Q21 22 27 20.5" /><ellipse class="av-solid" cx="24.5" cy="35" rx="4.6" ry="5.8" /><ellipse class="av-solid" cx="39.5" cy="35" rx="4.6" ry="5.8" /><circle cx="26" cy="33" r="1.4" fill="#0b0d16" /><circle cx="41" cy="33" r="1.4" fill="#0b0d16" /><path class="av-line" d="M26.5 43.5 Q32 48 37.5 43.5" /><path class="av-solid" d="M53 8 L54.2 11.8 L58 13 L54.2 14.2 L53 18 L51.8 14.2 L48 13 L51.8 11.8 Z" /></svg>
+										<svg class="ex-icon" viewBox="0 0 64 64" aria-hidden="true"><path class="av-line" d="M32 16 C31 10 29 7 26 4" /><circle class="av-solid" cx="26" cy="3.5" r="2.4" /><path class="av-line" d="M10 34 L5 32 M54 34 L59 32" /><circle class="av-solid" cx="4" cy="31.6" r="1.6" /><circle class="av-solid" cx="60" cy="31.6" r="1.6" /><ellipse class="av-line av-fill" cx="32" cy="34" rx="22" ry="17" /><path class="av-line av-thin" d="M18 27 Q21 22 27 20.5" /><ellipse class="av-solid" cx="24.5" cy="35" rx="4.6" ry="5.8" /><ellipse class="av-solid" cx="39.5" cy="35" rx="4.6" ry="5.8" /><circle cx="26" cy="33" r="1.4" fill="#050505" /><circle cx="41" cy="33" r="1.4" fill="#050505" /><path class="av-line" d="M26.5 43.5 Q32 48 37.5 43.5" /><path class="av-solid" d="M53 8 L54.2 11.8 L58 13 L54.2 14.2 L53 18 L51.8 14.2 L48 13 L51.8 11.8 Z" /></svg>
 										<span class="ex-num">01</span>
 										<h3>About Me</h3>
 										<span class="ex-go">Visit &rarr;</span>
@@ -514,7 +529,7 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js?v=25"></script>
-			<script src="assets/js/alien-visit.js?v=38"></script>
+			<script src="assets/js/alien-visit.js?v=49"></script>
 			<script>
 				// Respect "reduce motion": leave the testbed video paused on its first frame
 				if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

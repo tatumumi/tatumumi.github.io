@@ -10,12 +10,11 @@
 	var CALM = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
 		!Element.prototype.animate;
 
-	var DARK = '#0b0d16';
+	var DARK = '#050505';
 
-	// Hand-drawn ink look for all the line art: solid lines that swell and thin along their
-	// length like pen pressure. A slow noise field picks where each line is drawn thicker (the
-	// art spread out by about a pixel) or at its normal weight, and a gentle displacement makes
-	// the lines waver slightly as a hand would. Used through CSS (filter: url(#av-ink)).
+	// Sketch look for all the line art: fine, crisp pencil lines with a light graphite grain, a faint
+	// second pass drawn just beside each line (like a quick sketch gone over twice), and only the
+	// slightest hand waver. Used through CSS (filter: url(#av-ink)); the name is kept from the old ink style.
 	(function addInkFilters() {
 		if (document.getElementById('av-ink')) return;
 		var defs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -23,25 +22,31 @@
 		defs.setAttribute('height', '0');
 		defs.setAttribute('aria-hidden', 'true');
 		defs.style.position = 'absolute';
-		// keepDark: lay the dark parts of the art (fills, pupils) back on top, so lines only grow
-		// outward and small dark details like the pupils never fill in.
-		function ink(id, freq, seed, thick, wobble, keepDark) {
+		// keepDark: lay the dark parts of the art (fills, pupils) down first, untextured, so shapes stay solid.
+		function sketch(id, seed, ghost, waver, keepDark) {
 			return '<filter id="' + id + '" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">' +
-				'<feTurbulence type="fractalNoise" baseFrequency="' + freq + '" numOctaves="2" seed="' + seed + '" result="n" />' +
-				'<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  7 0 0 0 -3.1" result="press" />' +
-				'<feMorphology in="SourceGraphic" operator="dilate" radius="' + thick + '" result="heavy" />' +
-				'<feComposite in="heavy" in2="press" operator="in" result="heavyPart" />' +
+				'<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="' + seed + '" result="g" />' +
+				'<feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.3 0 0 0 0.42" result="grain" />' +
+				'<feComposite in="SourceGraphic" in2="grain" operator="in" result="pencil" />' +
+				'<feOffset in="SourceGraphic" dx="' + ghost + '" dy="' + (-ghost * 0.7) + '" result="o" />' +
+				'<feColorMatrix in="o" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.3 0" result="second" />' +
 				(keepDark ? '<feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 0 0 1 0" result="darks" />' : '') +
-				'<feMerge result="inked"><feMergeNode in="SourceGraphic" /><feMergeNode in="heavyPart" />' +
-					(keepDark ? '<feMergeNode in="darks" />' : '') + '</feMerge>' +
-				'<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="1" seed="' + (seed + 3) + '" result="w" />' +
-				'<feDisplacementMap in="inked" in2="w" scale="' + wobble + '" xChannelSelector="R" yChannelSelector="G" />' +
+				'<feMerge result="drawn">' + (keepDark ? '<feMergeNode in="darks" />' : '') +
+					'<feMergeNode in="second" /><feMergeNode in="pencil" /></feMerge>' +
+				'<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="' + (seed + 3) + '" result="w" />' +
+				'<feDisplacementMap in="drawn" in2="w" scale="' + waver + '" xChannelSelector="R" yChannelSelector="G" />' +
 			'</filter>';
 		}
-		defs.innerHTML = ink('av-ink', 0.045, 5, 1.5, 3, true) + ink('av-ink-light', 0.012, 2, 1, 2.5, false);
+		defs.innerHTML = sketch('av-ink', 5, 1.1, 1.2, true) + sketch('av-ink-light', 2, 0.8, 1, false);
 		(document.body || document.documentElement).appendChild(defs);
 	})();
 
+	var PLUMERIA_PILOT = (function () {
+		var petal = '<path class="av-petal" d="M0 0 C-4.6 -1.2 -6.2 -7.6 -2.6 -9.9 C1 -11.6 5.2 -7.2 0 0 Z" />';
+		var g = '';
+		for (var i = 0; i < 5; i++) g += '<g transform="rotate(' + (i * 72) + ')">' + petal + '</g>';
+		return g + '<circle class="av-petal-eye" cx="0" cy="0" r="1.6" />';
+	})();
 	var UFO_SVG =
 		'<svg class="av-ufo" viewBox="0 0 140 110" aria-hidden="true">' +
 			// glow under the saucer while flying
@@ -63,9 +68,9 @@
 			'<g class="av-pilot">' +
 				'<path class="av-line av-thin" d="M70 33 L68 26" />' +
 				'<circle class="av-solid" cx="67.8" cy="25.5" r="1.6" />' +
-				'<path class="av-line av-thin av-fill" d="M58 45 C57 35 62 31.5 70 31.5 C78 31.5 83 35 82 45 C82 49 81 51 80 53 L60 53 C59 51 58 49 58 45 Z" />' +
 				'<ellipse class="av-line av-thin av-fill" cx="70" cy="42" rx="11" ry="8.5" />' +
-				'<path class="av-line av-thin" d="M60.5 39.5 C63 35 71 33.5 79 37.5" />' +
+				'<g transform="translate(80.5 37.5) rotate(14) scale(0.55)">' + PLUMERIA_PILOT + '</g>' +
+				'<path class="av-line av-thin" d="M61 38 Q64 35 68 34" />' +
 				'<ellipse class="av-solid" cx="66" cy="42.5" rx="2.3" ry="3" />' +
 				'<ellipse class="av-solid" cx="74" cy="42.5" rx="2.3" ry="3" />' +
 			'</g>' +
@@ -165,27 +170,28 @@
 			'<path class="av-solid av-sparkle" d="M84 30 L84.9 32.6 L87.5 33.5 L84.9 34.4 L84 37 L83.1 34.4 L80.5 33.5 L83.1 32.6 Z" />' +
 		'</svg>';
 
-	// Charlotte's alien: the same alien with long hair (drawn behind the head, over the ears)
-	// and a side-swept fringe.
-	var GIRL_ALIEN_SVG = ALIEN_SVG
-		.replace('<path class="av-line" d="M19 44 L13 42',
-			'<path class="av-line av-fill" d="M50 16 C28 16 13 31 14 52 C15 66 12 77 7 84 C17 86 25 81 28 71 L72 71 C75 81 83 86 93 84 C88 77 85 66 86 52 C87 31 72 16 50 16 Z" />' +
-			'<path class="av-line av-thin" d="M17 60 C16 70 14 77 11 81 M83 60 C84 70 86 77 89 81" opacity="0.6" />' +
-			'<path class="av-line" d="M19 44 L13 42')
-		.replace('<path class="av-line av-thin" d="M31 34 Q35 28 42 26" />',
-			'<path class="av-line av-fill" d="M22 37 C27 25 40 19.5 52 20.5 C65 21.5 75 27 79 38 C70 31 60 29.5 50 31 C42 32 33 35 22 37 Z" />' +
-			'<path class="av-line av-thin" d="M36 31 C42 26 50 24 58 25 M62 27 C67 28 72 31 75 34" opacity="0.6" />');
+	// A plumeria flower tucked behind the ear marks the girls: five overlapping petals turning like
+	// a pinwheel around a small centre. Drawn around (0,0), about 9 units across.
+	var PLUMERIA = PLUMERIA_PILOT;
+	function withFlower(svg, side) {
+		var EARS = '<path class="av-line" d="M19 44 L13 42 M81 44 L87 42" />' +
+			'<circle class="av-solid" cx="11.5" cy="41.5" r="2" />' +
+			'<circle class="av-solid" cx="88.5" cy="41.5" r="2" />';
+		var keep = side === 'right'
+			? '<path class="av-line" d="M19 44 L13 42" /><circle class="av-solid" cx="11.5" cy="41.5" r="2" />'
+			: '<path class="av-line" d="M81 44 L87 42" /><circle class="av-solid" cx="88.5" cy="41.5" r="2" />';
+		var at = side === 'right' ? 'translate(83 38) rotate(14)' : 'translate(17 38) rotate(-14)';
+		return svg.replace(EARS, keep)
+			.replace('<ellipse class="av-solid" cx="39" cy="46" rx="6.5" ry="8" />',
+				'<g class="av-plumeria" transform="' + at + ' scale(1.15)">' + PLUMERIA + '</g>' +
+				'<ellipse class="av-solid" cx="39" cy="46" rx="6.5" ry="8" />');
+	}
 
-	// The main alien (home, About, CV and Research pages) is a girl: long hair drawn behind her
-	// and a side-swept fringe, like Charlotte's alien on the Mentors page.
-	var MAIN_ALIEN_SVG = ALIEN_SVG
-		.replace('aria-hidden="true">',
-			'aria-hidden="true">' +
-			'<path class="av-line av-fill" d="M50 16 C28 16 13 31 14 52 C15 66 12 77 7 84 C17 86 25 81 28 71 L72 71 C75 81 83 86 93 84 C88 77 85 66 86 52 C87 31 72 16 50 16 Z" />' +
-			'<path class="av-line av-thin" d="M17 60 C16 70 14 77 11 81 M83 60 C84 70 86 77 89 81" opacity="0.6" />')
-		.replace('<path class="av-line av-thin" d="M31 34 Q35 28 42 26" />',
-			'<path class="av-line av-fill" d="M22 37 C27 25 40 19.5 52 20.5 C65 21.5 75 27 79 38 C70 31 60 29.5 50 31 C42 32 33 35 22 37 Z" />' +
-			'<path class="av-line av-thin" d="M36 31 C42 26 50 24 58 25 M62 27 C67 28 72 31 75 34" opacity="0.6" />');
+	// Charlotte's alien (Mentors page): the flower on the left, where her ear would be.
+	var GIRL_ALIEN_SVG = withFlower(ALIEN_SVG, 'left');
+
+	// The main alien (home, About, CV and Research pages): the flower on the right.
+	var MAIN_ALIEN_SVG = withFlower(ALIEN_SVG, 'right');
 
 	function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 	function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -927,7 +933,7 @@
 			{ x: -85, sc: 0.9 },
 			{ x: 0, sc: 0.9 },
 			{ x: 85, sc: 0.9 },
-			{ x: 172, sc: 0.75 }
+			{ x: 172, sc: 0.75, main: true }   // Tatum: the plumeria on the right
 		];
 		var SIT = 2, STAND = -40;     // where the aliens' feet are (seated: eyes above the side)
 		function boatLayer(inner) {
@@ -940,7 +946,7 @@
 			return b;
 		}
 		var seatHtml = seats.map(function (st) {
-			return '<div class="av-seat">' + (st.girl ? GIRL_ALIEN_SVG : ALIEN_SVG) + '</div>';
+			return '<div class="av-seat">' + (st.main ? MAIN_ALIEN_SVG : st.girl ? GIRL_ALIEN_SVG : ALIEN_SVG) + '</div>';
 		}).join('');
 		var boatBack = boatLayer(HULL_BACK_SVG + seatHtml + HULL_FRONT_SVG);
 		var boatFront = boatLayer(OUTRIGGER_SVG);
@@ -1012,7 +1018,7 @@
 				var walker = document.createElement('div');
 				walker.className = 'av-boat';
 				walker.style.transform = B(x0);
-				walker.innerHTML = '<div class="av-seat">' + (st.girl ? GIRL_ALIEN_SVG : ALIEN_SVG) + '</div>';
+				walker.innerHTML = '<div class="av-seat">' + (st.main ? MAIN_ALIEN_SVG : st.girl ? GIRL_ALIEN_SVG : ALIEN_SVG) + '</div>';
 				stage.appendChild(walker);
 				var roamer = walker.firstChild;
 				roamer.style.transform = AS(st.x, UP, st.sc);

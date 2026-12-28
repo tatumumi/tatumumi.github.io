@@ -30,17 +30,17 @@
 .av-line {
 	fill: none;
 	stroke: #ffffff;
-	stroke-width: 2.6;
+	stroke-width: 1.6;
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
-.av-thin { stroke-width: 1.5; }
-.av-sketch { stroke-width: 1.1; opacity: 0.45; }
-.av-fill { fill: #0b0d16; }
+.av-thin { stroke-width: 0.95; }
+.av-sketch { stroke-width: 0.7; opacity: 0.4; }
+.av-fill { fill: #050505; }
 .av-solid { fill: #ffffff; stroke: none; }
 /* The hand is drawn at 0.6 scale, so its lines are thicker to match the rest */
-.av-hand .av-line { stroke-width: 4.2; }
-.av-hand .av-thin { stroke-width: 2.4; }
+.av-hand .av-line { stroke-width: 2.6; }
+.av-hand .av-thin { stroke-width: 1.5; }
 
 /* Glow under the saucer while it flies */
 .av-glow { opacity: 0; transition: opacity 0.25s; transform-box: fill-box; transform-origin: 50% 0; }
@@ -84,7 +84,7 @@
 /* The waving arm swings from the shoulder and the hand rocks at the wrist */
 .av-wave { display: none; transform-box: view-box; transform-origin: 57px 78px; }
 .av-wave-hand { transform-box: view-box; transform-origin: 83px 68px; }
-.av-wave-hand .av-line { stroke-width: 4.2; }
+.av-wave-hand .av-line { stroke-width: 2.6; }
 .mentor-alien:hover .av-rest,
 .mentor-alien:focus-visible .av-rest { display: none; }
 .mentor-alien:hover .av-wave,
@@ -114,7 +114,7 @@
 	bottom: 86%;
 	z-index: 1;
 	padding: 0.3em 0.8em 0.35em;
-	background: #0b0d16;
+	background: #050505;
 	border: 2px solid #ffffff;
 	border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
 	color: #ffffff;
@@ -133,7 +133,7 @@
 	z-index: 2;
 	width: 0.6em;
 	height: 0.6em;
-	background: #0b0d16;
+	background: #050505;
 	border-right: 2px solid #ffffff;
 	border-bottom: 2px solid #ffffff;
 	transform: translate(10px, 8px) rotate(20deg) skewX(25deg) scale(0.6);
@@ -170,13 +170,13 @@
 .av-water { position: absolute; left: 0; overflow: visible; }
 .av-water-fill { fill: rgba(5, 8, 18, 0.94); stroke: none; }
 /* Water drawn as loose pen strokes: a surface line and ripples that drift and gently bob */
-.av-sea-line { fill: none; stroke: #ffffff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
-.av-sea-top { stroke-width: 2.4; opacity: 1; }
+.av-sea-line { fill: none; stroke: #ffffff; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.av-sea-top { stroke-width: 1.5; opacity: 1; }
 .av-swell { animation: av-swell 2.6s ease-in-out infinite alternate; }
 @keyframes av-swell { from { transform: translateY(-1.3px); } to { transform: translateY(1.3px); } }
 /* The ʻiako: a white-outlined boom, drawn as a wide white stroke with a dark one inside it */
-.av-tube-out { fill: none; stroke: #ffffff; stroke-width: 11; stroke-linecap: round; }
-.av-tube-in  { fill: none; stroke: #0b0d16; stroke-width: 5.8; stroke-linecap: round; }
+.av-tube-out { fill: none; stroke: #ffffff; stroke-width: 8.4; stroke-linecap: round; }
+.av-tube-in  { fill: none; stroke: #050505; stroke-width: 5.6; stroke-linecap: round; }
 
 /* ---------- Hand-drawn ink look: solid lines that vary in thickness (filters in alien-visit.js) ---------- */
 .av-ufo, .av-alien, .av-hull, .av-makau { filter: url(#av-ink); }
@@ -234,10 +234,10 @@
 /* In the banner: (0,0) is the cat's spot on the ground */
 .av-cat { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
 .av-cat .av-cat-walk { position: absolute; width: 60px; height: 41.3px; left: -30px; top: -38px; }
-.av-catfill { fill: #0b0d16; stroke: none; }
-.av-catsvg .av-line { stroke-width: 3.2; }
-.av-catsvg .av-thin { stroke-width: 1.5; }
-.av-catsvg .av-cstripe { stroke-width: 3.6; }
+.av-catfill { fill: #050505; stroke: none; }
+.av-catsvg .av-line { stroke-width: 2; }
+.av-catsvg .av-thin { stroke-width: 0.95; }
+.av-catsvg .av-cstripe { stroke-width: 2.2; }
 /* Walking: legs swing in pairs, tail sways, body bobs */
 .av-cleg { transform-box: fill-box; transform-origin: 50% 0; }
 .av-cat-walking .av-cleg-a { animation: av-cstep 0.32s ease-in-out infinite alternate; }
@@ -279,7 +279,7 @@
 	position: absolute; left: 50%; bottom: 3.1em;
 	transform: translate(-50%, 4px);
 	font-size: 0.72em; letter-spacing: 0.08em; white-space: nowrap;
-	color: #FD9B4F; opacity: 0; pointer-events: none;
+	color: var(--accent, #CDB894); opacity: 0; pointer-events: none;
 	transition: opacity 0.25s, transform 0.25s;
 }
 .av-fcat.av-petting .av-purr { opacity: 1; transform: translate(-50%, 0); }
@@ -288,3 +288,6 @@
 	.av-fcat.av-petting .av-cat-sleep { animation: none; }
 }
 .rs-scene .av-stage { contain: none; }
+/* Plumeria behind the ear: white petals with fine dark edges where they overlap, a soft gold centre */
+.av-petal { fill: #ffffff; stroke: #050505; stroke-width: 0.7; stroke-linejoin: round; }
+.av-petal-eye { fill: var(--accent, #CDB894); stroke: none; }

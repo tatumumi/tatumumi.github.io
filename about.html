@@ -14,9 +14,9 @@
 		<title>About Me - Tatum Umiamaka</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css?v=36" />
+		<link rel="stylesheet" href="assets/css/main.css?v=43" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<link rel="stylesheet" href="assets/css/alien-visit.css?v=35" />
+		<link rel="stylesheet" href="assets/css/alien-visit.css?v=38" />
 		<style>
 			/* ── Site-wide look (shared with the other pages) ── */
 			html, body, #page-wrapper { background: transparent !important; }
@@ -41,26 +41,26 @@
 			#footer { background: #000000 !important; }
 			#footer .icons .icon.alt:before { color: #000000 !important; }
 			a:hover {
-				color: #FD9B4F !important;
+				color: var(--accent) !important;
 				border-bottom-color: transparent;
 			}
 			.button:hover, .button:active {
-				box-shadow: inset 0 0 0 1px #FD9B4F, 0 0 10px 1px rgba(253, 155, 79, 0.6) !important;
-				color: #FD9B4F !important;
+				box-shadow: inset 0 0 0 1px var(--accent), 0 0 10px 1px rgba(205, 184, 148, 0.6) !important;
+				color: var(--accent) !important;
 			}
 			.button.primary {
-				background-color: #FD9B4F !important;
+				background-color: var(--accent) !important;
 				box-shadow: none !important;
 				color: #ffffff !important;
 			}
 			.button.primary:hover, .button.primary:active {
-				background-color: #FD9B4F !important;
-				box-shadow: 0 0 14px 2px rgba(253, 155, 79, 0.8) !important;
+				background-color: var(--accent) !important;
+				box-shadow: 0 0 14px 2px rgba(205, 184, 148, 0.8) !important;
 				color: #ffffff !important;
 			}
 			.dropotron > li.active > a, .dropotron > li.active > span,
 			#header nav ul li.active > a, #header nav ul li.active > span {
-				color: #FD9B4F !important;
+				color: var(--accent) !important;
 			}
 
 			/* ── About page ── */
@@ -143,7 +143,7 @@
 				aspect-ratio: 4 / 5;
 				object-fit: cover;
 				object-position: 55% center;
-				border-radius: 12px;
+				border-radius: 0;
 				box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
 			}
 			.ab-portrait:after {
@@ -151,7 +151,7 @@
 				position: absolute;
 				inset: 1.2em -1.2em -1.2em 1.2em;
 				border: 1px solid var(--accent);
-				border-radius: 12px;
+				border-radius: 0;
 				z-index: -1;
 			}
 			.ab-intro h3 { font-size: 2.2em; font-weight: 300; margin: 0 0 0.5em; }
@@ -164,7 +164,7 @@
 				position: absolute;
 				left: 0.55em; top: 0.4em; bottom: 0.4em;
 				width: 1px;
-				background: linear-gradient(var(--accent), rgba(253, 155, 79, 0.1));
+				background: linear-gradient(var(--accent), rgba(205, 184, 148, 0.1));
 			}
 			.ab-timeline li { position: relative; padding: 0 0 1.8em 2.6em; margin: 0; }
 			.ab-timeline li:last-child { padding-bottom: 0; }
@@ -174,7 +174,7 @@
 				left: 0; top: 0.3em;
 				width: 1.1em; height: 1.1em;
 				border-radius: 50%;
-				background: #0b0d16;
+				background: #050505;
 				border: 2px solid var(--accent);
 			}
 			.ab-timeline .ab-when { font-size: 0.8em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
@@ -190,7 +190,7 @@
 				position: fixed; inset: 0;
 				z-index: 10100; /* above the theme's mobile title bar and menu */
 				display: flex; align-items: center; justify-content: center;
-				background: rgba(0, 0, 0, 0.75);
+				background: rgba(0, 0, 0, 0.82);
 				padding: 1.5em;
 			}
 			.ab-popup[hidden] { display: none; }
@@ -199,9 +199,9 @@
 				width: min(64em, 100%);
 				max-height: calc(100vh - 3em);
 				overflow-y: auto;
-				background: rgba(12, 14, 24, 0.96);
+				background: #0b0b0b;
 				border: 1px solid rgba(255, 255, 255, 0.2);
-				border-radius: 12px;
+				border-radius: 0;
 				padding: 2em;
 				box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
 			}
@@ -224,7 +224,7 @@
 				all: unset;
 				cursor: zoom-in;
 				display: block;
-				border-radius: 8px;
+				border-radius: 0;
 				overflow: hidden;
 			}
 			.ab-gallery button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -236,7 +236,7 @@
 				transition: transform 0.3s ease;
 			}
 			.ab-gallery button:hover img { transform: scale(1.04); }
-			.ab-lei img { display: block; width: 100%; max-height: 75vh; object-fit: contain; border-radius: 8px; }
+			.ab-lei img { display: block; width: 100%; max-height: 75vh; object-fit: contain; border-radius: 0; }
 			.ab-lei figcaption { margin-top: 0.7em; font-size: 0.9em; color: rgba(255, 255, 255, 0.65); text-align: center; }
 
 			/* Full-size rug viewer */
@@ -248,7 +248,7 @@
 				padding: 3.5em 4.5em;
 			}
 			.ab-viewer[hidden] { display: none; }
-			.ab-viewer img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+			.ab-viewer img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 0; }
 			.ab-viewer .ab-close { top: 0.5em; right: 0.8em; font-size: 2.2em; }
 			.ab-nav {
 				all: unset;
@@ -260,7 +260,7 @@
 				background: rgba(255, 255, 255, 0.1);
 				color: #fff; font-size: 1.4em; cursor: pointer;
 			}
-			.ab-nav:hover, .ab-nav:focus-visible { background: rgba(253, 155, 79, 0.35); }
+			.ab-nav:hover, .ab-nav:focus-visible { background: rgba(205, 184, 148, 0.35); }
 			.ab-nav.prev { left: 0.6em; }
 			.ab-nav.next { right: 0.6em; }
 			.ab-count { position: absolute; bottom: 1em; left: 0; right: 0; text-align: center; font-size: 0.85em; color: rgba(255, 255, 255, 0.6); }
@@ -458,7 +458,7 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js?v=25"></script>
-			<script src="assets/js/alien-visit.js?v=38"></script>
+			<script src="assets/js/alien-visit.js?v=49"></script>
 			<script>
 				// Popups (rug gallery, lei) and the full-size rug viewer
 				(function () {

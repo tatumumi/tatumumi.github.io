@@ -1,5 +1,5 @@
 @import url("fontawesome-all.min.css");
-@import url("https://fonts.googleapis.com/css?family=Roboto:100,300,100italic,300italic");
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Outfit:wght@100..700&display=swap");
 
 /*
 	Landed by HTML5 UP
@@ -99,7 +99,7 @@ input, select, textarea {
 
 	body, input, select, textarea {
 		color: rgba(255, 255, 255, 0.75);
-		font-family: "Roboto", Helvetica, sans-serif;
+		font-family: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
 		font-size: 15pt;
 		font-weight: 100;
 		line-height: 1.75em;
@@ -4154,20 +4154,20 @@ input, select, textarea {
 	}
 	.ex-card:hover, .ex-card:focus-visible {
 		transform: translateY(-6px);
-		border-color: #FD9B4F !important;
-		box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 18px rgba(253, 155, 79, 0.25);
+		border-color: var(--accent, #CDB894) !important;
+		box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 18px rgba(205, 184, 148, 0.25);
 		color: #ffffff !important;
 	}
 	.ex-icon { width: 5.5em; height: 5.5em; margin-bottom: 1.2em; overflow: visible; filter: url(#av-ink); }
-	.ex-icon .av-line { stroke-width: 2.2; }
-	.ex-icon .av-thin { stroke-width: 1.4; }
+	.ex-icon .av-line { stroke-width: 1.4; }
+	.ex-icon .av-thin { stroke-width: 0.9; }
 	.ex-card:hover .ex-icon, .ex-card:focus-visible .ex-icon { animation: ex-wiggle 0.6s ease-in-out; }
 	@keyframes ex-wiggle {
 		0%, 100% { transform: rotate(0); }
 		30% { transform: rotate(-6deg) translateY(-3px); }
 		65% { transform: rotate(5deg); }
 	}
-	.ex-num { font-size: 0.75em; letter-spacing: 0.3em; color: #FD9B4F; margin-bottom: 0.4em; }
+	.ex-num { font-size: 0.75em; letter-spacing: 0.3em; color: var(--accent, #CDB894); margin-bottom: 0.4em; }
 	.ex-card h3 { margin: 0 0 0.5em; font-size: 1.45em; font-weight: 300; }
 	.ex-go {
 		margin-top: auto;
@@ -4177,7 +4177,7 @@ input, select, textarea {
 		color: rgba(255, 255, 255, 0.6);
 		transition: color 0.3s ease, letter-spacing 0.3s ease;
 	}
-	.ex-card:hover .ex-go, .ex-card:focus-visible .ex-go { color: #FD9B4F; letter-spacing: 0.3em; }
+	.ex-card:hover .ex-go, .ex-card:focus-visible .ex-go { color: var(--accent, #CDB894); letter-spacing: 0.3em; }
 	@media screen and (max-width: 980px) {
 		.ex-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
@@ -4197,7 +4197,7 @@ input, select, textarea {
 		font-size: 0.8em;
 		letter-spacing: 0.3em;
 		text-transform: uppercase;
-		color: #FD9B4F;
+		color: var(--accent, #CDB894);
 		margin: 0 0 0.8em;
 	}
 	.ex-more .ex-title {
@@ -4221,7 +4221,7 @@ html { overflow-y: scroll; scrollbar-color: rgba(255, 255, 255, 0.35) #05060b; }
 ::-webkit-scrollbar { width: 11px; height: 11px; }
 ::-webkit-scrollbar-track { background: #05060b; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 6px; border: 2px solid #05060b; }
-::-webkit-scrollbar-thumb:hover { background: #FD9B4F; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent, #CDB894); }
 
 /* ---------- Fixed page backgrounds: keep them on their own GPU layer so they don't flicker or
    tear while you scroll during the alien animations (and fill the screen when a phone's address bar hides) ---------- */
@@ -4232,4 +4232,200 @@ html #hero-background, html #hero-overlay {
 	transform: translateZ(0);
 	will-change: transform;
 	backface-visibility: hidden;
+}
+
+/* ── Pop-ups, menu dropdown and mobile menu: black glass instead of navy ── */
+html .constellation-popup,
+html .ab-popup {
+	background: rgba(0, 0, 0, 0.82);
+	-webkit-backdrop-filter: blur(10px) grayscale(60%);
+	backdrop-filter: blur(10px) grayscale(60%);
+	animation: pop-film 0.25s ease-out;
+}
+html .constellation-card,
+html .ab-popup-card {
+	background: linear-gradient(180deg, #161616, #080808);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 18px;
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	animation: pop-card 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html .constellation-close,
+html .ab-popup .ab-close {
+	top: 0.75rem; right: 0.75rem;
+	width: 2.1rem; height: 2.1rem;
+	display: grid; place-items: center;
+	border-radius: 50%;
+	font-size: 1.35em; line-height: 1;
+	color: rgba(255, 255, 255, 0.75);
+	background: rgba(255, 255, 255, 0.07);
+	transition: background 0.2s ease, color 0.2s ease;
+}
+html .constellation-close:hover, html .constellation-close:focus-visible,
+html .ab-popup .ab-close:hover, html .ab-popup .ab-close:focus-visible {
+	color: #fff;
+	background: rgba(255, 255, 255, 0.16);
+}
+@keyframes pop-film { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-card { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+html .dropotron {
+	background: rgba(10, 10, 10, 0.88);
+	-webkit-backdrop-filter: blur(14px) saturate(120%);
+	backdrop-filter: blur(14px) saturate(120%);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 14px;
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+	padding: 0.4em;
+}
+html .dropotron.level-0:before { display: none; }
+html .dropotron > li { border-top: none; }
+html .dropotron > li a, html .dropotron > li span {
+	border-radius: 9px;
+	padding: 0.35em 1em;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+html .dropotron > li a:hover, html .dropotron > li a:focus-visible { background: rgba(255, 255, 255, 0.08); color: #fff; }
+html #navPanel { background: #0a0a0a; border-right: 1px solid rgba(255, 255, 255, 0.08); }
+
+@media (prefers-reduced-motion: reduce) {
+	html .constellation-popup, html .ab-popup, html .constellation-card, html .ab-popup-card { animation: none; }
+}
+
+/* ═════════════════════════════════════════════════════════════════════════
+   Editorial / maison layer: high-fashion type and layout across every page.
+   Didone headlines (Bodoni Moda), spaced capitals for labels and navigation,
+   monochrome with a champagne accent, square edges, hairlines, more air.
+   ═════════════════════════════════════════════════════════════════════════ */
+html:root {
+	--accent: #CDB894;
+	--panel: rgba(6, 6, 6, 0.9);
+	--line: rgba(255, 255, 255, 0.13);
+	--serif: "Bodoni Moda", "Didot", "Bodoni 72", "Playfair Display", Georgia, serif;
+	--caps-track: 0.28em;
+}
+html body { letter-spacing: 0.01em; }
+html body, html input, html select, html textarea { font-weight: 300; }
+
+/* Headlines: Didone, regular weight, tight, sentence case */
+html h1:not(#logo), html h2, html h3 {
+	font-family: var(--serif);
+	font-weight: 400;
+	letter-spacing: -0.012em;
+	line-height: 1.12;
+	text-transform: none;
+}
+html .ab-hero h2, html .cv-hero h2,
+html #main header.major h2, html #explore header h2 {
+	font-size: clamp(3rem, 8.5vw, 6.6rem);
+	font-weight: 400;
+	letter-spacing: -0.025em;
+	line-height: 1;
+}
+html .ab-section-head h3, html .cv-section h3, html .rs-pubs h3,
+html .ab-intro h3, html .mentor h3, html .project h3 {
+	font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+	font-weight: 400;
+}
+html .ex-card h3, html .ab-popup-card h3, html .constellation-card h3 { font-weight: 400; }
+html .ex-title { font-family: var(--serif); font-style: italic; font-weight: 400; }
+/* h4: quiet sans, medium weight */
+html h4 { font-weight: 500; letter-spacing: 0.01em; }
+
+/* Labels, eyebrows, dates, places: small spaced capitals */
+html .ab-eyebrow, html .cv-eyebrow, html .mt-eyebrow, html .rs-eyebrow, html .ex-eyebrow,
+html .ab-when, html .cv-when, html .rs-where, html .mentor-where, html .rs-group,
+html .ex-num, html .ex-go, html .rs-art-label {
+	font-family: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size: 0.7rem;
+	font-weight: 400;
+	letter-spacing: var(--caps-track);
+	text-transform: uppercase;
+}
+html .ex-num { color: var(--accent); }
+html .mentor-where, html .rs-where { color: rgba(255, 255, 255, 0.55); line-height: 1.9; }
+
+/* Navigation: spaced capitals */
+html #header nav ul li a, html #header nav ul li span,
+html .dropotron > li a, html .dropotron > li span {
+	font-size: 0.72rem;
+	letter-spacing: var(--caps-track);
+	text-transform: uppercase;
+	font-weight: 400;
+}
+html .dropotron { border-radius: 0; padding: 0.35em 0; min-width: 0; width: max-content; }
+html .dropotron > li a, html .dropotron > li span { border-radius: 0; padding: 0.45em 1.4em; line-height: 1.6; }
+html #header { box-shadow: none; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+
+/* Buttons: square, outlined, spaced capitals, invert on hover */
+html .button, html button.button, html input[type="submit"] {
+	border-radius: 0;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+	background: transparent;
+	color: #fff !important;
+	font-size: 0.7rem;
+	font-weight: 400;
+	letter-spacing: var(--caps-track);
+	text-transform: uppercase;
+	height: auto;
+	line-height: 1;
+	padding: 1.15em 2.4em;
+	transition: background 0.25s ease, color 0.25s ease;
+}
+html .button:hover, html .button:active, html .button.primary:hover {
+	background: #fff;
+	color: #000 !important;
+	box-shadow: inset 0 0 0 1px #fff;
+}
+
+/* Tags and chips: square outline, spaced capitals */
+html .cv-chips li, html #main .rs-tags li {
+	border-radius: 0;
+	border: 1px solid var(--line);
+	font-size: 0.66rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	padding: 0.7em 1.1em;
+}
+
+/* Square edges everywhere: cards, figures, photos, pop-ups */
+html .ex-card, html .ab-popup-card, html .constellation-card,
+html .constellation-card figure img, html .ab-gallery button, html .ab-viewer img,
+html .rs-figure, html .rs-figure img, html .rs-video, html .mentor-frame, html .mentor-photo,
+html .ab-portrait, html .ab-portrait img, html .ab-lei, html .ab-lei img, html .team-figure, html .team-figure img {
+	border-radius: 0;
+}
+html .ex-card { border: 1px solid var(--line); background: rgba(0, 0, 0, 0.55); }
+html .ex-card:hover { border-color: rgba(255, 255, 255, 0.5); }
+html .constellation-close, html .ab-popup .ab-close { border-radius: 0; background: transparent; font-size: 1.6em; }
+html .constellation-close:hover, html .ab-popup .ab-close:hover { background: transparent; color: var(--accent); }
+
+/* Body copy: lighter, airier, narrower measure */
+html .ab-wrap p, html .cv-wrap p, html .mt-wrap p, html .rs-wrap p {
+	line-height: 1.85;
+}
+html .ab-lead, html .mt-sub, html .cv-sub, html .rs-caption {
+	font-family: var(--serif);
+	font-style: italic;
+	font-weight: 400;
+	letter-spacing: 0;
+}
+
+/* More air between sections, hairline dividers */
+html .cv-section, html .ab-section, html .mentor { padding-top: 5em; padding-bottom: 5em; }
+html .cv-section:first-child, html .mentor:first-child { padding-top: 0; }
+html .copyright, html #footer .copyright li {
+	font-size: 0.65rem;
+	letter-spacing: var(--caps-track);
+	text-transform: uppercase;
+}
+html #footer { background: #000; }
+@media screen and (max-width: 736px) {
+	html .cv-section, html .ab-section, html .mentor { padding-top: 3.2em; padding-bottom: 3.2em; }
+	html .ab-hero h2, html .cv-hero h2, html #main header.major h2, html #explore header h2 { font-size: clamp(2.6rem, 13vw, 3.6rem); }
+}
+@media screen and (max-width: 736px) {
+	html .rs-art-label { font-size: 0.58rem; letter-spacing: 0.12em; }
+	html #titleBar { background: #000; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+	html #titleBar .toggle:before { background: transparent; color: rgba(255, 255, 255, 0.85); }
 }
