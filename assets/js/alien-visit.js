@@ -12,9 +12,8 @@
 
 	var DARK = '#050505';
 
-	// Sketch look for all the line art: fine, crisp pencil lines with a light graphite grain, a faint
-	// second pass drawn just beside each line (like a quick sketch gone over twice), and only the
-	// slightest hand waver. Used through CSS (filter: url(#av-ink)); the name is kept from the old ink style.
+	// Line look for all the drawings: thin, solid ink lines with only the slightest hand waver.
+	// Used through CSS (filter: url(#av-ink)).
 	(function addInkFilters() {
 		if (document.getElementById('av-ink')) return;
 		var defs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -23,21 +22,14 @@
 		defs.setAttribute('aria-hidden', 'true');
 		defs.style.position = 'absolute';
 		// keepDark: lay the dark parts of the art (fills, pupils) down first, untextured, so shapes stay solid.
-		function sketch(id, seed, ghost, waver, keepDark) {
+		// Solid, fully opaque lines with only the slightest hand waver.
+		function sketch(id, seed, waver) {
 			return '<filter id="' + id + '" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">' +
-				'<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="' + seed + '" result="g" />' +
-				'<feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.3 0 0 0 0.42" result="grain" />' +
-				'<feComposite in="SourceGraphic" in2="grain" operator="in" result="pencil" />' +
-				'<feOffset in="SourceGraphic" dx="' + ghost + '" dy="' + (-ghost * 0.7) + '" result="o" />' +
-				'<feColorMatrix in="o" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.3 0" result="second" />' +
-				(keepDark ? '<feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 0 0 1 0" result="darks" />' : '') +
-				'<feMerge result="drawn">' + (keepDark ? '<feMergeNode in="darks" />' : '') +
-					'<feMergeNode in="second" /><feMergeNode in="pencil" /></feMerge>' +
-				'<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="' + (seed + 3) + '" result="w" />' +
-				'<feDisplacementMap in="drawn" in2="w" scale="' + waver + '" xChannelSelector="R" yChannelSelector="G" />' +
+				'<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="' + seed + '" result="w" />' +
+				'<feDisplacementMap in="SourceGraphic" in2="w" scale="' + waver + '" xChannelSelector="R" yChannelSelector="G" />' +
 			'</filter>';
 		}
-		defs.innerHTML = sketch('av-ink', 5, 1.1, 1.2, true) + sketch('av-ink-light', 2, 0.8, 1, false);
+		defs.innerHTML = sketch('av-ink', 8, 1) + sketch('av-ink-light', 5, 0.8) + sketch('av-ink-solid', 10, 0.9);
 		(document.body || document.documentElement).appendChild(defs);
 	})();
 
@@ -66,13 +58,15 @@
 			'<path class="av-line av-thin" d="M46 40 Q49 28 60 22" />' +
 			// pilot peeking out of the dome
 			'<g class="av-pilot">' +
-				'<path class="av-line av-thin" d="M70 33 L68 26" />' +
-				'<circle class="av-solid" cx="67.8" cy="25.5" r="1.6" />' +
-				'<ellipse class="av-line av-thin av-fill" cx="70" cy="42" rx="11" ry="8.5" />' +
-				'<g transform="translate(80.5 37.5) rotate(14) scale(0.55)">' + PLUMERIA_PILOT + '</g>' +
-				'<path class="av-line av-thin" d="M61 38 Q64 35 68 34" />' +
-				'<ellipse class="av-solid" cx="66" cy="42.5" rx="2.3" ry="3" />' +
-				'<ellipse class="av-solid" cx="74" cy="42.5" rx="2.3" ry="3" />' +
+				'<path class="av-line av-thin" d="M67.6 31.5 L66.4 28.2 M72.4 31.5 L73.6 28.2" />' +
+				'<ellipse class="av-line av-thin av-fill" cx="65.9" cy="27.4" rx="1.6" ry="1.1" />' +
+				'<ellipse class="av-line av-thin av-fill" cx="74.1" cy="27.4" rx="1.6" ry="1.1" />' +
+				'<ellipse class="av-line av-thin av-fill" cx="70" cy="40" rx="8" ry="9" />' +
+				'<g transform="translate(74 34) rotate(14) scale(0.3)">' + PLUMERIA_PILOT + '</g>' +
+				'<ellipse class="av-eye" cx="66.6" cy="41" rx="1.8" ry="2.5" transform="rotate(-28 66.6 41)" />' +
+				'<ellipse class="av-eye" cx="73.4" cy="41" rx="1.8" ry="2.5" transform="rotate(28 73.4 41)" />' +
+				'<circle class="av-star" cx="66.1" cy="40.3" r="0.6" />' +
+				'<circle class="av-star" cx="73.9" cy="40.3" r="0.6" />' +
 			'</g>' +
 			// saucer rim with portholes
 			'<path class="av-line av-fill" d="M8 64 C18 48 122 48 132 64 C122 80 18 80 8 64 Z" />' +
@@ -110,88 +104,154 @@
 			'L15.5 -24 C18 -26.5 21.5 -23.5 19.5 -21 ' +                  // thumb
 			'L11 -8 C10 -4.5 9 -2 8 0 Z" />';
 
-	var ALIEN_SVG =
-		'<svg class="av-alien" viewBox="0 0 115 130" aria-hidden="true">' +
-			'<path class="av-line av-sketch av-ground" d="M28 117 Q50 114.5 74 117" />' +
-			// body + legs
-			'<path class="av-line av-fill" d="M45 66 C42 78 40 92 43 104 L44 115 L49 115 L50 106 L52 106 L53 115 L58 115 L58 104 C61 92 59 78 55 66 Z" />' +
-			// left hand on hip
-			'<path class="av-line av-hip" d="M44 78 C36 82 34 90 42 94" />' +
-			// antenna
-			'<path class="av-line" d="M50 22 C49 14 47 9 44 5" />' +
-			'<circle class="av-solid" cx="44" cy="4" r="3.2" />' +
-			// ears
-			'<path class="av-line" d="M19 44 L13 42 M81 44 L87 42" />' +
-			'<circle class="av-solid" cx="11.5" cy="41.5" r="2" />' +
-			'<circle class="av-solid" cx="88.5" cy="41.5" r="2" />' +
-			// head
-			'<ellipse class="av-line av-fill" cx="50" cy="44" rx="31" ry="23" />' +
-			'<ellipse class="av-line av-sketch" cx="51" cy="45" rx="32" ry="23.5" />' +
-			'<path class="av-line av-thin" d="M31 34 Q35 28 42 26" />' +
-			// eyes
-			'<ellipse class="av-solid" cx="39" cy="46" rx="6.5" ry="8" />' +
-			'<ellipse class="av-solid" cx="61" cy="46" rx="6.5" ry="8" />' +
-			'<circle cx="41" cy="43" r="1.9" fill="' + DARK + '" />' +
-			'<circle cx="63" cy="43" r="1.9" fill="' + DARK + '" />' +
-			// smile
-			'<path class="av-line" d="M42 57 Q50 63.5 58 57" />' +
-			// right arm resting at the side
-			'<g class="av-rest">' +
-				'<path class="av-line" d="M57 78 C63 85 66 92 64 99" />' +
-				'<circle class="av-line av-fill" cx="64" cy="101" r="3.2" />' +
+	// The alien, traced from Tatum's drawing: a green alien with two antennae ending in oval knobs,
+	// a round head with slanted black eyes (a yellow star in each), a pear-shaped body, bendy arms,
+	// short legs and flip-flops, all outlined in dark green. Laid out in a 115 x 130 box with the
+	// feet standing level at y = 115. Drawn back to front:
+	// legs, body, arms (each arm's fill hides the body line where it joins, so the join is
+	// seamless), then the head.
+	function star4(cx, cy, r) {
+		var q = r * 0.32;
+		return 'M' + cx + ' ' + (cy - r) + ' L' + (cx + q) + ' ' + (cy - q) + ' L' + (cx + r) + ' ' + cy +
+			' L' + (cx + q) + ' ' + (cy + q) + ' L' + cx + ' ' + (cy + r) + ' L' + (cx - q) + ' ' + (cy + q) +
+			' L' + (cx - r) + ' ' + cy + ' L' + (cx - q) + ' ' + (cy - q) + ' Z';
+	}
+	function star5(cx, cy, r) {
+		var d = '';
+		for (var i = 0; i < 10; i++) {
+			var a = Math.PI / 5 * i - Math.PI / 2, k = i % 2 ? r * 0.45 : r;
+			d += (i ? ' L' : 'M') + (cx + k * Math.cos(a)).toFixed(2) + ' ' + (cy + k * Math.sin(a)).toFixed(2);
+		}
+		return d + ' Z';
+	}
+	// An arm: its outline (stroke) plus a fill shape that reaches into the body to hide the join.
+	function limb(stroke, fill, cls) {
+		return '<g' + (cls ? ' class="' + cls + '"' : '') + '>' +
+			'<path class="av-fill" d="' + fill + '" />' +
+			'<path class="av-line" d="' + stroke + '" />' +
+		'</g>';
+	}
+	// Flip-flop colours: [sole, lighter edge]. Pink is the main alien's.
+	var FLOPS = {
+		pink: ['#de78a6', '#f6b8d2'],
+		blue: ['#5f95d6', '#aac9ef'],
+		yellow: ['#e8b93a', '#f7dc8e'],
+		orange: ['#e0853f', '#f4c08f'],
+		purple: ['#9d7bd6', '#cbb8f0']
+	};
+	function legs(flops) {
+		// A flip-flop seen from the front: an oval sole (a lighter edge showing underneath), the foot
+		// resting on it with the toes pointing forward, and a V-shaped thong strap meeting at the toes.
+		function flop(cx) {
+			return '<ellipse class="av-line av-flop" style="fill:' + flops[1] + '" cx="' + cx + '" cy="112.3" rx="9" ry="2.8" />' +
+				'<ellipse class="av-line av-flop" style="fill:' + flops[0] + '" cx="' + cx + '" cy="111.1" rx="9" ry="2.8" />';
+		}
+		function strap(cx) {
+			return '<path class="av-strap" style="stroke:' + flops[0] + '" d="M' + (cx - 4.6) + ' 106.8 Q' + (cx - 1.9) + ' 108.2 ' + cx + ' 110.2 Q' + (cx + 1.9) + ' 108.2 ' + (cx + 4.6) + ' 106.8" />';
+		}
+		return '<g class="av-leg-l">' + flop(38.4) +
+				'<path class="av-line av-fill" d="M37.5 88.5 C38.5 90 39 91 39.2 92.5 C38.8 96 38.2 100 38 104 C35 104.8 32.5 106.6 32.6 108.6 C32.8 110.6 36 111 39 110.8 C42 110.6 44.2 109.8 44.2 108 C44.2 106.5 43.2 105.3 42.6 104.2 C43 100 44 96 45.5 91 C45.6 90 45.7 89.5 45.8 89" />' +
+				strap(38.4) +
 			'</g>' +
-			// right arm raised in a shaka
-			'<g class="av-shaka">' +
-				'<path class="av-line" d="M57 78 C66 80 75 77 82 69" />' +
-				'<g class="av-hand"><g transform="translate(83 68) rotate(12) scale(0.6)">' + HAND + '</g></g>' +
-			'</g>' +
-		// right arm raised and waving (shown when a mentor's alien is hovered)
-			'<g class="av-wave">' +
-				'<path class="av-line" d="M57 78 C66 80 75 77 82 69" />' +
-				'<g class="av-wave-hand"><g transform="translate(83 68) rotate(12) scale(0.6)">' + OPEN_HAND + '</g></g>' +
-			'</g>' +
-			// fishing rod with a reel, held in the left hand (only shown on the About page)
-			'<g class="av-rodarm">' +
-				'<path class="av-line" d="M47 101 L-42 18" />' +
-				'<path class="av-line av-thin" d="M-20 38.5 L-23 41.5 M2 59 L-1 62 M24 79.5 L21 82.5" />' +
-				'<circle class="av-rodtip" cx="-42" cy="18" r="1" fill="none" />' +
-				'<path class="av-line" d="M44 78 C38 82 35 87 37 91" />' +
-				'<circle class="av-line av-fill" cx="37" cy="92" r="3.4" />' +
-				'<circle class="av-line av-fill" cx="45" cy="104" r="6.5" />' +
-				'<g class="av-reel-handle">' +
-					'<path class="av-line av-thin" d="M45 104 L52.5 104" />' +
-					'<circle class="av-solid" cx="53" cy="104" r="2.2" />' +
-				'</g>' +
-				'<circle class="av-solid" cx="45" cy="104" r="1.6" />' +
-			'</g>' +
-			// sparkles that pop around the shaka
-			'<path class="av-solid av-sparkle" d="M104 34 L105.3 37.7 L109 39 L105.3 40.3 L104 44 L102.7 40.3 L99 39 L102.7 37.7 Z" />' +
-			'<path class="av-solid av-sparkle" d="M114 52 L114.9 54.6 L117.5 55.5 L114.9 56.4 L114 59 L113.1 56.4 L110.5 55.5 L113.1 54.6 Z" />' +
-			'<path class="av-solid av-sparkle" d="M84 30 L84.9 32.6 L87.5 33.5 L84.9 34.4 L84 37 L83.1 34.4 L80.5 33.5 L83.1 32.6 Z" />' +
-		'</svg>';
-
-	// A plumeria flower tucked behind the ear marks the girls: five overlapping petals turning like
-	// a pinwheel around a small centre. Drawn around (0,0), about 9 units across.
+			'<g class="av-leg-r">' + flop(61.6) +
+				'<path class="av-line av-fill" d="M62.5 88.5 C61.5 90 61 91 60.8 92.5 C61.2 96 61.8 100 62 104 C65 104.8 67.5 106.6 67.4 108.6 C67.2 110.6 64 111 61 110.8 C58 110.6 55.8 109.8 55.8 108 C55.8 106.5 56.8 105.3 57.4 104.2 C57 100 56 96 54.5 91 C54.4 90 54.3 89.5 54.2 89" />' +
+				strap(61.6) +
+			'</g>';
+	}
+	var TORSO =
+		'<path class="av-fill" d="M42.6 45 L42.4 48 C42.2 49.5 41.8 50.6 41.5 51.5 C38.5 56 34 61 31.5 66 C29.5 69.5 28.2 71.5 28.2 75 C28.2 78 28.6 80 29.5 81.5 C30.6 83.6 31.8 85.2 33.5 86.6 C35.2 88 36.8 89 39.2 92.5 L45.5 91 Q50 89.5 54.5 91 L60.8 92.5 C63.2 89 64.8 88 66.5 86.6 C68.2 85.2 69.4 83.6 70.5 81.5 C71.4 80 71.8 78 71.8 75 C71.8 71.5 70.5 69.5 68.5 66 C66 61 61.5 56 58.5 51.5 C58.2 50.6 57.8 49.5 57.6 48 L57.4 45 Z" />' +
+		'<path class="av-line" d="M42.6 46 C42.4 48 42.1 49.8 41.5 51.5 C38.5 56 34 61 31.5 66 C29.5 69.5 28.2 71.5 28.2 75 C28.2 78 28.6 80 29.5 81.5 C30.6 83.6 31.8 85.2 33.5 86.6 C35.2 88 36.8 89 39.2 92.5" />' +
+		'<path class="av-line" d="M57.4 46 C57.6 48 57.9 49.8 58.5 51.5 C61.5 56 66 61 68.5 66 C70.5 69.5 71.8 71.5 71.8 75 C71.8 78 71.4 80 70.5 81.5 C69.4 83.6 68.2 85.2 66.5 86.6 C64.8 88 63.2 89 60.8 92.5" />' +
+		'<path class="av-line" d="M45.5 91 Q50 89.5 54.5 91" />';
+	var ARM_L_LINE = 'M41.5 51.5 C37 56 31 61 27 66 C24 69.5 21.5 73 20.5 75.5 C19.8 77.5 20.6 79.4 22.4 79.3 C23.6 79.2 24.2 77.8 24.8 76 C25.8 73.5 27.6 71 29.6 68.6';
+	var ARM_L_FILL = ARM_L_LINE + ' L34 63 L43 52 Z';
+	var ARM_L = limb(ARM_L_LINE, ARM_L_FILL, 'av-hip');
+	var ARM_R_REST_LINE = 'M58.5 51.5 C63 56 69 61 73 66 C76 69.5 78.5 73 79.5 75.5 C80.2 77.5 79.4 79.4 77.6 79.3 C76.4 79.2 75.8 77.8 75.2 76 C74.2 73.5 72.4 71 70.4 68.6';
+	var ARM_R_REST = limb(ARM_R_REST_LINE, ARM_R_REST_LINE + ' L66 63 L57 52 Z', 'av-rest');
+	// raised up and out past the head, the hand at eye level
+	var ARM_R_UP_UPPER = 'M57.5 47 C61 46 64.5 44.5 67.4 42.5 C70.5 40 72.8 38 74.4 36.2 C75.8 34.4 77 32 77.9 29.6';
+	var ARM_R_UP_LOWER = 'C79.2 34.2 77 37.5 75.1 41 C72.5 45.5 68 51 63 57.6';
+	var ARM_R_UP = limb(ARM_R_UP_UPPER + ' M80.8 30.8 ' + ARM_R_UP_LOWER,
+		ARM_R_UP_UPPER + ' L80.8 30.8 ' + ARM_R_UP_LOWER + ' L60 56 L56 48 Z');
+	var HEAD =
+		// two antennae: thin green stalks ending in oval knobs
+		'<path class="av-stalk-out" d="M44.5 9.5 C43.8 7.2 43 5 42.2 3 M53.9 9.5 C54.6 7.2 55.5 5 56.3 2.6" />' +
+		'<path class="av-stalk-in" d="M44.5 9.5 C43.8 7.2 43 5 42.2 3 M53.9 9.5 C54.6 7.2 55.5 5 56.3 2.6" />' +
+		'<ellipse class="av-line av-fill" cx="40.6" cy="1" rx="3.5" ry="2.4" transform="rotate(-6 40.6 1)" />' +
+		'<ellipse class="av-line av-fill" cx="57.8" cy="0.4" rx="3.5" ry="2.4" transform="rotate(6 57.8 0.4)" />' +
+		'<ellipse class="av-line av-fill" cx="50" cy="28.3" rx="18.5" ry="20.7" />' +
+		// slanted black eyes, each with a little yellow star
+		'<ellipse class="av-eye" cx="41.7" cy="30.6" rx="4.1" ry="5.4" transform="rotate(-28 41.7 30.6)" />' +
+		'<ellipse class="av-eye" cx="58.1" cy="30.1" rx="4" ry="5.2" transform="rotate(28 58.1 30.1)" />' +
+		'<path class="av-star" d="' + star5(39.2, 29, 1.5) + '" />' +
+		'<path class="av-star" d="' + star5(59.1, 28, 1.5) + '" />' +
+		'<path class="av-line av-thin" d="M48.3 41.5 Q51 44.4 54.3 40.6" />';
+	// A yellow plumeria on the head marks the girls (the main alien wears it on the right).
 	var PLUMERIA = PLUMERIA_PILOT;
-	function withFlower(svg, side) {
-		var EARS = '<path class="av-line" d="M19 44 L13 42 M81 44 L87 42" />' +
-			'<circle class="av-solid" cx="11.5" cy="41.5" r="2" />' +
-			'<circle class="av-solid" cx="88.5" cy="41.5" r="2" />';
-		var keep = side === 'right'
-			? '<path class="av-line" d="M19 44 L13 42" /><circle class="av-solid" cx="11.5" cy="41.5" r="2" />'
-			: '<path class="av-line" d="M81 44 L87 42" /><circle class="av-solid" cx="88.5" cy="41.5" r="2" />';
-		var at = side === 'right' ? 'translate(83 38) rotate(14)' : 'translate(17 38) rotate(-14)';
-		return svg.replace(EARS, keep)
-			.replace('<ellipse class="av-solid" cx="39" cy="46" rx="6.5" ry="8" />',
-				'<g class="av-plumeria" transform="' + at + ' scale(1.15)">' + PLUMERIA + '</g>' +
-				'<ellipse class="av-solid" cx="39" cy="46" rx="6.5" ry="8" />');
+	function flowerAt(side) {
+		return side === 'left'
+			? '<g class="av-plumeria" transform="translate(42.4 17.2) rotate(-10) scale(-0.55 0.55)">' + PLUMERIA + '</g>'
+			: '<g class="av-plumeria" transform="translate(57.6 17.2) rotate(10) scale(0.55)">' + PLUMERIA + '</g>';
 	}
 
-	// Charlotte's alien (Mentors page): the flower on the left, where her ear would be.
-	var GIRL_ALIEN_SVG = withFlower(ALIEN_SVG, 'left');
+	// Build an alien. o.flower: 'left', 'right' or none; o.flops: a FLOPS colour;
+	// o.hip: replaces the hanging left arm; o.arms: extra arm poses; o.front: things held in front of the face.
+	function alienSvg(o) {
+		var flops = o.flops || FLOPS.pink;
+		// The view box zooms in 1.2x on the drawing (laid out in 115 x 130), keeping the feet at the
+		// same spot in the box, so the alien shows up a little larger everywhere.
+		return '<svg class="av-alien" viewBox="8.33 19.17 95.83 108.33" aria-hidden="true">' +
+			legs(flops) + TORSO +
+			(o.hip !== undefined ? o.hip : ARM_L) +
+			// fishing rod with a reel, held in the left hand (only shown on the About page)
+			'<g class="av-rodarm">' +
+				'<g class="av-prop">' +
+					'<path class="av-line" d="M22.5 78 L-55 5" />' +
+					'<path class="av-line av-thin" d="M3.34 61.92 L5.26 59.88 M-14.86 44.77 L-12.94 42.73 M-33.06 27.62 L-31.14 25.58" />' +
+				'</g>' +
+				'<circle class="av-rodtip" cx="-55" cy="5" r="1" fill="none" />' +
+				limb(ARM_L_LINE, ARM_L_FILL) +
+				'<g class="av-prop">' +
+					'<circle class="av-line av-fill" cx="21" cy="81.5" r="3.6" />' +
+					'<g class="av-reel-handle">' +
+						'<path class="av-line av-thin" d="M21 81.5 L25.5 81.5" />' +
+						'<circle class="av-solid" cx="26" cy="81.5" r="1.5" />' +
+					'</g>' +
+					'<circle class="av-solid" cx="21" cy="81.5" r="1" />' +
+				'</g>' +
+			'</g>' +
+			ARM_R_REST +
+			// right arm raised in a shaka (thumb up, pinky out)
+			'<g class="av-shaka">' + ARM_R_UP +
+				'<g class="av-hand"><g transform="translate(79.3 30.2) rotate(32) scale(-0.3 0.3)">' + HAND + '</g></g>' +
+			'</g>' +
+			// right arm raised and waving (shown when a mentor's alien is hovered)
+			'<g class="av-wave">' + ARM_R_UP +
+				'<g class="av-wave-hand"><g transform="translate(79.3 30.2) rotate(30) scale(0.3)">' + OPEN_HAND + '</g></g>' +
+			'</g>' +
+			(o.arms || '') +
+			HEAD +
+			(o.flower ? flowerAt(o.flower) : '') +
+			(o.front || '') +
+			// sparkles that pop around the shaka
+			'<path class="av-solid av-sparkle" d="' + star4(93, 20, 5) + '" />' +
+			'<path class="av-solid av-sparkle" d="' + star4(97, 38, 3.5) + '" />' +
+			'<path class="av-solid av-sparkle" d="' + star4(73, 13, 3.5) + '" />' +
+		'</svg>';
+	}
 
-	// The main alien (home, About, CV and Research pages): the flower on the right.
-	var MAIN_ALIEN_SVG = withFlower(ALIEN_SVG, 'right');
+	// The men (Mentors page) wear no flower; each gets their own flip-flop colour.
+	var ALIEN_SVG = alienSvg({ flops: FLOPS.blue });
+	var MENTOR_FLOPS = [FLOPS.blue, FLOPS.purple, FLOPS.yellow, FLOPS.orange];
+	function mentorAlienSvg(link, i) {
+		return alienSvg({ flower: link && link.hasAttribute('data-girl') ? 'left' : null, flops: MENTOR_FLOPS[i % MENTOR_FLOPS.length] });
+	}
+
+	// Charlotte's alien (Mentors page): a flower on the left.
+	var GIRL_ALIEN_SVG = alienSvg({ flower: 'left', flops: FLOPS.purple });
+
+	// The main alien (home, About, CV and Research pages): the flower on the right, pink flip-flops.
+	var MAIN_ALIEN_SVG = alienSvg({ flower: 'right', flops: FLOPS.pink });
 
 	function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 	function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -935,6 +995,11 @@
 			{ x: 85, sc: 0.9 },
 			{ x: 172, sc: 0.75, main: true }   // Tatum: the plumeria on the right
 		];
+		// Each of the first four seats holds the alien of the mentor it will go and stand beside.
+		function seatSvg(st, i) {
+			if (st.main) return MAIN_ALIEN_SVG;
+			return links[i] ? mentorAlienSvg(links[i], i) : st.girl ? GIRL_ALIEN_SVG : ALIEN_SVG;
+		}
 		var SIT = 2, STAND = -40;     // where the aliens' feet are (seated: eyes above the side)
 		function boatLayer(inner) {
 			var b = document.createElement('div');
@@ -946,7 +1011,7 @@
 			return b;
 		}
 		var seatHtml = seats.map(function (st) {
-			return '<div class="av-seat">' + (st.main ? MAIN_ALIEN_SVG : st.girl ? GIRL_ALIEN_SVG : ALIEN_SVG) + '</div>';
+			return '<div class="av-seat">' + seatSvg(st, seats.indexOf(st)) + '</div>';
 		}).join('');
 		var boatBack = boatLayer(HULL_BACK_SVG + seatHtml + HULL_FRONT_SVG);
 		var boatFront = boatLayer(OUTRIGGER_SVG);
@@ -1018,7 +1083,7 @@
 				var walker = document.createElement('div');
 				walker.className = 'av-boat';
 				walker.style.transform = B(x0);
-				walker.innerHTML = '<div class="av-seat">' + (st.main ? MAIN_ALIEN_SVG : st.girl ? GIRL_ALIEN_SVG : ALIEN_SVG) + '</div>';
+				walker.innerHTML = '<div class="av-seat">' + seatSvg(st, i) + '</div>';
 				stage.appendChild(walker);
 				var roamer = walker.firstChild;
 				roamer.style.transform = AS(st.x, UP, st.sc);
@@ -1093,28 +1158,22 @@
 
 	// The alien with legs that can step, and two ways of holding the spyglass: carried at its side
 	// while it walks, and raised to its eye pointing up and to the left.
-	var STARGAZER_SVG = MAIN_ALIEN_SVG
-		.replace('<path class="av-line av-sketch av-ground" d="M28 117 Q50 114.5 74 117" />', '')
-		.replace('<path class="av-line av-fill" d="M45 66 C42 78 40 92 43 104 L44 115 L49 115 L50 106 L52 106 L53 115 L58 115 L58 104 C61 92 59 78 55 66 Z" />',
-			'<g class="av-leg-l"><path class="av-line av-fill" d="M44 100 L44 115 L49.5 115 L50 100 Z" /></g>' +
-			'<g class="av-leg-r"><path class="av-line av-fill" d="M52 100 L52.5 115 L58 115 L58 100 Z" /></g>' +
-			'<path class="av-line av-fill" d="M45 66 C42 78 40 92 43 104 L58 104 C61 92 59 78 55 66 Z" />')
-		.replace('<path class="av-line av-hip" d="M44 78 C36 82 34 90 42 94" />',
-			'<g class="av-carry">' +
-				'<g transform="translate(57 84) rotate(10)">' + SPYGLASS + '</g>' +
-				'<path class="av-line" d="M44 78 C38 84 33 88 33 84" />' +
-				'<circle class="av-line av-fill" cx="33.5" cy="81" r="3.2" />' +
-			'</g>')
-		.replace('<g class="av-shaka">',
-			// raised to the eye: drawn after the head so it sits over the face
-			'<g class="av-look">' +
-				'<g transform="translate(41 45) rotate(28)">' + SPYGLASS + '</g>' +
-				'<path class="av-line" d="M44 78 C34 72 26 60 22.5 40" />' +
-				'<circle class="av-line av-fill" cx="22" cy="38" r="3.2" />' +
-				'<path class="av-line" d="M57 78 C54 70 47 60 40 53" />' +
-				'<circle class="av-line av-fill" cx="39" cy="52" r="3.2" />' +
-			'</g>' +
-			'<g class="av-shaka">');
+	var STARGAZER_SVG = alienSvg({
+		flower: 'right',
+		// carried: hanging from the left hand, pointing down
+		hip: '<g class="av-carry">' +
+				'<g class="av-prop" transform="translate(22 78) rotate(-62) scale(0.65)">' + SPYGLASS + '</g>' + limb(ARM_L_LINE, ARM_L_FILL) +
+			'</g>',
+		// raised to the eye: the left arm comes up beside the head to hold it
+		arms: limb('M36.8 58 C32.5 52 30 42 29.2 26.5 M32.6 26 C34 36 37 45.5 41.5 51.5',
+			'M36.8 58 C32.5 52 30 42 29.2 26.5 L32.6 26 C34 36 37 45.5 41.5 51.5 L40 56 Z', 'av-look'),
+		front: '<g class="av-look">' +
+				'<g class="av-prop" transform="translate(41.5 30) rotate(28) scale(0.7)">' + SPYGLASS + '</g>' +
+				'<circle class="av-line av-fill" cx="30.4" cy="24.2" r="2.5" />' +
+			'</g>'
+	});
+
+
 
 	// A shooting star: a bright four-point head with a tapering trail behind it (drawn heading left).
 	var SHOOTING_STAR_SVG =
@@ -1202,22 +1261,21 @@
 
 	// The walking alien, empty-handed: stepping legs, one hand on its hip, and an arm that can
 	// reach out to the side or up high.
-	var EXPLORER_SVG = MAIN_ALIEN_SVG
-		.replace('<path class="av-line av-sketch av-ground" d="M28 117 Q50 114.5 74 117" />', '')
-		.replace('<path class="av-line av-fill" d="M45 66 C42 78 40 92 43 104 L44 115 L49 115 L50 106 L52 106 L53 115 L58 115 L58 104 C61 92 59 78 55 66 Z" />',
-			'<g class="av-leg-l"><path class="av-line av-fill" d="M44 100 L44 115 L49.5 115 L50 100 Z" /></g>' +
-			'<g class="av-leg-r"><path class="av-line av-fill" d="M52 100 L52.5 115 L58 115 L58 100 Z" /></g>' +
-			'<path class="av-line av-fill" d="M45 66 C42 78 40 92 43 104 L58 104 C61 92 59 78 55 66 Z" />')
-		.replace('<g class="av-shaka">',
-			'<g class="av-reach">' +
-				'<path class="av-line" d="M57 78 C66 80 77 80 86 77" />' +
-				'<circle class="av-line av-fill" cx="88.5" cy="76.5" r="3.2" />' +
+	var EXPLORER_SVG = alienSvg({
+		flower: 'right',
+		arms: '<g class="av-reach">' +
+				limb('M59.5 52.5 C66 58 76 62 85.5 64.6 M84.6 68.4 C79 67.6 73 66.5 68.6 66',
+					'M59.5 52.5 C66 58 76 62 85.5 64.6 L84.6 68.4 C79 67.6 73 66.5 68.6 66 L64 60 L57 52 Z') +
+				'<circle class="av-line av-fill" cx="86.8" cy="66.6" r="2.6" />' +
 			'</g>' +
 			'<g class="av-reach-up">' +
-				'<path class="av-line" d="M57 78 C66 73 74 62 79 48" />' +
-				'<circle class="av-line av-fill" cx="80" cy="45" r="3.2" />' +
-			'</g>' +
-			'<g class="av-shaka">');
+				limb('M57.5 47 C64 45.5 70.5 43 75.5 38.5 M78.5 41 C75 46.5 69.5 52.5 63 57.6',
+					'M57.5 47 C64 45.5 70.5 43 75.5 38.5 L78.5 41 C75 46.5 69.5 52.5 63 57.6 L60 56 L56 48 Z') +
+				'<circle class="av-line av-fill" cx="77.6" cy="38.8" r="2.6" />' +
+			'</g>'
+	});
+
+
 
 	async function runResearch() {
 		var scene = document.querySelector('.rs-scene');
@@ -1361,8 +1419,8 @@
 	/* ---------- Mentors page: an alien beside each mentor's photo. Click it to visit their
 	   website; hover it and it waves. These are there for everyone, even without the flying. ---------- */
 	var mentorLinks = Array.prototype.slice.call(document.querySelectorAll('.mentor-alien'));
-	mentorLinks.forEach(function (a) {
-		a.innerHTML = a.hasAttribute('data-girl') ? GIRL_ALIEN_SVG : ALIEN_SVG;
+	mentorLinks.forEach(function (a, i) {
+		a.innerHTML = mentorAlienSvg(a, i);
 	});
 	function showMentorAliens() {
 		mentorLinks.forEach(function (a) { a.classList.remove('av-away'); });

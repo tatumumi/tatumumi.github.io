@@ -4159,8 +4159,8 @@ input, select, textarea {
 		color: #ffffff !important;
 	}
 	.ex-icon { width: 5.5em; height: 5.5em; margin-bottom: 1.2em; overflow: visible; filter: url(#av-ink); }
-	.ex-icon .av-line { stroke-width: 1.4; }
-	.ex-icon .av-thin { stroke-width: 0.9; }
+	.ex-icon .av-line { stroke-width: 1; }
+	.ex-icon .av-thin { stroke-width: 0.65; }
 	.ex-card:hover .ex-icon, .ex-card:focus-visible .ex-icon { animation: ex-wiggle 0.6s ease-in-out; }
 	@keyframes ex-wiggle {
 		0%, 100% { transform: rotate(0); }
